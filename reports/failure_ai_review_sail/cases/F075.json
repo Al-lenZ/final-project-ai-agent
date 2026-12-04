@@ -1,0 +1,43 @@
+{
+  "sample_id": "F075",
+  "condition": "orchestrated",
+  "template": "add_to_cart",
+  "n": "4",
+  "episode": "add_to_cart-n4-similar-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F075.md",
+  "primary": "budget_exhausted",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "The checker shows all four products correctly in the cart (each qty 1, options ok), so the substantive adds succeeded via the Turn 2 dispatch. The orchestrator then spent its remaining turns (3-6) on a self-imposed verification goal \u2014 collecting numeric product IDs that the task never required (the answer only needed [1,2,3,4]) \u2014 with several sub-agents unable to extract IDs (sub-10 itself hit its turn limit with no report; sub-12 and sub-14 reported 'not determined') until late successes (sub-15/sub-16). The episode ended at the turn limit before the orchestrator ever submitted a final answer, and no item-, tab-, value-, or navigation-level failure explains the missing answer; the failure is turn exhaustion caused by over-verification on an unnecessary sub-goal.",
+  "limitations": [
+    "The compact transcript truncates dispatch results and omits page content, so the orchestrator's exact turn budget is inferred from the transcript ending after Turn 6 rather than stated explicitly.",
+    "Sub-agent observations are marked 'superseded' and not shown, so their reported cart states and product IDs cannot be independently verified; the checker's final cart state is relied upon.",
+    "Whether the orchestrator would have submitted the answer immediately after Turn 6's dispatch is not directly shown; the causal link (verification sub-goals consuming the entire budget before submission) is inferred from turn allocation."
+  ],
+  "evidence": [
+    {
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "Final answer: `None`"
+    },
+    {
+      "line_start": 19,
+      "line_end": 22,
+      "quote": "qty = 1, options_ok = true, correct = true"
+    },
+    {
+      "line_start": 53,
+      "line_end": 53,
+      "quote": "Now I need product IDs for Pokemon and Mojawa."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "1c875d43574f83e0ebdc47c85dc2db9de60a5cbd33a08eb5b8d8b6c7aca8a0fd",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

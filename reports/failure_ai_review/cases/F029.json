@@ -1,0 +1,38 @@
+{
+  "sample_id": "F029",
+  "condition": "multitab_parallel",
+  "template": "search_chain",
+  "n": "4",
+  "episode": "search_chain-n4-chain-s0__multitab_parallel__deepseek-flash__r2",
+  "trajectory": "trajectories/F029.md",
+  "primary": "dependency_error",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "After correctly identifying the step-3 product beginning SUUURA-OO Funny Colorful, the agent takes Colorful rather than the second word Funny as the next search term. The wrong dependent query explains step 4; the earlier appended query was repaired.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 54,
+      "line_end": 54,
+      "quote": "- says: Step 1 verified: $13.59. Step 3 (Kitchen) cheapest: $13.99 (SUUURA-OO Funny Colorful Kitchen Wall Art...). Second word = \"Colorful\". Now step 4, and verifying step 2's data."
+    },
+    {
+      "line_start": 55,
+      "line_end": 55,
+      "quote": "- call `goto` {\"tab\":\"tab-1\",\"url\":\"http://localhost:7770/catalogsearch/result/?q=Colorful\"}"
+    },
+    {
+      "line_start": 62,
+      "line_end": 62,
+      "quote": "- says: Step 4 cheapest: $6.29. Let me verify step 3's Kitchen results to be safe."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "1366ee273e085ae886239296d0b306ed26b778652589c1741a12d4f73a77b38e",
+  "source_inspection": "Structured excerpts plus full source lines 40\u201367 and original task chain inspected.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

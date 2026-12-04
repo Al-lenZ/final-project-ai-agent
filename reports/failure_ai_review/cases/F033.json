@@ -1,0 +1,40 @@
+{
+  "sample_id": "F033",
+  "condition": "sequential",
+  "template": "price_lookup",
+  "n": "4",
+  "episode": "price_lookup-n4-similar-s1__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F033.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent revisits product searches without retaining the missing prices, explicitly acknowledges not knowing products 2 and 3, and guesses at the last turn. The transcript supports incomplete retrieval rather than value misreading.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 165,
+      "line_end": 165,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=Laptop+Case+13.3+Inch+Briefcase+Military-Grade+Protection+with+Detachable+Belt+Bag\"}"
+    },
+    {
+      "line_start": 171,
+      "line_end": 171,
+      "quote": "Now I still need products 2 and 3 prices... I didn't record them? In the earlier turns I saw search results but the observations were superseded. I wasted turns. I have 1 turn left: submit."
+    },
+    {
+      "line_start": 173,
+      "line_end": 173,
+      "quote": "I know product 1 = 16.99, product 4 = 19.99. For 2 and 3, I don't have prices. I need to guess? Hmm. I could use my memory of the earlier observations \u2014 the observations were shown as superseded, meaning I can't see them. So I don't know."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "cb6b2ca810b736aa4cf36839265ea73a5c9a5c82faa4da9fa50110c215222df4",
+  "source_inspection": "Structured excerpts plus full source lines 168\u2013179.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

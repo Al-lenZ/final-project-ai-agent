@@ -1,0 +1,19 @@
+{
+  "chrome_version": "157.0.8103.39",
+  "distribution": "Chrome for Testing, official Google mac-arm64",
+  "executable_relative_to_repo": ".runtime/pinned_chrome/157.0.8103.39/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "official_download": {
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/157.0.8103.39/mac-arm64/chrome-mac-arm64.zip",
+    "sha256": "2a2a41957ca5417d1caf800f3bf946ef79101ca8220f0845bbd359eeda7a6d32",
+    "content_length_verified": true,
+    "google_md5_verified": true
+  },
+  "executable_sha256": "faf1e4b83ff4070aa7c14f2c2bb10e2c9508c60516cc3db437cb20474120b1cc",
+  "playwright_registry_original_sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+  "playwright_registry_patched_sha256": "b33fdfeba628232d524bba6ea918a0e4b4e7e25628e517ebb03e663025d4be49",
+  "registry_change": "Only the chrome-channel macOS executable lookup gets an optional environment override.",
+  "scientific_src_changed": false,
+  "global_chrome_installation_changed": false,
+  "runtime_caveat": "Initial episodes used installed Google Chrome; resumed episodes use Chrome for Testing at the exact same version. Distribution is a possible timing confound; report a same-distribution paired sensitivity.",
+  "version_and_dom_smoke_passed": true
+}

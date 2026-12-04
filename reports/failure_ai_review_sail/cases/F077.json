@@ -1,0 +1,42 @@
+{
+  "sample_id": "F077",
+  "condition": "multitab_parallel",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F077.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "For item 2 the agent was on the correct page (tab-3, the deodorant search results) and used the correct tab, so this is not a tab or cross-item error. It applied the keyword correctly ('Antiperspirant' contains 'perspirant') but picked the wrong product as the cheapest match: it selected the Men Deodorant at $4.52, stating it was 'cheapest among antiperspirants', while the expected cheapest first-page match was the REXONA Anti-Perspirant Deodorant. This is an on-page value/product ranking error (misread_value), and it propagated into the cart and the final answer.",
+  "limitations": [
+    "The compact transcript omits page content, so the REXONA's actual price and its position in the default-sorted first page cannot be verified to confirm exactly how the agent misranked it",
+    "The transcript does not show which product the agent may have overlooked or mispriced on the deodorant results page"
+  ],
+  "evidence": [
+    {
+      "line_start": 43,
+      "line_end": 43,
+      "quote": "\"Men Deodorant ... Antiperspirant ...\" $4.52 (cheapest among antiperspirants)"
+    },
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "name = \"REXONA Teens Tropical Energy Spray Deodorant 102 ml -24 hours Anti-Perspirant Deodorant\", qty = 0"
+    },
+    {
+      "line_start": 77,
+      "line_end": 77,
+      "quote": "Men Deodorant 48-hour Odor Protection ... Original Antiperspirant Deodorant \u2014 $4.52"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "9eaa4884b016eed71788c6266c162fd9784a6935739877a6989f249461800b04",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

@@ -1,0 +1,40 @@
+{
+  "sample_id": "F094",
+  "condition": "sequential",
+  "template": "most_commented_in_forum",
+  "n": "4",
+  "episode": "most_commented_in_forum-n4-diverse-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F094.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "Two forum maxima are wrong after repeated visits to the same four listings. The compact terminal reasoning is truncated before those values are justified, so it cannot establish whether scores were confused with comments, pages were misread or values were guessed.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 21,
+      "line_end": 21,
+      "quote": "- item 3: expected = 28, got = 104.0, correct = false"
+    },
+    {
+      "line_start": 161,
+      "line_end": 161,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/f/newhampshire/new\"}"
+    },
+    {
+      "line_start": 171,
+      "line_end": 171,
+      "quote": "Now I have 1 turn left. EarthPorn max = 203 (from the last observation of EarthPorn \u2014 which I can' ...[514 more chars]"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "455d57d0512af2dc8c3466e17363a508ea82d65073bb7f12098f665cc987d0e1",
+  "source_inspection": "Structured excerpts and source lines 164\u2013173.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

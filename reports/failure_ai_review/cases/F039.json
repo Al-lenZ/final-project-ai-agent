@@ -1,0 +1,40 @@
+{
+  "sample_id": "F039",
+  "condition": "multitab_parallel",
+  "template": "add_with_options",
+  "n": "1",
+  "episode": "add_with_options-n1-similar-s1__multitab_parallel__deepseek-flash__r2",
+  "trajectory": "trajectories/F039.md",
+  "primary": "duplicate_write",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Repeated add/cart visits culminate in the agent recognizing an earlier add succeeded while another 2PCS add is in progress. Checker finds two units rather than one. Missing page snapshots prevent identifying exactly which option/add click first caused the duplicate.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 16,
+      "line_end": 16,
+      "quote": "- item 1: name = \"YYUI Garlic Hair Growth Shampoo Anti Hair Loss Hair Growth Shampoo Treatment, Anti Hair Loss Shampoo for Men and Women, Shampoo for Thinning Hair and Hair Loss (1PCS)\", qty = 2, options_ok = true, correct = false"
+    },
+    {
+      "line_start": 73,
+      "line_end": 73,
+      "quote": "- call `click` {\"ref\":\"f6e121\"}"
+    },
+    {
+      "line_start": 78,
+      "line_end": 78,
+      "quote": "- thinking: Cart still shows 1 item \u2014 the add is still processing (\"Adding...\"). Cart count 1 means the earlier add (unknown option) succeeded. Now adding 2PCS is in progress. I have 1 turn left. Let me go to cart to verify."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b20c6174e8099e778215944871a5b06f99147d2249f3cdb7200e8673c16e8d16",
+  "source_inspection": "Structured excerpts and full source lines 30\u201372.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

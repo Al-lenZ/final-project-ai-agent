@@ -1,0 +1,9 @@
+{
+  "created_unix": 1794769603.8533113,
+  "original_plan_prior_reserve_usd": 90,
+  "effective_prior_reserve_usd": 140,
+  "new_sft_inference_reserve_usd": 40,
+  "cleanup_reserve_usd": 20,
+  "total_cap_usd": 200,
+  "reason": "Retain all existing conservative reservations instead of reconciling them to accrued billing. No scientific configuration or selected task changed. launch-approved.json and controller enforce 140+40+20."
+}

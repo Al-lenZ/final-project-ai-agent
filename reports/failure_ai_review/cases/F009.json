@@ -1,0 +1,40 @@
+{
+  "sample_id": "F009",
+  "condition": "multitab_parallel",
+  "template": "search_chain",
+  "n": "2",
+  "episode": "search_chain-n2-chain-s3__multitab_parallel__deepseek-flash__r2",
+  "trajectory": "trajectories/F009.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "An initially appended search query is followed by repeated re-verification of the same two search pages; even after confirming step1 the agent navigates to Loving again on turn19 and fails to submit before the limit. The visible problem is a navigation/verification loop, not successful completion of the chain.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 34,
+      "line_end": 34,
+      "quote": "- tabs: tab-1 = Search results for: 'BasedLoving' <http://localhost:7770/catalogsearch/result/?q=BasedLoving>"
+    },
+    {
+      "line_start": 37,
+      "line_end": 37,
+      "quote": "- says: The text appended instead of replacing. I need to clear and re-verify Step 1 results properly (the earlier observation was superseded). Let me redo the search."
+    },
+    {
+      "line_start": 133,
+      "line_end": 133,
+      "quote": "- says: Step 1 confirmed: cheapest is $8.99, second word \"Loving\". Now a fresh verification of Step 2."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b2b77094947ac3f73129a2dbfc63b820764babed77666c33443388d35871122b",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

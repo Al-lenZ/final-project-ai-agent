@@ -1,0 +1,83 @@
+{
+  "scope": "Descriptive harness diagnostics, not an exhaustive causal failure review",
+  "conditions": {
+    "sequential": {
+      "episodes": 84,
+      "statuses": {
+        "submitted": 18,
+        "turn_limit": 66
+      },
+      "trace_totals": {
+        "malformed_calls": 0,
+        "ignored_calls": 0,
+        "no_call_turns": 12,
+        "length_stops": 5,
+        "action_errors": 123
+      },
+      "mean_llm_calls": 49.70238095238095
+    },
+    "multitab_parallel": {
+      "episodes": 84,
+      "statuses": {
+        "turn_limit": 10,
+        "submitted": 74
+      },
+      "trace_totals": {
+        "malformed_calls": 0,
+        "ignored_calls": 1,
+        "no_call_turns": 7,
+        "length_stops": 1,
+        "action_errors": 166
+      },
+      "mean_llm_calls": 20.36904761904762
+    },
+    "multitab_parallel_ledger": {
+      "episodes": 84,
+      "statuses": {
+        "submitted": 75,
+        "turn_limit": 9
+      },
+      "trace_totals": {
+        "malformed_calls": 0,
+        "ignored_calls": 9,
+        "no_call_turns": 17,
+        "length_stops": 10,
+        "action_errors": 412
+      },
+      "mean_llm_calls": 15.666666666666666
+    }
+  },
+  "illustrative_case": {
+    "selection": "First by task/rep among N4 sequential price_lookup turn limits",
+    "task": "price_lookup-n4-diverse-s0",
+    "rep": 0,
+    "status": "turn_limit",
+    "last_six_function_calls": [
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f30e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\",\"submit\":true}"
+      },
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f31e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\",\"submit\":true}"
+      },
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f32e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\",\"submit\":true}"
+      },
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f33e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\",\"submit\":true}"
+      },
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f34e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle\",\"submit\":true}"
+      },
+      {
+        "name": "type_text",
+        "arguments": "{\"ref\":\"f35e30\",\"text\":\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\",\"submit\":true}"
+      }
+    ],
+    "limitation": "One example of repeated search inputs; does not establish causes for all sequential failures."
+  }
+}

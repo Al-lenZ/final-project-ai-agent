@@ -1,0 +1,38 @@
+{
+  "sample_id": "F082",
+  "condition": "multitab_parallel",
+  "template": "highest_rated_in_search",
+  "n": "4",
+  "episode": "highest_rated_in_search-n4-similar-s0__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F082.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "All four correct prices are explicitly retained in reasoning and immediately preceding prose, but the submit_answer payload replaces all four with unrelated numbers. This is final-answer corruption in a single agent; the codebook restricts merge_error to orchestrators, and there is no evidence these numbers came from other task items.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 62,
+      "line_end": 62,
+      "quote": "1. deodorant: RELEVANT Deodorant - 85% - $14.95"
+    },
+    {
+      "line_start": 80,
+      "line_end": 80,
+      "quote": "- lotion: The Lotion Company 24 Hour Skin Therapy \u2013 91% \u2013 $13.90"
+    },
+    {
+      "line_start": 81,
+      "line_end": 81,
+      "quote": "- call `submit_answer` {\"answer\":\"{\\\"1\\\": 16.55, \\\"2\\\": 18.37, \\\"3\\\": 68.9, \\\"4\\\": 33.59}\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "7c1d130966fadd7cc620ca360d01a688db1bc4d57ad933968dd103b63b36b706",
+  "source_inspection": "Full source lines 40\u201382 and codebook merge_error scope inspected.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

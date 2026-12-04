@@ -1,0 +1,40 @@
+{
+  "sample_id": "F058",
+  "condition": "sequential",
+  "template": "most_commented_in_forum",
+  "n": "8",
+  "episode": "most_commented_in_forum-n8-diverse-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F058.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated visits to early forums consume almost all 68 actions. At the end the agent explicitly says jerseycity remains unknown because it never retained a usable observation, then submits 88. This supports incomplete retrieval rather than a demonstrated misread count.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 312,
+      "line_end": 312,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/f/InternetIsBeautiful/new\"}"
+    },
+    {
+      "line_start": 318,
+      "line_end": 318,
+      "quote": "Now I still need: baltimore, BuyItForLife, consoles, jerseycity, newhaven (40), ManchesterNH (28), nosleep (85). But I've already recorded baltimore=160, BuyItForLife=75, nosleep=85, consoles=169 earlier, and jerseycity... I visited jerseycity many times but never got a usable observation. All were superseded. Now turns left is 1, so I can't do more."
+    },
+    {
+      "line_start": 323,
+      "line_end": 323,
+      "quote": "- call `submit_answer` {\"answer\":\"{\\\"1\\\": 40, \\\"2\\\": 28, \\\"3\\\": 195, \\\"4\\\": 160, \\\"5\\\": 75, \\\"6\\\": 85, \\\"7\\\": 169, \\\"8\\\": 88}\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "bdc1a4faf5cd3940d69ee9997a5595627e75856c03e96c8f862b9524f7b2c5b0",
+  "source_inspection": "Structured excerpts and source lines 315\u2013324.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

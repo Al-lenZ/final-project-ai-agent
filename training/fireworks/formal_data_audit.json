@@ -1,0 +1,37 @@
+{
+  "rows_by_family": {
+    "budget_subset_cart": 2036,
+    "add_to_cart": 2663,
+    "cheapest_k_cart": 1788,
+    "unit_cost": 1357,
+    "price_lookup": 1196,
+    "price_threshold": 1292
+  },
+  "retained_by_family": {
+    "budget_subset_cart": 866,
+    "add_to_cart": 1219,
+    "cheapest_k_cart": 367,
+    "unit_cost": 568,
+    "price_lookup": 562,
+    "price_threshold": 515
+  },
+  "episodes_with_retained_steps": 1984,
+  "fully_retained_episodes": 193,
+  "all_records_train_split": true,
+  "audit": {
+    "source_sha256": "4539d99639c0f1ff2fe6783eb059f50e2b4bc01061c2c8678a01b13fabc70edd",
+    "dataset_sha256": "fb91dc3e07b78d3ed98ba1375c09e01cf6500b7ce10ee4e52c21861580aff54c",
+    "rows": 10332,
+    "retained": 4097,
+    "excluded_overlength": 6235,
+    "input_tokens": 37963702,
+    "supervised_tokens": 514750,
+    "max_seq_len": 16384,
+    "truncation": false,
+    "renderer": "gemma4",
+    "tokenizer_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "cookbook_commit": "74e103ab4249d508912ccf264793e655980eead0",
+    "partial_audit": false,
+    "paid_training_started": false
+  }
+}

@@ -1,0 +1,34 @@
+\section{Introduction}
+\label{sec:introduction}
+Multi-item browser tasks require inspecting products, updating cart entries, or
+transferring information between websites. A one-tab agent repeatedly navigates
+away from useful pages. Multiple tabs preserve pages and permit concurrent
+actions; alternatively, a planner can assign items to separate agents. These
+choices change information access, model-decision counts, and shared-state
+interference as well as latency.
+
+This motivates three questions. \textbf{RQ1:} Which agent organization succeeds
+on multi-item browser tasks, and when does an explicit parallel-work prompt help?
+\textbf{RQ2:} Does a harness-maintained subtask ledger improve coordination beyond
+a strong prompt baseline? \textbf{RQ3:} How much of the benefit is associated with
+retaining per-tab observations versus executing browser actions concurrently?
+Answering the third question requires more than comparing a sequential agent
+with a multi-tab agent, since that comparison changes several mechanisms at once.
+
+We implement an accessibility-based harness and a task suite on the working shop
+and forum applications distributed with WebArena-Verified
+\citep{hattami2025webarena}. It varies fan-out and covers reads, writes,
+dependencies, and cross-site work. We compare four agent organizations, then add
+action-budget controls, ledger ablations, matched models, and a factorial study.
+
+The main DeepSeek architecture comparison favors the prompted multi-tab agent: 486/501 successes
+versus 423/501 sequentially. Follow-ups narrow the interpretation. Ledger benefits
+depend on the model and starting baseline. Retaining per-tab observations has a
+positive success effect, while the direct execution-parallelism effect is
+uncertain. These are conditional model/harness findings.
+
+Our contributions are (1) an auditable harness and 14-template task suite,
+(2) evidence separating organization, prompting, ledger controls, and two
+operational factors, and (3) a qualified failure/validity analysis. We preserve
+unsuccessful runs and historical scores, report task-level uncertainty, and keep
+the official-benchmark evaluation separate from the custom suite.

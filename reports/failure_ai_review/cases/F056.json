@@ -1,0 +1,38 @@
+{
+  "sample_id": "F056",
+  "condition": "orchestrated",
+  "template": "count_under_price",
+  "n": "8",
+  "episode": "count_under_price-n8-similar-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F056.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The toothpaste worker lists ten prices marked yes below 14 (positions 2 through 11) but reports a count of nine. The planner copies that incorrect tally, while the other seven counts are correct; this is a local counting/comparison failure, not a demonstrated merge error.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 313,
+      "line_end": 313,
+      "quote": "Count of products strictly less than $14: 9"
+    },
+    {
+      "line_start": 330,
+      "line_end": 330,
+      "quote": "2. AKOYA Wicker Collection Fun Toothpaste Head $1.99 \u2014 yes"
+    },
+    {
+      "line_start": 339,
+      "line_end": 339,
+      "quote": "11. Toothpaste Whitening Stain Removal Deep Cleaning 60g 1PC $3.75 \u2014 yes"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "67691547361c5eae01a751453073212439a5396a8d43510961ba367eef2cdc6d",
+  "source_inspection": "Structured excerpts and full source lines 307\u2013343; ten visible YES prices counted.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

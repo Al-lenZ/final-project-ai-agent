@@ -1,0 +1,40 @@
+{
+  "sample_id": "F025",
+  "condition": "sequential",
+  "template": "count_under_price",
+  "n": "4",
+  "episode": "count_under_price-n4-similar-s1__sequential__deepseek-flash__r2",
+  "trajectory": "trajectories/F025.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The shampoo count11 is wrong against the checked10, but the retained final reasoning exposes only face-wash/soap prices; the shampoo rationale is missing or truncated. Repeated verification searches are observable, but the evidence cannot distinguish a shampoo miscount, wrong cutoff or wrong page content. Do not invent a specific numeric mechanism.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 22,
+      "line_end": 22,
+      "quote": "- item 4: expected = 10, got = 11.0, correct = false"
+    },
+    {
+      "line_start": 161,
+      "line_end": 161,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=face+wash\"}"
+    },
+    {
+      "line_start": 172,
+      "line_end": 172,
+      "quote": "- call `submit_answer` {\"answer\":\"{\\\"1\\\": 2, \\\"2\\\": 2, \\\"3\\\": 8, \\\"4\\\": 11}\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "260da1b316960843b1bff023ee691d793cb4af21f51e1e105ea06f4c9468c28c",
+  "source_inspection": "Structured view and source154-173; shampoo calculation is not present in the retained final reasoning.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

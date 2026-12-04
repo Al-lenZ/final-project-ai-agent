@@ -1,0 +1,40 @@
+{
+  "sample_id": "F001",
+  "condition": "multitab",
+  "template": "mixed_lookup",
+  "n": "4",
+  "episode": "mixed_lookup-n4-cross-s1__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F001.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent repeatedly revisits the same product and forum pages instead of finalizing collected values, and reaches the turn limit while navigating again. This supports a navigation/re-verification loop; its speculation about superseded observations alone does not establish a memory-system cause.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 224,
+      "line_end": 224,
+      "quote": "- call `goto` {\"tab\":\"tab-1\",\"url\":\"http://127.0.0.1:9999/f/LifeProTips/120368/lpt-stay-active-on-microsoft-teams-when-not-at-your-desk\"}"
+    },
+    {
+      "line_start": 233,
+      "line_end": 233,
+      "quote": "Prices: I saw \"superseded\" observations but I never actually read the sock price. Hmm! I saw speaker: $36.99 (I recall from the earlier observation? Actually I don't\u2014all observations were superseded). Wait, in the message I reasoned \"Speaker: $36.99\" and \"socks price\" \u2014 those were ...[1052 more chars]"
+    },
+    {
+      "line_start": 234,
+      "line_end": 234,
+      "quote": "- call `goto` {\"tab\":\"tab-1\",\"url\":\"http://localhost:7770/zando-warm-socks-wool-socks-cozy-socks-for-women-cute-socks-for-women-boot-crew-socks-long-thick-socks-women-s-socks.html\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "e8d294af3afc4934bebb07ca9d358215b7aff8eb9cb411c4ae15ed569db07866",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

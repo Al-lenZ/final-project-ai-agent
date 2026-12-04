@@ -1,0 +1,38 @@
+{
+  "sample_id": "F098",
+  "condition": "sequential",
+  "template": "cheapest_in_search",
+  "n": "4",
+  "episode": "cheapest_in_search-n4-similar-s0__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F098.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The first two query prices are incorrect, but retained reasoning only calculates the correct granola minimum and lists unsupported earlier answers. Offline first-page data confirms reference minima, yet omitted original page observations prevent identifying how 11.99 and 4.84 were selected.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "- item 1: expected = 22.99, got = 11.99, correct = false, ignored_keyword = false"
+    },
+    {
+      "line_start": 73,
+      "line_end": 73,
+      "quote": "- thinking: Granola page 1, keyword \"chocolate\". Products containing \"chocolate\":"
+    },
+    {
+      "line_start": 81,
+      "line_end": 81,
+      "quote": "So answers: 1: 11.99, 2: 4.84, 3: 22.79, 4: 6.51."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "7dc39ef7853038fbcc799f6af6bc46c655f3ebad5bf4edc350d6efc63c408703",
+  "source_inspection": "Structured excerpts, source lines 72\u201383, and frozen data/search_pages.json candy/cookies matching products inspected.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

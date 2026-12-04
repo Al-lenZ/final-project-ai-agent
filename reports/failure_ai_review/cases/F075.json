@@ -1,0 +1,40 @@
+{
+  "sample_id": "F075",
+  "condition": "orchestrated",
+  "template": "add_to_cart",
+  "n": "4",
+  "episode": "add_to_cart-n4-similar-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F075.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "All four required cart additions succeed, but the planner invents a need to collect internal numeric product IDs instead of returning the instructed line numbers. Repeated ID/URL research consumes the remaining dispatch budget, including blocked source/API detours, and no final answer is submitted.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "When you are done, submit a JSON list of the numbers of the products you added, for example [1, 2]."
+    },
+    {
+      "line_start": 38,
+      "line_end": 38,
+      "quote": "- says: One agent found product IDs via cart configure links. Let me verify the cart and collect all four product IDs."
+    },
+    {
+      "line_start": 53,
+      "line_end": 53,
+      "quote": "Now I need product IDs for Pokemon and Mojawa. Ideas: the cart configure link per item. The cart page agent only captured one. Let me dispatch agents one at a time to cart page to read each row's Edit link. Problem: agents can't read hrefs v ...[1253 more chars]"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "1c875d43574f83e0ebdc47c85dc2db9de60a5cbd33a08eb5b8d8b6c7aca8a0fd",
+  "source_inspection": "Structured excerpts plus planner source lines 37\u201356.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

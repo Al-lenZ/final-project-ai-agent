@@ -1,0 +1,32 @@
+{
+  "estimated_not_invoice": true,
+  "lifetime_hours_upper_bound": 18.30198447833333,
+  "launch_utc": "2026-11-10T22:47:46+00:00",
+  "termination_verified_utc": "2026-11-11T17:05:53.144122+00:00",
+  "aws_usd": {
+    "compute": 7.379360141663999,
+    "gp3_120gb": 0.24402645971111106,
+    "public_ipv4": 0.09150992239166665,
+    "subtotal": 7.714896523766776
+  },
+  "sail_recorded_token_cost_usd": 27.736722590000003,
+  "sail_includes": [
+    "local API probe",
+    "v2 smoke and systems pilot",
+    "v3 smoke",
+    "v3 main",
+    "v3 timing",
+    "v3 GLM validation"
+  ],
+  "sail_calls": 38330,
+  "limitations": [
+    "Sail cost uses provider-reported token usage and repository route prices; this is not an account invoice.",
+    "Canceled in-flight pilot requests may incur a small additional charge outside the saved ledger.",
+    "AWS estimate conservatively uses the time until termination was verified; excludes taxes, credits, and minor network charges."
+  ],
+  "pricing_sources": {
+    "ec2": "AWS Price List API, queried2026-11-10, m7i.2xlarge Linux us-east-1 $0.4032/hour",
+    "gp3": "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html",
+    "ipv4": "https://aws.amazon.com/vpc/pricing/"
+  }
+}

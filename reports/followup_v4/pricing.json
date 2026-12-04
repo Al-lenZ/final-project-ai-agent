@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-11-11T20:16:08.882362+00:00",
+  "source": "https://docs.sailresearch.com/pricing",
+  "usd_per_million_tokens": {
+    "DeepSeek-V4.1-Flash-1017 Balanced": {
+      "input": 0.07,
+      "cached": 0.005,
+      "output": 0.22
+    },
+    "GLM-5.3-Flash Balanced": {
+      "input": 0.08,
+      "cached": 0.02,
+      "output": 0.28
+    },
+    "Qwen3.6-35B-A3B Flex": {
+      "input": 0.05,
+      "cached": 0.02,
+      "output": 0.4
+    },
+    "GLM-5.3 Balanced": {
+      "input": 0.5,
+      "cached": 0.12,
+      "output": 2.5
+    }
+  },
+  "invoice": false
+}

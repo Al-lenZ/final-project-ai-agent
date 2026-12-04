@@ -1,0 +1,38 @@
+{
+  "sample_id": "F089",
+  "condition": "multitab",
+  "template": "mixed_lookup",
+  "n": "8",
+  "episode": "mixed_lookup-n8-cross-s0__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F089.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "Three shopping prices are wrong while all four forum scores are correct. The final reasoning only lists numbers as confirmed, with no visible source value or selection explanation; compact page observations are absent. A specific misread, variant selection or item swap cannot be established.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- item 1: expected = 9.99, got = 12.99, correct = false"
+    },
+    {
+      "line_start": 25,
+      "line_end": 25,
+      "quote": "- item 3: expected = 21.99, got = 42.99, correct = false"
+    },
+    {
+      "line_start": 285,
+      "line_end": 285,
+      "quote": "1. 12.99"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "03b7b2637d413195a2205d869968a2212740acc7fd27b8d5dbca64b43c5ec490",
+  "source_inspection": "Structured excerpts and source lines 283\u2013294.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,336 @@
+{
+  "mechanism": {
+    "all28": {
+      "success_by_condition": {
+        "mechanism_current_parallel": 0.8214285714285714,
+        "mechanism_current_serial": 0.7857142857142857,
+        "mechanism_retain_parallel": 0.9047619047619048,
+        "mechanism_retain_serial": 0.9285714285714286
+      },
+      "instances": 28,
+      "effects": {
+        "success": {
+          "retention_main": {
+            "point": 0.11309523809523811,
+            "lo": 0.053571428571428575,
+            "hi": 0.17857142857142858,
+            "instances": 28
+          },
+          "parallel_execution_main": {
+            "point": 0.005952380952380954,
+            "lo": -0.05372023809523809,
+            "hi": 0.07142857142857144,
+            "instances": 28
+          },
+          "interaction": {
+            "point": -0.05952380952380953,
+            "lo": -0.16666666666666669,
+            "hi": 0.047619047619047616,
+            "instances": 28
+          },
+          "parallel_with_retention": {
+            "point": -0.02380952380952381,
+            "lo": -0.08333333333333334,
+            "hi": 0.03571428571428572,
+            "instances": 28
+          },
+          "parallel_without_retention": {
+            "point": 0.03571428571428572,
+            "lo": -0.05952380952380953,
+            "hi": 0.14285714285714288,
+            "instances": 28
+          },
+          "retention_with_serial": {
+            "point": 0.14285714285714288,
+            "lo": 0.05952380952380953,
+            "hi": 0.2380952380952381,
+            "instances": 28
+          },
+          "retention_with_parallel": {
+            "point": 0.08333333333333334,
+            "lo": 0.011904761904761906,
+            "hi": 0.16666666666666669,
+            "instances": 28
+          }
+        },
+        "wall_s": {
+          "retention_main": {
+            "point": 0.5874593521335607,
+            "lo": 0.47238439158007056,
+            "hi": 0.7179077332317709,
+            "instances": 28
+          },
+          "parallel_execution_main": {
+            "point": 0.8941161883077943,
+            "lo": 0.7680410241985342,
+            "hi": 1.0449564287322486,
+            "instances": 28
+          },
+          "interaction": {
+            "point": 1.184782895419619,
+            "lo": 0.927050011548982,
+            "hi": 1.51526914662005,
+            "instances": 28
+          },
+          "parallel_with_retention": {
+            "point": 0.973225200330478,
+            "lo": 0.8382649788924799,
+            "hi": 1.130307963157567,
+            "instances": 28
+          },
+          "parallel_without_retention": {
+            "point": 0.8214375849727196,
+            "lo": 0.6536579301073363,
+            "hi": 1.0341158379763942,
+            "instances": 28
+          },
+          "retention_with_serial": {
+            "point": 0.5397074762727725,
+            "lo": 0.41969356253959245,
+            "hi": 0.6827947910406851,
+            "instances": 28
+          },
+          "retention_with_parallel": {
+            "point": 0.6394361864180707,
+            "lo": 0.49270751735029067,
+            "hi": 0.79908916761727,
+            "instances": 28
+          }
+        },
+        "browser_batch_s": {
+          "retention_main": {
+            "point": -3.4549284633775685,
+            "lo": -6.613453502655015,
+            "hi": -0.5682711097949573,
+            "instances": 28
+          },
+          "parallel_execution_main": {
+            "point": -5.936987085120997,
+            "lo": -9.06430745517296,
+            "hi": -3.425571548077209,
+            "instances": 28
+          },
+          "interaction": {
+            "point": 4.836715743217307,
+            "lo": 0.5213354147897226,
+            "hi": 9.547108823147743,
+            "instances": 28
+          },
+          "parallel_with_retention": {
+            "point": -3.518629213512343,
+            "lo": -7.950917220083925,
+            "hi": -0.008991176091757673,
+            "instances": 28
+          },
+          "parallel_without_retention": {
+            "point": -8.35534495672965,
+            "lo": -11.87207352210701,
+            "hi": -5.179512948471321,
+            "instances": 28
+          },
+          "retention_with_serial": {
+            "point": -5.873286334986221,
+            "lo": -11.010033901577671,
+            "hi": -1.1968558228506805,
+            "instances": 28
+          },
+          "retention_with_parallel": {
+            "point": -1.036570591768915,
+            "lo": -3.2682084146442194,
+            "hi": 0.9952428572324719,
+            "instances": 28
+          }
+        }
+      }
+    },
+    "sensitivity27": {
+      "success_by_condition": {
+        "mechanism_current_parallel": 0.8518518518518519,
+        "mechanism_current_serial": 0.8148148148148148,
+        "mechanism_retain_parallel": 0.9382716049382716,
+        "mechanism_retain_serial": 0.9629629629629629
+      },
+      "instances": 27,
+      "effects": {
+        "success": {
+          "retention_main": {
+            "point": 0.11728395061728396,
+            "lo": 0.05555555555555556,
+            "hi": 0.18533950617283868,
+            "instances": 27
+          },
+          "parallel_execution_main": {
+            "point": 0.006172839506172841,
+            "lo": -0.0617283950617284,
+            "hi": 0.07407407407407408,
+            "instances": 27
+          },
+          "interaction": {
+            "point": -0.0617283950617284,
+            "lo": -0.17283950617283952,
+            "hi": 0.03703703703703704,
+            "instances": 27
+          },
+          "parallel_with_retention": {
+            "point": -0.02469135802469136,
+            "lo": -0.08641975308641976,
+            "hi": 0.03703703703703704,
+            "instances": 27
+          },
+          "parallel_without_retention": {
+            "point": 0.03703703703703704,
+            "lo": -0.0617283950617284,
+            "hi": 0.14814814814814817,
+            "instances": 27
+          },
+          "retention_with_serial": {
+            "point": 0.14814814814814817,
+            "lo": 0.0617283950617284,
+            "hi": 0.2469135802469136,
+            "instances": 27
+          },
+          "retention_with_parallel": {
+            "point": 0.08641975308641976,
+            "lo": 0.01234567901234568,
+            "hi": 0.17283950617283952,
+            "instances": 27
+          }
+        },
+        "wall_s": {
+          "retention_main": {
+            "point": 0.5752021274789464,
+            "lo": 0.4555667729940906,
+            "hi": 0.7092866375188235,
+            "instances": 27
+          },
+          "parallel_execution_main": {
+            "point": 0.8948784481104194,
+            "lo": 0.766363262732132,
+            "hi": 1.0479990866957645,
+            "instances": 27
+          },
+          "interaction": {
+            "point": 1.1984715503149264,
+            "lo": 0.9275242863052797,
+            "hi": 1.5381833473132285,
+            "instances": 27
+          },
+          "parallel_with_retention": {
+            "point": 0.9796657238039372,
+            "lo": 0.8385956663999422,
+            "hi": 1.1531979583079932,
+            "instances": 27
+          },
+          "parallel_without_retention": {
+            "point": 0.8174292694278034,
+            "lo": 0.6436752331836543,
+            "hi": 1.0334192416912036,
+            "instances": 27
+          },
+          "retention_with_serial": {
+            "point": 0.5254200230559322,
+            "lo": 0.39681209134721274,
+            "hi": 0.6710023863444851,
+            "instances": 27
+          },
+          "retention_with_parallel": {
+            "point": 0.6297009495983474,
+            "lo": 0.4854247207538734,
+            "hi": 0.7844809483265148,
+            "instances": 27
+          }
+        },
+        "browser_batch_s": {
+          "retention_main": {
+            "point": -3.7740762310079585,
+            "lo": -7.061358677344051,
+            "hi": -0.8421793391771417,
+            "instances": 27
+          },
+          "parallel_execution_main": {
+            "point": -5.813900585941695,
+            "lo": -8.946490679084278,
+            "hi": -3.1215764984344054,
+            "instances": 27
+          },
+          "interaction": {
+            "point": 5.393680688948083,
+            "lo": 0.5754361577800555,
+            "hi": 10.210697456623318,
+            "instances": 27
+          },
+          "parallel_with_retention": {
+            "point": -3.117060241467653,
+            "lo": -7.494990051270428,
+            "hi": 0.46717074976365763,
+            "instances": 27
+          },
+          "parallel_without_retention": {
+            "point": -8.510740930415736,
+            "lo": -12.208700612002847,
+            "hi": -5.07826141976237,
+            "instances": 27
+          },
+          "retention_with_serial": {
+            "point": -6.470916575482,
+            "lo": -11.673273846327563,
+            "hi": -1.3609518546897132,
+            "instances": 27
+          },
+          "retention_with_parallel": {
+            "point": -1.0772358865339169,
+            "lo": -3.403737757327524,
+            "hi": 0.953578827289554,
+            "instances": 27
+          }
+        }
+      }
+    }
+  },
+  "qwen": {
+    "all28": {
+      "success_by_condition": {
+        "multitab_parallel": 0.6785714285714286,
+        "multitab_parallel_ledger": 0.7976190476190477,
+        "sequential": 0.03571428571428571
+      },
+      "instances": 28,
+      "contrasts": {
+        "multitab_parallel minus sequential": {
+          "difference_pp": 64.28571428571429,
+          "lo_pp": 48.80952380952381,
+          "hi_pp": 79.76190476190476,
+          "instances": 28
+        },
+        "multitab_parallel_ledger minus multitab_parallel": {
+          "difference_pp": 11.904761904761905,
+          "lo_pp": 2.3511904761904776,
+          "hi_pp": 22.61904761904762,
+          "instances": 28
+        }
+      }
+    },
+    "sensitivity27": {
+      "success_by_condition": {
+        "multitab_parallel": 0.7037037037037037,
+        "multitab_parallel_ledger": 0.8271604938271605,
+        "sequential": 0.037037037037037035
+      },
+      "instances": 27,
+      "contrasts": {
+        "multitab_parallel minus sequential": {
+          "difference_pp": 66.66666666666666,
+          "lo_pp": 50.617283950617285,
+          "hi_pp": 81.48148148148148,
+          "instances": 27
+        },
+        "multitab_parallel_ledger minus multitab_parallel": {
+          "difference_pp": 12.34567901234568,
+          "lo_pp": 2.438271604938273,
+          "hi_pp": 23.45679012345679,
+          "instances": 27
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "sample_id": "F048",
+  "condition": "sequential",
+  "template": "price_lookup",
+  "n": "8",
+  "episode": "price_lookup-n8-similar-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F048.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated searches for already retrieved early products use the full budget. The final reasoning explicitly says it must guess missing prices for items 6 and 8; the trace does not establish cross-item value swapping.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 28,
+      "line_end": 28,
+      "quote": "- item 6: expected = 15.95, got = 19.99, correct = false"
+    },
+    {
+      "line_start": 302,
+      "line_end": 302,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=Slow+Ride+Coffee+Instant+Coffee+Packets\"}"
+    },
+    {
+      "line_start": 308,
+      "line_end": 308,
+      "quote": "I must submit now with guessed values for 6 and 8."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "5da050f502e7964993d4696efd89fc4b90e4e371fc2f855fbdc59775ee78267c",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

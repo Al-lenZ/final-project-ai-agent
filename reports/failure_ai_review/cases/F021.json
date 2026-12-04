@@ -1,0 +1,41 @@
+{
+  "sample_id": "F021",
+  "condition": "orchestrated",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F021.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "This is the same ambiguous Armen chain: the agent extracts the literal second word14-Position, but the committed normalizer strips its leading14- and expects Position. Several workers consistently report11.96 for14-Position. The checked later-step errors therefore cannot be cleanly interpreted as a model failure without adjudicating the task's unstated digit-stripping rule.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "In each step, look only at the products on the first page of results, in the default sort order, and find the cheapest of them. The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 145,
+      "line_end": 145,
+      "quote": "Report: (a) Adjustable 14-Position Floor Sofa, Purple Sectional Sofa Sofa Bed Futon Sofa Bed Couches for Living Room Sleeper Sofa Sofa Table Sofas for Living Room Living Room Sets Furniture"
+    },
+    {
+      "line_start": 336,
+      "line_end": 336,
+      "quote": "Report: Search results for \"14-Position\" (default sort = Relevance, no filters applied):"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "fdadcd1f7751849a6d56477adf05ecc8c01803b16077fbb4f8fae831c44dc7f5",
+  "source_inspection": "Structured view plus committed task search_chain-n8-chain-s0 and tasks.py chain_next_term line232; known specification ambiguity.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

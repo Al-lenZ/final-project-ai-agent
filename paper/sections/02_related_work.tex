@@ -1,0 +1,69 @@
+\section{Related Work}
+\label{sec:related}
+\paragraph{Web environments and task coverage.}
+WebArena supplies executable websites and outcome-based tasks
+\citep{zhou2024webarena}; WebArena-Verified strengthens task and evaluation
+reliability \citep{hattami2025webarena}. BrowserGym and AgentLab standardize
+interfaces and experiment management \citep{dechezelles2025browsergym}.
+Recent benchmarks expose complementary demands: WebChoreArena emphasizes
+tedious, memory-intensive workflows \citep{miyai2026webchorearena}, while WebMall
+tests comparison shopping across heterogeneous stores \citep{peeters2026webmall}.
+Online-Mind2Web studies live-site task completion \citep{xue2025illusion}, and
+BrowserArena adds user tasks and step-level human feedback
+\citep{anupam2025browserarena}. Our custom suite instead varies multi-item
+fan-out within two fixed applications. It supports paired interface comparisons,
+but neither represents open-web coverage nor replaces official benchmark scores.
+
+\paragraph{Representations and retained context.}
+AgentOccam links web-agent performance to observation and action design
+\citep{yang2025agentoccam}. A WebMall study compares interface-specific agents
+using HTML, RAG, MCP, and NLWeb on shared tasks and reports effectiveness and
+efficiency differences \citep{steiner2026interfaces}. This is an architectural
+comparison, not an isolated intervention on one unchanged agent. We keep browser
+interaction fixed. ACON optimizes compression of observations and interaction
+history \citep{kang2026acon}; ACE
+maintains evolving contextual playbooks through generation, reflection, and
+curation \citep{zhang2026ace}. Our retention intervention is simpler: expose the
+latest saved observation per tab or only the current round. It changes available
+evidence, context length, and element references together. We therefore interpret
+its effect as an interface result, not a general comparison of memory algorithms.
+
+\paragraph{Concurrency, orchestration, and control.}
+Work on scaling agent systems relates coordination benefits and overhead to
+task structure and baseline capability \citep{kim2025scaling}. Magentic-One
+coordinates specialized agents through an orchestrator
+\citep{fourney2024magenticone}, while Magentic-UI studies human involvement,
+including planning and action guards \citep{mozannar2025magenticui}. Our planner
+and harness ledger address a narrower browser session; the completion gate
+trusts agent updates and is not a human approval mechanism. AgentWebBench
+evaluates user agents interacting with website-specific content agents
+\citep{zhong2026agentwebbench}, a different coordination boundary from tabs
+sharing cookies and cart state. BrowserForge scales trajectory collection
+across concurrent browser sandboxes \citep{tang2026browserforge}; that
+episode-level throughput is distinct from our within-episode execution factor.
+We separate retained observations from cross-tab action execution while keeping
+within-tab order. Neither browser concurrency nor orchestration itself is claimed
+as a new primitive.
+
+\paragraph{Failure evidence and verification.}
+Parallel WebBench separates answer completion from LLM-judged correctness and
+diagnoses loops, partial answers, and synthesis failures
+\citep{sogani2026parallelwebbench}. MAST organizes multi-agent failures into
+system-design, inter-agent-alignment, and verification categories using
+human-grounded annotation \citep{cemri2025mast}. These studies motivate checking
+coverage and coordination beyond a final submission flag. Our outcome checkers
+and saved traces address related risks, but our separate AI reviews use incomplete
+sources and have no completed human adjudication. Their label shares are
+diagnostic hypotheses, not a validated failure taxonomy or population rates.
+
+\paragraph{Learning versus inference-time interfaces.}
+WebAgent-R1 learns from multi-turn web interaction and binary task rewards
+\citep{wei2025webagentr1}. WebDancer develops information-seeking agents through
+trajectory construction, supervised fine-tuning, and reinforcement learning
+\citep{wu2025webdancer}. These are learning approaches, whereas our main controlled
+grids hold model weights fixed and vary inference-time interfaces. A later
+exploratory Gemma distillation study is reported separately in
+Appendix~\ref{app:gemma}, with endpoint differences limiting causal attribution.
+Published agents are contextual references, not matched experimental baselines;
+the contribution is the controlled comparison and its boundaries, not a
+leaderboard ranking.

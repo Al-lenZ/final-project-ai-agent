@@ -1,0 +1,45 @@
+{
+  "sample_id": "F031",
+  "condition": "orchestrated",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F031.md",
+  "primary": "misread_value",
+  "secondary": [
+    "dependency_error"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Steps 1 and 2 were correct. The earliest observable failure is at step 3: the sub-agent on the correct '14-Position' results page (and a later verification sub-agent) reported the cheapest first-page product as the $11.96 purple sofa, but the expected cheapest was $8.56, meaning a cheaper product on that page was missed or its price misread. Concluding the chain had reached a fixed point, the orchestrator then submitted $11.96 for steps 3-8, so all later steps used the wrong step-3 result (dependency_error). The repeated 11.96 is not cross-item confusion: the agent re-searched the correct term on the correct page and re-found the same product; the error is an ordinary misread of the page's cheapest item.",
+  "limitations": [
+    "The transcript omits the actual page content (sub-agent observations are truncated), so the product expected at $8.56 on the '14-Position' first page cannot be inspected to confirm whether it was missed or its price misread.",
+    "Both the original sub-agent (sub-3) and the verification sub-agent (sub-5) produced identical 12-product price lists containing no $8.56, so the exact reading error cannot be pinpointed from the trajectory.",
+    "The repeated value 11.96 superficially matches item 2's expected value, which an automatic labeller could flag as cross_item_confusion; the mechanism here appears to be a genuine page misread plus a loop conclusion, but a human should confirm the page contents."
+  ],
+  "evidence": [
+    {
+      "line_start": 165,
+      "line_end": 165,
+      "quote": "The first page has 12 products. Prices: 84.99, 11.96, 50.83, 18.99, 23.09, 12.99, 15.99, 19.99, 17.95, 17.99, 36.47, 243.06."
+    },
+    {
+      "line_start": 80,
+      "line_end": 80,
+      "quote": "the only truly cheap item among the 12 results: 11.96 vs next lowest 12.99"
+    },
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "item 3: expected = 8.56, got = 11.96, correct = false"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "15ad501e267b71321e6d2463bd808a3a608f2298da06235adb36fa08662e4478",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

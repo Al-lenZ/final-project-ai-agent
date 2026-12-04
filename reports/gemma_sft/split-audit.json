@@ -1,0 +1,8 @@
+{
+  "selected_tasks": 24,
+  "unique_target_entities": 42,
+  "train_target_entities": 226,
+  "target_overlap_with_train": 0,
+  "unique_selected_groups": 24,
+  "note": "Incidental search-result exposure is not excluded; test tasks can share target products."
+}

@@ -1,0 +1,41 @@
+{
+  "sample_id": "F087",
+  "condition": "sequential",
+  "template": "price_to_forum",
+  "n": "8",
+  "episode": "price_to_forum-n8-cross-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F087.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated product-price verification and forum navigation consume most actions. A guessed Reddit-style line-5 URL fails near the end; the agent acknowledges lines 5\u20138 cannot be completed and submits only 1\u20134.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 117,
+      "line_end": 117,
+      "quote": "- says: Product 8: $64.95. Now let me re-verify the earlier products' prices via search URLs since those observations were superseded."
+    },
+    {
+      "line_start": 362,
+      "line_end": 362,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/f/videos/t3_11jvnzw\"}"
+    },
+    {
+      "line_start": 366,
+      "line_end": 366,
+      "quote": "- thinking: Wrong URL. I have 2 turns left. I cannot complete lines 5-8. Let me just submit the answer with what I completed: lines 1, 2, 3, 4."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "010317ea6bf872ac4784e0c751b8ebc11adc99beb2b8180da3a271559d1e2e9f",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

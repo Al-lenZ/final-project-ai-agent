@@ -1,0 +1,41 @@
+{
+  "sample_id": "F077",
+  "condition": "multitab_parallel",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F077.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent explicitly chooses Men Deodorant Antiperspirant as the cheapest perspirant-containing item. This agrees with literal substring contains but differs from the generator's alphabetic-token criterion expecting REXONA Anti-Perspirant. Other cart items pass; potential task-spec mismatch needs adjudication.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "2. search term \"deodorant\", keyword \"perspirant\""
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- other checks: {\"answered_all\": true, \"extra_items\": {\"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\": 1}}"
+    },
+    {
+      "line_start": 43,
+      "line_end": 43,
+      "quote": "- **Line 2 (deodorant/perspirant):** \"Men Deodorant ... Antiperspirant ...\" $4.52 (cheapest among antiperspirants)"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "9eaa4884b016eed71788c6266c162fd9784a6935739877a6989f249461800b04",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

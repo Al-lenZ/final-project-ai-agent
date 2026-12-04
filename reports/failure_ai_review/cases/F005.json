@@ -1,0 +1,40 @@
+{
+  "sample_id": "F005",
+  "condition": "orchestrated",
+  "template": "add_with_options",
+  "n": "2",
+  "episode": "add_with_options-n2-diverse-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F005.md",
+  "primary": "other",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Shared-cart workers remove each other's required items; recovery eventually leaves both checked items correct, but the planner exhausts its six dispatch turns without submitting. Shared-state destructive interference is not cleanly represented by the existing wrong-tab/duplicate-write labels, so this case needs taxonomy/adjudication review rather than a forced specific label.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 29,
+      "line_end": 29,
+      "quote": "- says: Both sub-agents conflicted (they shared the same cart session and removed each other's items). Let me run this sequentially in a single agent instead."
+    },
+    {
+      "line_start": 375,
+      "line_end": 375,
+      "quote": "Report: Final state: cart is empty \u2014 the cart page now shows \"You have no items in your shopping cart.\" (http://localhost:7770/checkout/cart/)."
+    },
+    {
+      "line_start": 470,
+      "line_end": 470,
+      "quote": "Report: Confirmation appeared: YES \u2014 alert shown: \"You added Laptop Case 13.3 Inch Briefcase Military-Grade Protection with Detachable Belt Bag, Compatible All Model of 13.3 Inch MacBook Air & MacBook Pro and Most Popular 13-14 Inches Notebooks,Gray to your shopping cart.\""
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "4ce64c927cb31e39c07c30cd6c4a9a68a6262f995d326b1325a713be51dc1d2d",
+  "source_inspection": "Structured reports/outcome and complete planner source23-57; cart checks both true but final answer None.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

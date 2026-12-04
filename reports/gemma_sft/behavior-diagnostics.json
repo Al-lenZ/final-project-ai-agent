@@ -1,0 +1,38 @@
+{
+  "base": {
+    "tasks": 24,
+    "submitted": 10,
+    "episodes_with_parallel_calls": 1,
+    "episodes_with_concurrent_browser_actions": 1,
+    "totals": {
+      "llm_calls": 799,
+      "input_tokens": 11452872,
+      "cached_tokens": 5403107,
+      "output_tokens": 41026,
+      "reasoning_tokens": 0,
+      "browser_actions": 794,
+      "malformed_calls": 0,
+      "action_errors": 0,
+      "no_call_turns": 0,
+      "length_stops": 0
+    }
+  },
+  "sft": {
+    "tasks": 24,
+    "submitted": 24,
+    "episodes_with_parallel_calls": 16,
+    "episodes_with_concurrent_browser_actions": 16,
+    "totals": {
+      "llm_calls": 91,
+      "input_tokens": 1937497,
+      "cached_tokens": 330289,
+      "output_tokens": 9290,
+      "reasoning_tokens": 0,
+      "browser_actions": 96,
+      "malformed_calls": 0,
+      "action_errors": 1,
+      "no_call_turns": 0,
+      "length_stops": 0
+    }
+  }
+}

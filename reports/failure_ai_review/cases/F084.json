@@ -1,0 +1,43 @@
+{
+  "sample_id": "F084",
+  "condition": "sequential",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F084.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent follows the literal second word 14-Position, verifies the same cheapest product, and reports the fixed point. Frozen references instead follow Position due to leading-digit stripping. Repeated verification occurs, but the primary score mismatch is affected by task-spec ambiguity.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "In each step, look only at the products on the first page of results, in the default sort order, and find the cheapest of them. The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 177,
+      "line_end": 177,
+      "quote": "- says: Step 3 results (default Relevance sort), page 1 prices: 84.99, 11.96, 50.83, 18.99, 23.09, 12.99, 15.99, 19.99, 17.95, 17.99, 36.47, 243.06 \u2192 cheapest $11.96. That loops back, so let me carefully verify Step 1 from an actual observation."
+    },
+    {
+      "line_start": 361,
+      "line_end": 361,
+      "quote": "- thinking: Confirmed: step 2 = \"Living\" search, cheapest on page 1 = $11.96 (\"Adjustable 14-Position Floor Sofa, Purple Sectional Sofa Sofa Bed Futon...\"). Second word = \"14-Position\" \u2192 step 3 = \"14-Position\" search, cheapest = $11.96 \u2192 second word \"14-Position\" \u2192 loops for steps 3-8 all $11.96."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b59441768ae0a53ffac0adf00da0d93ac2d4d8e1b15267718a4be807ad8edf70",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

@@ -1,0 +1,54 @@
+{
+  "sample_id": "F018",
+  "condition": "multitab_parallel",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F018.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The chain instruction specifies the second space-separated word with attached punctuation removed, but the checker normalizer additionally strips leading digits:14-Position becomes Position. The agent follows14-Position and reports a fixed point, while the committed chain expects Position at step3. This is a possible task-specification/checker ambiguity, so attributing the downstream wrong answers to a model misread alone is not justified. Human adjudication is needed.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "- item 3: expected = 8.56, got = 11.96, correct = false"
+    },
+    {
+      "line_start": 212,
+      "line_end": 212,
+      "quote": "- says: Step 3 verified: $11.96 \u2192 second word \"14-Position\" again (loop candidate). Let me verify step 1's page and test the punctuation-stripped variant."
+    },
+    {
+      "line_start": 414,
+      "line_end": 414,
+      "quote": "Step 3 \"14-Position\" page confirmed cheapest $11.96 (\"Adjustable 14-Position Floor Sofa...\"). Second word \"14-Position\" \u2192 fixed point. Steps 4-8 all $11.96."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "644840f0927201b84f8fc2c3b20300d0881416fe2f325cffb888619e6f69d6f5",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "additional_reference": {
+    "path": "src/multitab/tasks.py",
+    "line": 232,
+    "quote": "word = re.sub(r\"^[^A-Za-z]+|[^A-Za-z]+$\", \"\", words[1])",
+    "sha256": "623d441105640cff8c5e4a6e19fb269ff54aae0df22beecd19314bdcd719774a"
+  },
+  "reference_task": {
+    "path": "data/tasks_v3.jsonl",
+    "id": "search_chain-n8-chain-s0",
+    "committed_step3_term": "Position",
+    "sha256": "d67473e3c48212c0939895a101ff8a89888690ec796cb6ab8a1b7b17dca6270a"
+  },
+  "revision_reason": "Corrected provisional value-error attribution after inspecting committed chain specification/normalizer; no reference labels used.",
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

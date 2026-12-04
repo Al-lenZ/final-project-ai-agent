@@ -1,0 +1,47 @@
+{
+  "sample_id": "F095",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F095.md",
+  "primary": "budget_exhausted",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The single item was completed correctly (checker: item 1 comments = 1, matching = 1, correct = true), so the episode failed because the orchestrator reached its turn limit without submitting the required final JSON answer (final answer: None). Its turns were consumed by the price lookup, an initial forum-posting dispatch whose sub-agent burned its whole budget looping on the submission's external YouTube title link instead of the comments link, two retry dispatches for that same navigation problem, a verification dispatch, and a failed duplicate-cleanup dispatch triggered after the orchestrator misattributed other users' identical comments to its own timed-out sub-agents. Because the orchestrator itself kept making progress (the correct comment was posted) and the terminal failure is the missing final answer at the turn limit, budget_exhausted is primary; the sub-agents' repeated failed clicks on the external link are the clearest contributing failure and are recorded as navigation_failure.",
+  "limitations": [
+    "The compact transcript truncates many sub-agent observations and messages, and sub-agents repeatedly note their observations were superseded, so page contents and the exact effect of individual clicks (e.g., whether sub-3's final Post click registered) cannot be fully verified.",
+    "The orchestrator's turn limit value is not stated; it is inferred from the six orchestrator turns shown plus the turn_limit status.",
+    "The provenance of the duplicate P646 comments (this episode's sub-agents vs. parallel runs under other mtpool accounts) cannot be conclusively established from the transcript; the checker's comments = 1 indicates only one comment is attributed to this episode.",
+    "The primary label is contestable: the sub-agent navigation loops are the earliest observable failure and caused the retry overhead that consumed the budget, so navigation_failure could be argued as primary instead of budget_exhausted."
+  ],
+  "evidence": [
+    {
+      "line_start": 14,
+      "line_end": 14,
+      "quote": "Final answer: `None`"
+    },
+    {
+      "line_start": 31,
+      "line_end": 31,
+      "quote": "The forum agent ran out of turns. Let me retry with a more focused instruction."
+    },
+    {
+      "line_start": 152,
+      "line_end": 152,
+      "quote": "We accidentally clicked link to YouTube! The submission link went to YouTube."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "11e5c9f529a524105beddab183fea1eb526c908e44c633e7c97b2f0b208730fa",
+  "attempt": 5,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [
+    "quote must be an exact substring of the cited source lines"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

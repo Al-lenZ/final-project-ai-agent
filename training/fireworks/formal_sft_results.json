@@ -1,0 +1,32 @@
+{
+  "job_id": "11160604",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "steps": 257,
+  "input_tokens": 37959605,
+  "all_losses_finite": true,
+  "all_gradients_finite_and_nonzero": true,
+  "final_cumulative_tokens_per_second": 9120.839692952295,
+  "resource_seconds": 4349.568831920624,
+  "whole_walltime_estimate_usd": 62.82710534996456,
+  "billing": {
+    "month_spend_usd": 73.84,
+    "before_formal_usd": 12.51,
+    "increase_usd": 61.33,
+    "prepaid_balance_usd": 127.16,
+    "budget_remaining_usd": 126.16,
+    "usage_limit_usd": 200,
+    "auto_reload": false,
+    "note": "UI accrued usage, may lag; delta is not a per-job invoice."
+  },
+  "gpu_deleted": true,
+  "active_trainers": 0,
+  "active_deployments": 0,
+  "training_checkpoints": 13,
+  "final_checkpoint": "step-257",
+  "inference_checkpoint": "step-257-481c7ab0",
+  "restore_reference": "cross_job://mt-gemma-sft-20261115-v1/step-257",
+  "provider_retention_until": "2026-12-15",
+  "quality_evaluated": false,
+  "resume_from_this_checkpoint_tested": false
+}

@@ -1,0 +1,43 @@
+{
+  "sample_id": "F036",
+  "condition": "sequential",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F036.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "For item 2, on the correct 'deodorant' results page (first page, default sort), the agent read 'Men Deodorant Antiperspirant' as costing $4.52, declared it the cheapest 'perspirant' match, and clicked to add it (Turn 5), then re-confirmed the same pick during verification (Turn 13). The checker shows the correct cheapest keyword-matching product was the REXONA Teens Anti-Perspirant spray (which the agent's own listing prices at $15.99) and that the Men Deodorant stick it added is an extra item \u2014 so the $4.52 price/product pairing was misread on the right page. Items 1, 3, and 4 were all correct, making this single misread at Turn 5 the earliest failure explaining the episode.",
+  "limitations": [
+    "Page content is omitted from the compact transcript, so the actual listed price of the 'Men Deodorant ... Antiperspirant' product cannot be directly verified; the misread is inferred from the checker outcome plus the agent's own price list",
+    "An alternative explanation \u2014 the checker matching 'perspirant' as a whole word (so 'Antiperspirant' would not count, making this a keyword constraint issue) \u2014 cannot be fully excluded, though the task text says the name 'contains the keyword (case-insensitive)', which implies substring matching",
+    "The identity of click target f3e159 is not recorded; the add action is inferred from the agent's narration and the final cart contents"
+  ],
+  "evidence": [
+    {
+      "line_start": 49,
+      "line_end": 51,
+      "quote": "Men Deodorant Antiperspirant ($4.52)"
+    },
+    {
+      "line_start": 89,
+      "line_end": 89,
+      "quote": "Deodorant confirmed: $4.52 Men Deodorant Antiperspirant is cheapest"
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "b4819e95aba21cfda46d432f7887ce9b1c83aa3c1a078ed6613e064010908695",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

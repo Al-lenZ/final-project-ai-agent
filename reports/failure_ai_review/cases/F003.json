@@ -1,0 +1,40 @@
+{
+  "sample_id": "F003",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "8",
+  "episode": "price_to_forum-n8-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F003.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The planner initially treats the supplied comment codes as product/SKU constraints, leading workers to reject found products and search for nonexistent P-codes. Later dispatches recover seven writes, but a remaining forum-posting failure and planner turn exhaustion prevent completion. This is not a proven wrong-tab action or a merge of wholly correct reports.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 37,
+      "line_end": 37,
+      "quote": "- call `dispatch` {\"subtasks\":[\"On the shopping website http://localhost:7770, search for and find the product whose name starts with \\\"\u3010\u9f0e\u5b63 DING JI\u3011Loose Leaf Tea Black tea ,Organic Oolong Tea , Tea Bags, 100% Natural High Mountain Tea From Taiwan. Chinese Teabags (Oolong Teabags-4 Packs)\\\" and which has a product code starting with P832. Report its exact current price (including currency symbol). Then go to the fo ...[5049 more chars]"
+    },
+    {
+      "line_start": 46,
+      "line_end": 46,
+      "quote": "- says: The P-codes don't appear as SKUs. Let me investigate the site's structure while posting the one confirmed price."
+    },
+    {
+      "line_start": 247,
+      "line_end": 247,
+      "quote": "Report: Incomplete. On http://localhost:7770 I found exactly one product whose name starts with \"Fuzzy Socks Non-skid Slipper Socks Keep Warm Floor Socks Holiday Socks Hosiery\" (/catalogsearch/result/?q=Fuzzy+Socks...). Its listed price is $34.14, but its product code/SKU reads B0756YMLGS \u2014 no P321-prefixed product code was found for it (a P321 search returned no matching items). Because no product with a code starting \"P321\" could be confirmed, I did not post a comment on the forum (http://127.0.0.1:9999, /f/RhodeIsland, submission \"The Worm Moon of March rising over Beavertail Lighthouse, la"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "d8f8f7e17f42f3ea31a1af2e49cbb97f36339fd55180d47f45d82a6122a16943",
+  "source_inspection": "Structured subagent/task/outcome review plus planner turns1-6 (source34-74).",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,47 @@
+{
+  "sample_id": "F079",
+  "condition": "orchestrated",
+  "template": "cheapest_search_to_cart",
+  "n": "8",
+  "episode": "cheapest_search_to_cart-n8-similar-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F079.md",
+  "primary": "duplicate_write",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The only failing item is item 4 (candy/blue): the Wilton Blue Candy Melts ended at qty 2 (duplicate_units = 1). The orchestrator dispatched the item-4 subtask twice: once in its initial 8-subtask batch (sub-4) and again on turn 2 as a reworded be-efficient variant (sub-9). Both sub-agents shared one cart/session and each clicked Add to Cart for the same cheapest blue product ($7.99 Wilton), so the same write was performed twice by two sub-agents. Sub-4 additionally clicked the add-to-cart button a second time (f5e233) while intending to open the cart to verify, then saw Qty 2 and tried to repair it (typed qty 1, clicked Update Shopping Cart) but hit its sub-agent turn limit before the correction registered. The orchestrator received exactly one report per item (item 4's report came from sub-9, since sub-4 ended at turn_limit with no report), so it never detected the double write and submitted [1..8]. The errant second click and the never-registered cart update are secondary navigation failures; the turn limit only blocked the repair, it did not create the duplicate.",
+  "limitations": [
+    "The orchestrator's turn-2 reasoning is not shown and the turn-1 dispatch result is truncated, so why item 4 was re-dispatched cannot be determined from the transcript.",
+    "Sub-agent executions are interleaved and many observations are marked superseded or truncated; with three add-to-cart clicks total (two by sub-4, one by sub-9) but a final qty of 2, it cannot be determined which two clicks registered.",
+    "Page content is omitted, so refs f1e230, f5e233 and f3e233 cannot be independently verified as add-to-cart buttons; identification relies on the agents' own statements, which include admitted reconstruction.",
+    "Whether sub-4's final Update Shopping Cart click would have registered is unknown; the sub-agent hit its turn limit immediately after, so the failed repair cannot be separated from the truncation."
+  ],
+  "evidence": [
+    {
+      "line_start": 42,
+      "line_end": 42,
+      "quote": "You are on a shopping website at http://localhost:7770 and already logged in. Go to the search page (http://localhost:7770/search?q=candy) and search for the term"
+    },
+    {
+      "line_start": 553,
+      "line_end": 553,
+      "quote": "with the Wilton Blue Candy Melts at Qty 2 (it was already present at qty 1, so my single click added one unit \u2192 2)"
+    },
+    {
+      "line_start": 331,
+      "line_end": 331,
+      "quote": "Actually I clicked \"Add to Cart\" twice (f1e230 and f5e233)"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "65969e5052d55531c10a281bf1475065e3d3154de52de932f68e4dbe377dd24c",
+  "attempt": 5,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [
+    "quote must be an exact substring of the cited source lines"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

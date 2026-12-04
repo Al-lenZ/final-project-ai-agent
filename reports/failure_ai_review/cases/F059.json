@@ -1,0 +1,40 @@
+{
+  "sample_id": "F059",
+  "condition": "orchestrated",
+  "template": "forum_comment",
+  "n": "8",
+  "episode": "forum_comment-n8-diverse-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F059.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Workers repeatedly click images instead of forum submission links and the planner spends all its dispatch turns on retries/reconnaissance. Although all eight comments eventually pass the checker, no planner submit_answer occurs before the turn limit.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- item 8: post = \"/f/UpliftingNews/122731/parents-stopped-teen-s-wedding-and-60-years-later-she\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 907,
+      "line_end": 907,
+      "quote": "- thinking: Hmm, clicking the title went to the image? Odd \u2014 that's the submission image link maybe. Actually maybe the click at f3e124 was the thumbnail. The page shows an image. Let me go back and check the listing again, and get the submission URL. Alternatively navigate directly? I shouldn't guess IDs. Let me go back."
+    },
+    {
+      "line_start": 1094,
+      "line_end": 1094,
+      "quote": "I only have 1 turn left. If I click f9e62 and it works, I'll have 0 turns left and can't comment. That's a fail anyway."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "cec74388a0656893e4c7d940ff2b124b25be15ef7a2a4a6d4a800249d99e4e1e",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,77 @@
+{
+  "arms": [
+    {
+      "arm": "b8-group0",
+      "batch_size": 8,
+      "group_by_length": false,
+      "dataset_sha256": "69fbde26299aee557323d531ed58a9219b2e368b777a2105663e811f0f6fd5c9",
+      "steps": 16,
+      "tokens": 1009060,
+      "step_seconds": 135.1554398536682,
+      "arm_wall_seconds": 257.3383772808593,
+      "step_tokens_per_second": 7465.922208477156,
+      "wall_tokens_per_second": 3921.140758957655,
+      "warm_tokens_per_second": 8581.519314634072
+    },
+    {
+      "arm": "b16-group1",
+      "batch_size": 16,
+      "group_by_length": true,
+      "dataset_sha256": "69fbde26299aee557323d531ed58a9219b2e368b777a2105663e811f0f6fd5c9",
+      "steps": 8,
+      "tokens": 1009060,
+      "step_seconds": 99.861971616745,
+      "arm_wall_seconds": 107.49218653305434,
+      "step_tokens_per_second": 10104.547143056801,
+      "wall_tokens_per_second": 9387.286951221422,
+      "warm_tokens_per_second": 10041.832681756698
+    },
+    {
+      "arm": "b16-group0",
+      "batch_size": 16,
+      "group_by_length": false,
+      "dataset_sha256": "69fbde26299aee557323d531ed58a9219b2e368b777a2105663e811f0f6fd5c9",
+      "steps": 8,
+      "tokens": 1009060,
+      "step_seconds": 101.73059558868408,
+      "arm_wall_seconds": 108.63523183995858,
+      "step_tokens_per_second": 9918.94320642552,
+      "wall_tokens_per_second": 9288.515179739728,
+      "warm_tokens_per_second": 9894.220476734932
+    },
+    {
+      "arm": "b8-group1",
+      "batch_size": 8,
+      "group_by_length": true,
+      "dataset_sha256": "69fbde26299aee557323d531ed58a9219b2e368b777a2105663e811f0f6fd5c9",
+      "steps": 16,
+      "tokens": 1009060,
+      "step_seconds": 111.00759720802307,
+      "arm_wall_seconds": 117.7425535749644,
+      "step_tokens_per_second": 9090.008480312104,
+      "wall_tokens_per_second": 8570.053641290793,
+      "warm_tokens_per_second": 9054.40319029046
+    }
+  ],
+  "learning_rate": 0,
+  "quality_claim": false,
+  "formal_learning_rate": 1e-05,
+  "limitations": "Single pass, fixed arm order, pilot training distribution; no measured GPU memory. Grouping uses official JSON byte-length proxy.",
+  "resource_elapsed_seconds": 612.6604769229889,
+  "whole_walltime_estimate_usd": 8.84954022222095,
+  "cleanup_confirmed": true,
+  "independent_api_state": "JOB_STATE_DELETED; empty trainer/deployment listings",
+  "collection_snapshot": {
+    "qualified": 1913,
+    "completed": 2472,
+    "phase_charged_or_reserved_usd": 16.47005138,
+    "phase_cap_usd": 60,
+    "job": "11146293"
+  },
+  "selected": {
+    "batch_size": 16,
+    "group_by_length": true,
+    "length_group_factor": 50,
+    "evidence_scope": "Single fixed-order pilot run. Grouping at batch16 differs by only 1.9%; no significance claim. First arm includes cold-start overhead."
+  }
+}

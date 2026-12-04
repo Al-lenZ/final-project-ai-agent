@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-11T20:12:23.981993+00:00",
+  "original_full_verifier": "completed; exactly one mismatch; all other checked pages matched",
+  "known_difference": {
+    "forum": "books",
+    "path": "/f/books/124260/adults-reading-to-each-other-out-loud",
+    "field": "comments",
+    "committed": 3,
+    "live": 0
+  },
+  "relevance": "No task in the source or supplemental suites refers to /f/books; no task/checker answer affected.",
+  "ground_truth_modified": false,
+  "site_modified_to_match": false,
+  "task_sha256": {
+    "data/tasks_v3.jsonl": "d67473e3c48212c0939895a101ff8a89888690ec796cb6ab8a1b7b17dca6270a",
+    "data/tasks_forum.jsonl": "cc81635d147887dbd53674ebeaf3e06427df97598cc800fd544f9a090c64905b",
+    "data/supplement_v3.jsonl": "2eb07b0f0694b1df8885105693cfa184ca8ae1cf639e94e15edac834b5fdcb37",
+    "data/supplement_timing_v3.jsonl": "9b39f4f35b4a5165971c3c2624044c4de82e6d08b9c98d9620ad1775d82b41ae",
+    "data/supplement_validation_v3.jsonl": "3b7e39688f1a6514b875adf6e1d63900e7b2626330acb00b87697c8309e3d365"
+  },
+  "execution_architecture": "Local browser and agent, EC2 sites over SSH forwards; no Sail or AWS key uploaded.",
+  "followup_task_sha256": "3b7e39688f1a6514b875adf6e1d63900e7b2626330acb00b87697c8309e3d365",
+  "environment_archive_sha256": "c7bd744908ad8e9857a33b87411d4fbed463126194d8cdf70fb38617a6a15bc1"
+}

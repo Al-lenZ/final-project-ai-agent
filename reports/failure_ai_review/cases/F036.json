@@ -1,0 +1,41 @@
+{
+  "sample_id": "F036",
+  "condition": "sequential",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F036.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent explicitly includes Men Deodorant Antiperspirant at 4.52 as containing perspirant and chooses it over REXONA at 15.99. That is consistent with literal substring contains, whereas _keyword_target constructs matches from whole alphabetic tokens. Possible task-spec mismatch, not established ignored-keyword behavior.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "2. search term \"deodorant\", keyword \"perspirant\""
+    },
+    {
+      "line_start": 49,
+      "line_end": 49,
+      "quote": "- says: Products with \"perspirant\": Men Deodorant Antiperspirant ($4.52), Suave ($58.71), Suave 2ct ($49.77), Lancome Anti-Perspirant ($30.00), Rexona ($15.99), Degree ($26.77), Green Tidings ($40.78). Cheapest: $4.52."
+    },
+    {
+      "line_start": 89,
+      "line_end": 89,
+      "quote": "- says: Deodorant confirmed: $4.52 Men Deodorant Antiperspirant is cheapest \u2713. Now checking instant coffee."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b4819e95aba21cfda46d432f7887ce9b1c83aa3c1a078ed6613e064010908695",
+  "source_inspection": "Full source lines 38\u201394 and generator _keyword_target lines 389\u2013410.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

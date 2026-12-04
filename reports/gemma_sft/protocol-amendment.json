@@ -1,0 +1,22 @@
+{
+  "created_unix": 1794770009.331726,
+  "before_any_evaluation_model_call": true,
+  "automatic_sdk_retries": 0,
+  "explicit_transient_request_retries": 1,
+  "retry_delay_seconds": 2,
+  "applies_to": [
+    "base",
+    "sft"
+  ],
+  "policy_outcome_retries": 0,
+  "reason": "Original independent baseline stopped after Sail HTTP 500 failures; its credential cleanup occurred before new worker initialization. Retry only unresolved transport requests; preserve all charged reservations.",
+  "failed_initial_job": "11161753",
+  "diagnostic_job": "11161854",
+  "evaluation_job": "11161885",
+  "source_sha256": {
+    "training/evaluation/paired.py": "5e904194e750a8cf38fc5302fef8de1464d729a226aa4badb0e8db394645d6ec",
+    "training/evaluation/controller.py": "34a6180fccb8541fa905ab980f66db415b2ab6a4eed3f72cc5dde0ee0e938b2c",
+    "src/multitab/agent.py": "67272b419cc1890eb3a8e3c9171da6c35dfc3337be109b1be005b4d7c452aa67",
+    "src/multitab/run.py": "3f3531d019399c702b38cdf2177831b8e8a29ade7525b67c6d4efaf317477fef"
+  }
+}

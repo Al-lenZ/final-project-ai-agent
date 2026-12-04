@@ -1,0 +1,43 @@
+{
+  "sample_id": "F070",
+  "condition": "sequential",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F070.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent repeatedly verifies the 14-Position fixed point, consistent with the literal second word. Expected later steps instead use Position due to digit stripping in the generator. The instruction/reference ambiguity explains the score mismatch; repeated verification is also visible.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "In each step, look only at the products on the first page of results, in the default sort order, and find the cheapest of them. The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 167,
+      "line_end": 167,
+      "quote": "- says: Step 3 cheapest = $11.96 \u2192 second word \"14-Position\" again (loop). Let me verify the \"Living\" page to confirm Step 2's cheapest."
+    },
+    {
+      "line_start": 367,
+      "line_end": 367,
+      "quote": "With 1 turn left, I must submit. I only have verified data for steps 1 and 2, and the chain loops between \"Living\" and \"14-Position\". Since step 2's result is \"Adjustable 14-Position Floor Sofa...\" \u2192 second word \"14-Position\", and step 3 = \"14-Position\" search \u2192 cheapest is presumably the same \"Adjustable 14-Position Floor Sofa\" at $11.96 \u2192 looping."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "3ea55993d35a040030a2c779ca7ade925b8ac5b8a33e842d67c14f82e1cdcc09",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

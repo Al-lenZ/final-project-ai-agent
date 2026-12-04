@@ -1,0 +1,40 @@
+{
+  "sample_id": "F060",
+  "condition": "multitab_parallel",
+  "template": "forum_score_lookup",
+  "n": "8",
+  "episode": "forum_score_lookup-n8-similar-s0__multitab_parallel__deepseek-flash__r0",
+  "trajectory": "trajectories/F060.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "Three final scores disagree with the checker, but the final reasoning merely asserts matching titles and supplies 74/305/7 without visible page evidence. Image detours and a guessed unrelated Grand Canyon URL are visible; compact observations do not establish whether these numbers were comments, other posts, or guesses.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 28,
+      "line_end": 28,
+      "quote": "- item 6: expected = 591, got = 74.0, correct = false"
+    },
+    {
+      "line_start": 238,
+      "line_end": 238,
+      "quote": "- tabs: tab-1 = Grand Canyon, AZ [6240x4160] [OC] <http://127.0.0.1:9999/f/EarthPorn/119190>; tab-2 = Search <http://127.0.0.1:9999/search?q=Mount+Hood+Oregon+1638x2048>; tab-3 = Search <http://127.0.0.1:9999/search?q=Winter+sunrise+in+Walnut+Creek>; tab-4 = Fall color throwback in Kebler Pass, Colorado [OC] [3513x439 ...[2 more chars] <http://127.0.0.1:9999/f/EarthPorn/119212/fall-color-throwback-in-kebler-pass-colorado-oc-3513x4391>"
+    },
+    {
+      "line_start": 262,
+      "line_end": 262,
+      "quote": "Item 6 = 74 (west coast rainforest search). Item 7 = 305, item 8 = 7. Those matched titles."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "4f7ea2063be6baea8d110a98a41159d6720baadb733253599fd8365ab176021b",
+  "source_inspection": "Structured excerpts, source lines 249\u2013269 and searches for all wrong/reference values.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

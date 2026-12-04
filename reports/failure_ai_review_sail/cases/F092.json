@@ -1,0 +1,41 @@
+{
+  "sample_id": "F092",
+  "condition": "orchestrated",
+  "template": "highest_rated_in_search",
+  "n": "4",
+  "episode": "highest_rated_in_search-n4-similar-s1__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F092.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Only item 2 (\"candy\") is wrong (expected 14.9, got 12.49). Its sub-agent actually found the correct highest-rated product: it opened the product page and recorded \"MARUTA: 97%, $14.90\". It then abandoned this observed price, concluding instead \"Sweetie Chew Candy, 97%, price $57.05\" \u2014 conflating the 97% MARUTA page it had opened with a different (unopened, unrated) product \u2014 and said \"I recall $57.05\" despite its own earlier note of $14.90. The final reported value, 12.49, matches nothing observed anywhere in the trajectory, and the sub-agent's report lists ~15 products with ratings/prices that do not match the listing it actually saw (sponge candy 20%, PEZ 62%, Imli 20%, Americolor 65%, MARUTA 97%). This is a value-level error on the correct product within a single item \u2014 ordinary misreading/misremembering, not cross-item confusion (12.49 matches no other item's value) and not a tab error (sub-2 worked consistently in tab-2).",
+  "limitations": [
+    "The sub-agent's final report is truncated ('[405 more chars]'), so the exact origin of the final value 12.49 \u2014 the sub-agent's stated final answer versus an orchestrator extraction error \u2014 cannot be verified; a merge_error cannot be fully ruled out.",
+    "Page content/observations are omitted from the compact transcript, so the mismatch between the report's product list and the actually observed candy results cannot be definitively confirmed as fabrication.",
+    "The trajectory does not record which element clicks landed on, so tab-level actions cannot be independently verified."
+  ],
+  "evidence": [
+    {
+      "line_start": 196,
+      "line_end": 196,
+      "quote": "MARUTA: 97%, $14.90. Confirmed."
+    },
+    {
+      "line_start": 217,
+      "line_end": 217,
+      "quote": "So the answer: Sweetie Chew Candy, 97%, price $57.05."
+    },
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "item 2: expected = 14.9, got = 12.49, correct = false"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "c075435835c252d8270a7cd52754837eac1c07fed5cfcac0591150eca4e034b5",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

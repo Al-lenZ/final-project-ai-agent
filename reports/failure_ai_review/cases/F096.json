@@ -1,0 +1,41 @@
+{
+  "sample_id": "F096",
+  "condition": "sequential",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s0__sequential__deepseek-flash__r2",
+  "trajectory": "trajectories/F096.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Wrong shop search routing and repeated forum/product revisits delay retrieval. The correct price is obtained only at the final turn, when the agent acknowledges it cannot open the forum submission, type and post within the remaining budget. No comment is written.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 62,
+      "line_end": 62,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=bubble+candle\"}"
+    },
+    {
+      "line_start": 66,
+      "line_end": 66,
+      "quote": "- thinking: Found price: $19.99 for the exact product. But I have 1 turn left and need to post the comment. I can't do it in one turn (need to open submission, then type comment, then submit). Hmm, turns left: 1."
+    },
+    {
+      "line_start": 68,
+      "line_end": 68,
+      "quote": "I must use my last turn wisely. Perhaps I can navigate directly to the submission URL and then... no more turns."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "6f32f89ccc3f1573e2dc9f10a7655696d84b3375d61c44400f6bbad793d47cd6",
+  "source_inspection": "Structured excerpts and source lines 29\u201361.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

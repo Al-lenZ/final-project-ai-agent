@@ -1,0 +1,32 @@
+{
+  "method": "Offline literal-rule audit; possible instruction/reference inconsistencies, not a corrected scoring oracle.",
+  "source_sha256": {
+    "data/tasks_v3.jsonl": "d67473e3c48212c0939895a101ff8a89888690ec796cb6ab8a1b7b17dca6270a",
+    "data/search_pages.json": "ef02454dcb727233a83813907b9064cbf2818e7291c54bc56ed5d4d52959628c",
+    "src/multitab/tasks.py": "623d441105640cff8c5e4a6e19fb269ff54aae0df22beecd19314bdcd719774a"
+  },
+  "issues": [
+    {
+      "task_id": "cheapest_search_to_cart-n4-diverse-s1",
+      "item": 2,
+      "issue": "keyword_token_vs_substring",
+      "keyword": "perspirant",
+      "query": "deodorant",
+      "literal_winner": {
+        "name": "Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick",
+        "price": 4.52
+      },
+      "reference_winner": "REXONA Teens Tropical Energy Spray Deodorant 102 ml -24 hours Anti-Perspirant Deodorant"
+    },
+    {
+      "task_id": "search_chain-n8-chain-s0",
+      "item": 3,
+      "issue": "chain_digit_stripping",
+      "literal_term": "14-Position",
+      "reference_term": "Position"
+    }
+  ],
+  "followup_affected_ids": [
+    "search_chain-n8-chain-s0"
+  ]
+}

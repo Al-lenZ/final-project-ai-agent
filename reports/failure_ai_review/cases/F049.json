@@ -1,0 +1,40 @@
+{
+  "sample_id": "F049",
+  "condition": "multitab",
+  "template": "price_to_forum",
+  "n": "2",
+  "episode": "price_to_forum-n2-cross-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F049.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "After finding both correct prices, the agent repeatedly re-confirms the product pages. Both required comments eventually succeed, but the last turn is used to click Post and there is no final submit_answer, making the episode a failure despite complete side effects.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 18,
+      "line_end": 18,
+      "quote": "- item 2: post = \"/f/space/134140/kazakhstan-impounds-property-of-russian-cosmodrome-operator\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 65,
+      "line_end": 65,
+      "quote": "- says: Product 2 confirmed: $14.29. Let me re-confirm product 1's page price while searching the forum."
+    },
+    {
+      "line_start": 138,
+      "line_end": 138,
+      "quote": "I have 1 turn left. Click Post, then submit_answer... but submit_answer requires another turn. I have 1 turn left \u2014 I'll click post and then need to submit. Hopefully turn count allows. Let me click Post now."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "70cd532273df851fc4f2c4f6dffa209d39a9217945b5248eddf592cfbc50175a",
+  "source_inspection": "Structured excerpts and full source lines 35\u201380.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

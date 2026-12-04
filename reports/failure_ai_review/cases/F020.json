@@ -1,0 +1,40 @@
+{
+  "sample_id": "F020",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F020.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Although workers find the requested candle price, the planner mistakes the supplied comment codeP197 for a SKU that must be located on the shop. Repeated identifier investigations and no-result searches consume dispatch/worker budgets, and no forum comment is posted. The extra identifier requirement is visible; classification as navigation failure is provisional because the taxonomy has no explicit instruction-misinterpretation category.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 27,
+      "line_end": 27,
+      "quote": "- says: The reported code looks like an ASIN rather than the store's P-code. Let me re-check the product page and simultaneously locate the forum submission."
+    },
+    {
+      "line_start": 58,
+      "line_end": 58,
+      "quote": "Report: CODE: B09655QSZS | PRICE: $19.99"
+    },
+    {
+      "line_start": 444,
+      "line_end": 444,
+      "quote": "Report: Query \"P197\" (http://localhost:7770/catalogsearch/result/?q=P197): Your search returned no results \u2014 0 products, so there are no top-10 results and no bubble candle product."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "9716d38762e2f4b46b51a28d907dd8e4cb9b441cd6d62759c3ed8622aca21a0d",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

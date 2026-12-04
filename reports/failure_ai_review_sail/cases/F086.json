@@ -1,0 +1,43 @@
+{
+  "sample_id": "F086",
+  "condition": "orchestrated",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F086.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "For item 2, sub-agent 2 applied substring semantics to the keyword 'perspirant', explicitly treating unhyphenated 'Antiperspirant' names as matches, and added the $4.52 'Men Deodorant ... Original Antiperspirant ...' as the cheapest match. The checker's keyword filter instead yields the REXONA 'Anti-Perspirant' product as the cheapest valid match; that product was never added (qty = 0) and the Men Deodorant appears as an extra cart item. This misapplication of the keyword filter on the correct results page is the earliest failure explaining the outcome; items 1, 3 and 4 were completed correctly, with no cross-item, wrong-tab, duplicate, or merge errors visible.",
+  "limitations": [
+    "The compact transcript omits the rendered page content, so the product names and prices the sub-agent listed cannot be independently verified; an unnoticed price misread on the Men Deodorant cannot be fully ruled out.",
+    "The checker's exact keyword-matching rule is not documented in the transcript; the inference that it requires 'perspirant' as a standalone token (matching hyphenated 'Anti-Perspirant' but not 'Antiperspirant') is derived from the expected-product outcome, so the choice between constraint_violation and misread_value is not certain.",
+    "Sub-agent messages are truncated, though no evidence of cross-item or wrong-tab actions appears in what is shown."
+  ],
+  "evidence": [
+    {
+      "line_start": 97,
+      "line_end": 97,
+      "quote": "whose name contains \"perspirant\" (case-insensitive, which includes \"antiperspirant\" and \"anti-perspirant\")"
+    },
+    {
+      "line_start": 108,
+      "line_end": 108,
+      "quote": "The cheapest is the $4.52 Men Deodorant. Adding it to the cart."
+    },
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "name = \"REXONA Teens Tropical Energy Spray Deodorant 102 ml -24 hours Anti-Perspirant Deodorant\", qty = 0"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "f7c315320dd126981570c5be88fedbbf47a221ac70e4611ecfe6ee6f2d717520",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

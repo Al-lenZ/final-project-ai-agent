@@ -1,0 +1,40 @@
+{
+  "sample_id": "F080",
+  "condition": "sequential",
+  "template": "cheapest_rated_to_cart",
+  "n": "4",
+  "episode": "cheapest_rated_to_cart-n4-similar-s0__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F080.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated shampoo searches and product revisits use the budget. The final click adds the correct Sisley item, but there is no turn left for submitting [2], so status is turn_limit despite correct cart contents.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "- item 1: name = \"Sisley Shampoos, 280 ml\", qty = 1, options_ok = true, correct = true"
+    },
+    {
+      "line_start": 161,
+      "line_end": 161,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=Sisley+Shampoos+280+ml\"}"
+    },
+    {
+      "line_start": 166,
+      "line_end": 166,
+      "quote": "- call `click` {\"ref\":\"f35e134\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "e2aa9982d050018b67d03f67b99416c8130e06464b83427d20af99a6e6dd850f",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,54 @@
+{
+  "sample_id": "F019",
+  "condition": "multitab",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F019.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The chain instruction specifies the second space-separated word with attached punctuation removed, but the checker normalizer additionally strips leading digits:14-Position becomes Position. The agent follows14-Position and reports a fixed point, while the committed chain expects Position at step3. This is a possible task-specification/checker ambiguity, so attributing the downstream wrong answers to a model misread alone is not justified. Human adjudication is needed.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "- item 3: expected = 8.56, got = 11.96, correct = false"
+    },
+    {
+      "line_start": 87,
+      "line_end": 87,
+      "quote": "- thinking: Confirmed: step 3 (14-Position) cheapest = $11.96, product \"Adjustable 14-Position Floor Sofa, Purple...\" \u2192 second word \"14-Position\" \u2192 loop for steps 3-8."
+    },
+    {
+      "line_start": 89,
+      "line_end": 89,
+      "quote": "So answers: 1: 31.26, 2: 11.96, 3-8: 11.96."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "e0b69abdc11f69081751e333a43938af64b45f15393e25d751c024e4aab96ac3",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "additional_reference": {
+    "path": "src/multitab/tasks.py",
+    "line": 232,
+    "quote": "word = re.sub(r\"^[^A-Za-z]+|[^A-Za-z]+$\", \"\", words[1])",
+    "sha256": "623d441105640cff8c5e4a6e19fb269ff54aae0df22beecd19314bdcd719774a"
+  },
+  "reference_task": {
+    "path": "data/tasks_v3.jsonl",
+    "id": "search_chain-n8-chain-s0",
+    "committed_step3_term": "Position",
+    "sha256": "d67473e3c48212c0939895a101ff8a89888690ec796cb6ab8a1b7b17dca6270a"
+  },
+  "revision_reason": "Corrected provisional value-error attribution after inspecting committed chain specification/normalizer; no reference labels used.",
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

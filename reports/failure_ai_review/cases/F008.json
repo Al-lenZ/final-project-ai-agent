@@ -1,0 +1,38 @@
+{
+  "sample_id": "F008",
+  "condition": "sequential",
+  "template": "forum_score_lookup",
+  "n": "4",
+  "episode": "forum_score_lookup-n4-diverse-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F008.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The checker establishes incorrect numbers for items3 and4, but the selected trace does not expose the scores or exact clicked posts used to produce1 and52. Misreading, wrong-result selection and guessing cannot be distinguished from the available evidence; do not infer cross-item confusion merely from wrong values.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 21,
+      "line_end": 21,
+      "quote": "- item 3: expected = 3, got = 1.0, correct = false"
+    },
+    {
+      "line_start": 22,
+      "line_end": 22,
+      "quote": "- item 4: expected = 16, got = 52.0, correct = false"
+    },
+    {
+      "line_start": 170,
+      "line_end": 170,
+      "quote": "- call `submit_answer` {\"answer\":\"{\\\"1\\\": 42, \\\"2\\\": 2844, \\\"3\\\": 1, \\\"4\\\": 52}\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "3f87c3d46cb5bcda440121b18aa88196126158f1bbe2fb63d14bf45f333012a9",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

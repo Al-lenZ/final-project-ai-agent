@@ -1,0 +1,30 @@
+{
+  "results/supplement_probe/ledger.jsonl": {
+    "calls": 1,
+    "cost": "0.000033020000000000006"
+  },
+  "results/supplement_v2/run/ledger.jsonl": {
+    "calls": 1921,
+    "cost": "1.342499690000000093754"
+  },
+  "results/supplement_v2/smoke/ledger.jsonl": {
+    "calls": 72,
+    "cost": "0.04329987500000000327"
+  },
+  "results/supplement_v3/run/ledger.jsonl": {
+    "calls": 32379,
+    "cost": "22.804328165000001705057"
+  },
+  "results/supplement_v3/smoke/ledger.jsonl": {
+    "calls": 95,
+    "cost": "0.05767413500000000524"
+  },
+  "results/supplement_v3/timing/ledger.jsonl": {
+    "calls": 1385,
+    "cost": "0.742625685000000056215"
+  },
+  "results/supplement_v3/validation/ledger.jsonl": {
+    "calls": 2477,
+    "cost": "2.746262020000000083119"
+  }
+}

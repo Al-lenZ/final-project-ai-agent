@@ -1,0 +1,42 @@
+{
+  "sample_id": "F065",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "2",
+  "episode": "price_to_forum-n2-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F065.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "duplicate_write",
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Early dispatches repeatedly search for supplied P-labels as SKUs. Later the planner accepts other users' matching comments as completing line 2 and repeatedly retries line 1 without durable write accounting, yielding three new comments there, none on line 2, and no final submission.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 31,
+      "line_end": 31,
+      "quote": "- call `dispatch` {\"subtasks\":[\"Go to http://localhost:7770 (a shopping site). Search for \\\"BTaT Tea Cups Pack of 2 Glass Tea Cup\\\". Find the product whose name starts with \\\"BTaT- Tea Cups, Pack of 2\\\" and whose product code/SKU starts with P149. Open its product page. Report ONLY: the full product code (e.g. P149xyz) and the current price shown (e.g. $12.99). Be quick \u2014 just report those two items.\",\"Go to http:/ ...[375 more chars]"
+    },
+    {
+      "line_start": 55,
+      "line_end": 55,
+      "quote": "- says: Line 2 is confirmed (existing comments show the exact expected format `P741: $14.29`, matching my price). Now retrying the first forum post."
+    },
+    {
+      "line_start": 861,
+      "line_end": 861,
+      "quote": "- thinking: All 8 top-level comments contain \"P741: $14.29\". So a comment containing \"14.29\" already exists. Do NOT post anything."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c4cd43bef7a8c21f54ee3e3d185462c74a422c00b4f0e91532578dc4c6f81c37",
+  "source_inspection": "Structured excerpts and source planner lines 33\u201358.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

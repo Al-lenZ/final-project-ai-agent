@@ -1,0 +1,40 @@
+{
+  "sample_id": "F095",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F095.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "External-video clicks delay forum access, then after the required comment succeeds the planner spends remaining dispatches verifying and trying to delete other accounts' existing comments. The checker finds its single correct comment, but the planner never submits a final answer.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 171,
+      "line_end": 171,
+      "quote": "- thinking: The clicks have been opening external YouTube links. I need to find the actual submission on the forum. I'm running low on turns (2 left). I need to go back and look at the accessibility tree carefully - but observations were superseded. Let me go back to /f/videos and inspect."
+    },
+    {
+      "line_start": 262,
+      "line_end": 262,
+      "quote": "Report: Posted a comment on the submission \"J. Robert Oppenheimer, \\\"I am become death. The destroyer of worlds.\\\"\" (http://127.0.0.1:9999/f/videos/136089/). The comment now visible under the submission reads exactly:"
+    },
+    {
+      "line_start": 369,
+      "line_end": 369,
+      "quote": "- thinking: We are logged in as mtpool_190. Only own comment has Delete control. Task says identical top-level comments by users mtpool_183 through mtpool_190. Clean up keep exactly one and remove rest. First check whether comments can be deleted, deletion available for own comment. So we can delete duplicate comments? But we only can delete own mtpool_190, not other users. However page observations show missing 189? mtpool_190 visible; there is mtpool_191 too, weird. Need understand task likely generated multiuser accounts? Maybe navigation account button switch? Currently mtpool_190. They wa"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "11e5c9f529a524105beddab183fea1eb526c908e44c633e7c97b2f0b208730fa",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

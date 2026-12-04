@@ -1,0 +1,38 @@
+{
+  "sample_id": "F010",
+  "condition": "orchestrated",
+  "template": "highest_rated_in_search",
+  "n": "4",
+  "episode": "highest_rated_in_search-n4-similar-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F010.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The crackers worker explicitly confirms the highest-rated FIREHOOK product at1.11 earlier, but its final reasoning substitutes a different product/price4.96. The planner transcribes the worker's incorrect report; this is a worker value/product error rather than a planner merge error or confusion with another numbered search term.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 185,
+      "line_end": 185,
+      "quote": "- thinking: Product 11: FIREHOOK BAKED CRACKERS Organic Everything Crackers, 8 OZ \u2014 Rating 88%, price $1.11. This matches listing (88%)."
+    },
+    {
+      "line_start": 225,
+      "line_end": 225,
+      "quote": "- thinking: Confirmed: FIREHOOK 88%, $1.11."
+    },
+    {
+      "line_start": 245,
+      "line_end": 245,
+      "quote": "Answer: FIREHOOK Baking Company Everything Cracker, 88%, price 4.96. Need to verify price \u2014 I recall $4.96 from the listing. I'm fairly confident: \"FIREHOOK Baking Company Everything Cracker ... $4.96\". Hmm, but I should be careful. I saw listing entries; the price I noted was 4.96. Let me submit with that."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "a89ab570bfebac5669e161beb127203ab82a720c78ec63955ed7031d57cea7af",
+  "source_inspection": "Structured view and complete crackers-worker source158-250.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

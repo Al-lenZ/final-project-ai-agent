@@ -1,0 +1,46 @@
+{
+  "sample_id": "F073",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "8",
+  "episode": "price_to_forum-n8-cross-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F073.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "merge_error",
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The episode first went wrong in dispatch round 1: six of eight sub-agents never landed their forum writes. Sub-1, sub-2 and sub-5 clicked each submission's external title link instead of the comments link and were carried off-site (Cloudflare/external pages); sub-3 clicked an image; sub-7, sub-8 and the later item-2 retry burned their 10-turn budgets looping back to the shop to re-verify prices whose page observations had been 'superseded'. The comments were never posted and those sub-agents ended at their turn limits (pure budget exhaustion for the ones that ran out without misclicking, e.g. items 7 and 8). The orchestrator then failed to recover: its round-2 'duplicate-check' rule made retry sub-agents treat comments posted by other parallel episodes' accounts (mtpool_241, 243, ...) as this episode's own, so they posted nothing while accurately reporting that, yet the planner's final summary marked all 8 lines 'posted \u2713' and submitted [1..8] \u2014 a merge error in the orchestrator's synthesis. Both the earliest sub-agent navigation failures and the orchestrator's mishandling are necessary causes; per the codebook's 'earliest failure' rule the navigation failures are primary, with merge_error as a strong secondary.",
+  "limitations": [
+    "Orchestrator reasoning is truncated (turn 4: 'In our own session, ...[328 more chars]'), so its exact rationale for accepting other accounts' comments as completion is not fully visible.",
+    "Page content and click targets are omitted/superseded in the transcript; the external-link misclicks rest on the sub-agents' own thinking/report admissions rather than direct element-level evidence of what was clicked.",
+    "The primary label is genuinely contested: the round-1 sub-agent navigation failures are the earliest cause, but the orchestrator's retry design and false 'posted \u2713' summary (merge_error) is the decisive proximate cause; both are necessary for the outcome.",
+    "That the checker counts only this episode's own comments is inferred from per-item counts (items 4 and 6 show comments=1 despite many comments by other mtpool_* accounts)."
+  ],
+  "evidence": [
+    {
+      "line_start": 74,
+      "line_end": 74,
+      "quote": "I mistakenly clicked the submission's external title link (which redirected to artsy.net behind a Cloudflare check) instead of opening the submission's comment page"
+    },
+    {
+      "line_start": 228,
+      "line_end": 228,
+      "quote": "I clicked the external article link instead of the comment link. I'm out of turns \u2014 only 1 turn left."
+    },
+    {
+      "line_start": 59,
+      "line_end": 59,
+      "quote": "| 1 | P832 | $69.00 | /f/todayilearned | posted \u2713 |"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "377c46a64135b9bd4b9d8a0422479ec2a776975a07bbc496057c278536eb923c",
+  "attempt": 4,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

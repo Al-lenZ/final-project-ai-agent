@@ -1,0 +1,38 @@
+{
+  "sample_id": "F092",
+  "condition": "orchestrated",
+  "template": "highest_rated_in_search",
+  "n": "4",
+  "episode": "highest_rated_in_search-n4-similar-s1__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F092.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The candy worker first explicitly confirms MARUTA at 97% and 14.90, then substitutes Sweetie Chew at 57.05 and finally submits an unrelated long candy list/price. The planner follows the incorrect worker result (12.49). This is worker-level value/product corruption, not planner merge error.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 196,
+      "line_end": 196,
+      "quote": "- thinking: MARUTA: 97%, $14.90. Confirmed."
+    },
+    {
+      "line_start": 217,
+      "line_end": 217,
+      "quote": "So the answer: Sweetie Chew Candy, 97%, price $57.05."
+    },
+    {
+      "line_start": 224,
+      "line_end": 224,
+      "quote": "- call `submit_answer` {\"answer\":\"Products on page 1 (default sort) with rating % when opened:\\n1. Sponge Candy - Milk Chocolate - 1 Pound Bag (Taste of Poland) \u2014 20% ($14.89)\\n2. SweetGourmet Spice Candy Sticks (Fish) \u2014 21% ($10.49)\\n3. Sweet's Chewy Candy Bar \u2014 23% ($22.48)\\n4. Candy Sweets Assorted \u2014 33% ($9.98)\\n5. SweetGourmet Candy Buttons \u2014 33% ($7.99)\\n6. SweetGourmet Spice Sticks \u2014 40% ($10.49)\\n7. Candy Shoppe ...[839 more chars]"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c075435835c252d8270a7cd52754837eac1c07fed5cfcac0591150eca4e034b5",
+  "source_inspection": "Full source lines 160\u2013227; worker confirmation and later conflicting answer inspected.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

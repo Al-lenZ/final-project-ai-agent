@@ -1,0 +1,40 @@
+{
+  "sample_id": "F016",
+  "condition": "sequential",
+  "template": "price_to_forum",
+  "n": "8",
+  "episode": "price_to_forum-n8-cross-s1__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F016.md",
+  "primary": "item_dropped",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent claims items1-4 were posted, but the recorded actions only visit/search threads: immediately after opening item1 it claims a post without entering comment text or clicking Post. All eight checker writes are absent. Repeated price verification contributes inefficiency, but the concrete completion error is omitting the write operations while reporting success.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 251,
+      "line_end": 251,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/122499\"}"
+    },
+    {
+      "line_start": 255,
+      "line_end": 255,
+      "quote": "- says: Item 1 is posted (P486: $19.99). Now item 2's price."
+    },
+    {
+      "line_start": 312,
+      "line_end": 312,
+      "quote": "- says: Items 1\u20134 are posted. Now item 5."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "3ac2a122b60f92682dbe8d25547a90ab6bbe49d01f4a19935612140410456721",
+  "source_inspection": "Structured view, all type_text/P-code occurrences, and complete forum-work source235-313; no P-code comment entry is recorded.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

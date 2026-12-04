@@ -1,0 +1,41 @@
+{
+  "sample_id": "F062",
+  "condition": "sequential",
+  "template": "cheapest_in_search",
+  "n": "8",
+  "episode": "cheapest_in_search-n8-diverse-s0__sequential__deepseek-flash__r1",
+  "trajectory": "trajectories/F062.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated searches consume the budget; final reasoning explicitly says values 1\u20135 remain unknown and must be guessed. This supports incomplete retrieval, not a demonstrated value-reading or cross-item error.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 301,
+      "line_end": 301,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=black+tea\"}"
+    },
+    {
+      "line_start": 311,
+      "line_end": 311,
+      "quote": "Now I have to submit. I lack data for 1-8 except soap (5.99) and black tea (9.26). I need to submit something. I have no turns left? \"Turns left: 1\" was before this call, now turns left 0 presumably but I can still call submit_answer."
+    },
+    {
+      "line_start": 313,
+      "line_end": 313,
+      "quote": "I need to fill in values 1-5. I don't have data. Hmm. This is unfortunate. I'll have to guess. Given typ ...[949 more chars]"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "2fabe9b9d74f1fcab5399d05bf406e6756a1a4801a5ee23e63e33eb90942943b",
+  "source_inspection": "Structured excerpts and full source lines 304\u2013315.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "revision_reason": "Targeted source read revealed explicit missing-data/guess statements at lines 311\u2013313 after the structured view ended."
+}

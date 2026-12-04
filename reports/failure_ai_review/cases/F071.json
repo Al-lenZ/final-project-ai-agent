@@ -1,0 +1,40 @@
+{
+  "sample_id": "F071",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "2",
+  "episode": "price_to_forum-n2-cross-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F071.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The planner first sends workers looking for nonexistent P149 product-code URLs, then repeatedly verifies whether its already posted comment is top-level. Both comments pass site checks, but no final submit_answer occurs before dispatch turns run out.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 18,
+      "line_end": 18,
+      "quote": "- item 2: post = \"/f/space/134140/kazakhstan-impounds-property-of-russian-cosmodrome-operator\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 32,
+      "line_end": 32,
+      "quote": "- call `dispatch` {\"subtasks\":[\"Go to the shopping website http://localhost:7770 and find the product with code P149. The product name is: \\\"BTaT- Tea Cups, Pack of 2, Glass Tea Cup, Tea Cup, Fancy Tea Cups, Gifts for Women, Tea Mugs for Women, Flower Tea Cup, Blown Glass, Tea Cup Gift, TeaCup, Tea Sets for Women, Gift Ideas for Women\\\".\\n\\nSuggested approach: use the site's search box (search for something like \\\" ...[642 more chars]"
+    },
+    {
+      "line_start": 619,
+      "line_end": 619,
+      "quote": "- thinking: The permalink page shows only a single comment (mtpool_202's with text \"P149: $32.98\"), no parent chain visible, so not conclusive."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "7f205ac387d9606f361df5b284ffc43f605e056c51f949df1e6e1e49228ab3dd",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

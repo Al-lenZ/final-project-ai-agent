@@ -1,0 +1,38 @@
+{
+  "sample_id": "F026",
+  "condition": "multitab",
+  "template": "cheapest_in_search",
+  "n": "8",
+  "episode": "cheapest_in_search-n8-similar-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F026.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The first incorrect item is chips: the checker explicitly flags ignored_keyword for the returned6.99 instead of16.99. Two later returned prices are also wrong, but their individual causes are not visible in the retained reasoning. The keyword-filter label is supported by the check rather than a directly observed product-name selection, so it remains provisional.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 24,
+      "line_end": 24,
+      "quote": "- item 2: expected = 16.99, got = 6.99, correct = false, ignored_keyword = true"
+    },
+    {
+      "line_start": 382,
+      "line_end": 382,
+      "quote": "2. 6.99"
+    },
+    {
+      "line_start": 391,
+      "line_end": 391,
+      "quote": "- call `submit_answer` {\"answer\":\"{\\\"1\\\": 8.99, \\\"2\\\": 6.99, \\\"3\\\": 12.22, \\\"4\\\": 14.8, \\\"5\\\": 22.93, \\\"6\\\": 14.36, \\\"7\\\": 11.49, \\\"8\\\": 11.02}\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "152a19f64724df5e6fd10d4d4d0e753fa46ea857b8765d63de0a7d0df7b94eab",
+  "source_inspection": "Structured view and final reasoning/source368-392; earlier keyword-selection reasoning is unavailable.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

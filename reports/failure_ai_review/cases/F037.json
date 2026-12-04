@@ -1,0 +1,41 @@
+{
+  "sample_id": "F037",
+  "condition": "orchestrated",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F037.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The chain repeatedly follows 14-Position, the literal second word of the step-2 product. Frozen expected answers instead follow Position because the generator removes leading digits. The resulting fixed point is affected by instruction/normalizer ambiguity.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "In each step, look only at the products on the first page of results, in the default sort order, and find the cheapest of them. The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 120,
+      "line_end": 120,
+      "quote": "Report: (a) Adjustable 14-Position Floor Sofa, Purple Sectional Sofa Sofa Bed Futon Sofa Bed Couches for Living Room Sleeper Sofa Sofa Table Sofas for Living Room Living Room Sets Furniture"
+    },
+    {
+      "line_start": 215,
+      "line_end": 215,
+      "quote": "Report: On page 1 of the search results for \"14-Position\" (12 items shown, default Relevance sort), the 5 cheapest products are:"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "5689eaeaf895156591a68b80001e2284fdfbfb0e197c92ad92743dff7de3e0c5",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

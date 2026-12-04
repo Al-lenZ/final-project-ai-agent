@@ -1,0 +1,40 @@
+{
+  "sample_id": "F007",
+  "condition": "sequential",
+  "template": "highest_rated_in_search",
+  "n": "8",
+  "episode": "highest_rated_in_search-n8-diverse-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F007.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "misread_value"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Repeated searches for the first four terms consume nearly all actions. The final reasoning explicitly proposes guessing those four values; the checker marks them wrong while the later four are correct. The visible evidence supports search/reverification failure followed by unsupported values, but the original page observations are unavailable.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- item 1: expected = 17.05, got = 24.99, correct = false"
+    },
+    {
+      "line_start": 297,
+      "line_end": 297,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=soap\"}"
+    },
+    {
+      "line_start": 303,
+      "line_end": 303,
+      "quote": "Now I have one turn left. Submit with best guesses for 1-4. I have no data... I must guess. Shame."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "97f40a4cea9599256212b059435b80d5c67a5c0540fcbe51d152bef0c4059073",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

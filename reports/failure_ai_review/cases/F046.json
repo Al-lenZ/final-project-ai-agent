@@ -1,0 +1,41 @@
+{
+  "sample_id": "F046",
+  "condition": "multitab",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F046.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent explicitly treats Antiperspirant as containing the keyword perspirant, selects the cheaper Men Deodorant, and completes the other cart items. The instruction uses contains while the generator matches whole alphabetic tokens, so the REXONA checker mismatch is a possible task-spec issue.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "2. search term \"deodorant\", keyword \"perspirant\""
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- other checks: {\"answered_all\": true, \"extra_items\": {\"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\": 1}}"
+    },
+    {
+      "line_start": 79,
+      "line_end": 79,
+      "quote": "- Men Deodorant ... Antiperspirant ... Stick $4.52 \u2713"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "86954416492049759c14fd54f9aa873afe8bcdb1ba81ef7aa54d8ac6e7f8bb7f",
+  "source_inspection": "Structured excerpts and generator _keyword_target previously inspected.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

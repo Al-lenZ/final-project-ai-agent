@@ -1,0 +1,41 @@
+{
+  "sample_id": "F038",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "4",
+  "episode": "price_to_forum-n4-cross-s1__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F038.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "duplicate_write",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The planner initially mistakes supplied P-codes for product SKUs, dispatches fruitless research, and repeatedly retries a wrong forum URL. A retry worker then knowingly posts despite its own existing P500 comment, producing a duplicate; the planner also ends without submitting.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- call `dispatch` {\"subtasks\":[\"Go to the shopping website http://localhost:7770 and search for the product \\\"3 Pieces Bubble Candle Bubble Cube Soy Wax Candle Hand Poured Scented Candle Shaped Candles Handmade Candle Sculptural for Bedroom Candles Aesthetic Bathroom Decor (White)\\\". Note its product code (it should start with P782) and its current price. Then go to the forum http://127.0.0.1:9999, find the submiss ...[2048 more chars]"
+    },
+    {
+      "line_start": 49,
+      "line_end": 49,
+      "quote": "- says: Line 1's submission ID is known (1283888) \u2014 I'll post by direct URL, and separately look up line 2's ID."
+    },
+    {
+      "line_start": 1141,
+      "line_end": 1141,
+      "quote": "Note: my account already has a comment from 2 minutes ago \u2014 that may be an artifact. But the instruction is to post. Hmm, that existing comment with Edit/Delete links... if I post now, I'd have two comments. The task says \"Post exactly one comment.\""
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "d54a7b89d6646e9c2170c22eef45266e724c8c9ace564a6e3d655c0dd9ee3e39",
+  "source_inspection": "Structured excerpts plus full source lines 28\u201360 and 1125\u20131155.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

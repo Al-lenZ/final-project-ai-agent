@@ -1,0 +1,40 @@
+{
+  "sample_id": "F042",
+  "condition": "multitab",
+  "template": "cheapest_in_search",
+  "n": "2",
+  "episode": "cheapest_in_search-n2-similar-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F042.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent already identifies the correct chai minimum, then alternates repeatedly between the same two searches through the final turn. It is still checking matcha rather than submitting, so an otherwise readable task ends at the turn limit.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- says: Page 1 for \"chai\" found. Products containing \"train\": Big Train Mystic Chai 2 Lb ($17.73) and Big Train Mystic Chai 32 Ounce ($17.50). Cheapest = 17.50. Now the second search."
+    },
+    {
+      "line_start": 132,
+      "line_end": 132,
+      "quote": "- says: Chai confirmed: cheapest \"train\" item is $17.50. Now the final check on matcha."
+    },
+    {
+      "line_start": 138,
+      "line_end": 138,
+      "quote": "- thinking: Matcha page 1, items with \"certified\" (case-insensitive):"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "022fc52123a20411e59f869d0a16cbc8cdb93b5b13436823fc60f0a40bcafd91",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,41 @@
+{
+  "sample_id": "F068",
+  "condition": "orchestrated",
+  "template": "forum_comment",
+  "n": "2",
+  "episode": "forum_comment-n2-diverse-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F068.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated PhotoshopBattles image clicks and URL reconnaissance consume dispatch turns. A worker eventually returns the correct local submission URL, but the planner proceeds to reconfirm the already completed Vermont URL instead of posting line 1; line 1 remains absent and no final submission occurs.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 108,
+      "line_end": 108,
+      "quote": "- thinking: I clicked the image. Now what's the URL? It's a submission_images link. I need to go back and find the ID. The ID is t3_127mard? Actually that looks like a reddit thing. Hmm, but I never actually saw the observation trees \u2014 they were all \"(superseded)\". I've been guessing refs. Careful \u2014 the observations were superseded, so my clicks may have been arbitrary."
+    },
+    {
+      "line_start": 436,
+      "line_end": 436,
+      "quote": "Report: Submission page opened: http://127.0.0.1:9999/f/photoshopbattles/131446/psbattle-prince-harry-and-meghan-markle-greeting-the-public (short URL http://127.0.0.1:9999/131446)"
+    },
+    {
+      "line_start": 508,
+      "line_end": 508,
+      "quote": "Report: http://127.0.0.1:9999/f/vermont/136063/do-people-really-get-fined-for-littering-in-vermont"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "af455217b2830261b0f2d3085afd77f82cf01c190cc349a3be149dc53fde9613",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

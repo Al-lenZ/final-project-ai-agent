@@ -1,0 +1,38 @@
+{
+  "sample_id": "F099",
+  "condition": "multitab",
+  "template": "count_under_price",
+  "n": "8",
+  "episode": "count_under_price-n8-diverse-s1__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F099.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The soap calculation lists twelve prices, excludes 37.88 and 35.99, yet says eleven are below 22 instead of ten. It submits that arithmetic error while the other seven query counts are correct.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 139,
+      "line_end": 139,
+      "quote": "2. $37.88 \u2717"
+    },
+    {
+      "line_start": 149,
+      "line_end": 149,
+      "quote": "12. $35.99 \u2717"
+    },
+    {
+      "line_start": 151,
+      "line_end": 151,
+      "quote": "11 under $22."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "6271779ab6885364e14db29436b25ffe60582e507de8ee1314eb7bba0a0d0242",
+  "source_inspection": "Full source lines 137\u2013170; ten checkmarked prices counted.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

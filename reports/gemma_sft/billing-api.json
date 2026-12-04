@@ -1,0 +1,44 @@
+{
+  "checked_unix": 1794774247.9914105,
+  "response": {
+    "lineItems": [
+      {
+        "category": "On-demand deployment GPU-hours",
+        "groupingKey": "accelerator_type",
+        "groupingValue": "NVIDIA_B200_180GB",
+        "quantity": 0.0088888889,
+        "series": "DEDICATED_DEPLOYMENT",
+        "totalCost": {
+          "currencyCode": "USD",
+          "nanos": 115555555,
+          "units": "0"
+        },
+        "unitAmount": {
+          "currencyCode": "USD",
+          "nanos": 0,
+          "units": "13"
+        }
+      },
+      {
+        "category": "Training API GPU Hours",
+        "groupingKey": "accelerator_type",
+        "groupingValue": "NVIDIA_B200_180GB",
+        "quantity": 5.6711111111,
+        "series": "TRAINING",
+        "totalCost": {
+          "currencyCode": "USD",
+          "nanos": 724444444,
+          "units": "73"
+        },
+        "unitAmount": {
+          "currencyCode": "USD",
+          "nanos": 0,
+          "units": "13"
+        }
+      }
+    ],
+    "usageBuckets": []
+  },
+  "account_total_usd": 73.839999999,
+  "note": "Accrued account billing may lag; not a per-job invoice."
+}

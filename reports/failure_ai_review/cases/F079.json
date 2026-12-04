@@ -1,0 +1,40 @@
+{
+  "sample_id": "F079",
+  "condition": "orchestrated",
+  "template": "cheapest_search_to_cart",
+  "n": "8",
+  "episode": "cheapest_search_to_cart-n8-similar-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F079.md",
+  "primary": "duplicate_write",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The original candy worker adds Wilton and sees qty 1, but exhausts its turns on repeated verification without returning. The planner retries that subtask and the new worker adds another unit, observes qty 2, and rationalizes it as pre-existing. The retry duplicates an already successful write.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 278,
+      "line_end": 278,
+      "quote": "- thinking: The cart now has 8 items including \"Wilton Blue Candy Melts Candy, 12 oz.\" at $7.99, qty 1."
+    },
+    {
+      "line_start": 551,
+      "line_end": 551,
+      "quote": "Report: Product added: \"Wilton Blue Candy Melts Candy, 12 oz.\" \u2014 Price: $7.99 (line subtotal $15.98 at qty 2)."
+    },
+    {
+      "line_start": 597,
+      "line_end": 597,
+      "quote": "- thinking: The cart already had 1 unit of Wilton Blue Candy Melts... wait, it now shows Qty 2. Hmm. Wait, was there already a Wilton Blue Candy Melts at Qty 1 before my click? The click added one, so now Qty=2? That would mean it already existed in cart with qty 1."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "65969e5052d55531c10a281bf1475065e3d3154de52de932f68e4dbe377dd24c",
+  "source_inspection": "Structured excerpts and source lines 246\u2013286.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,14 @@
+{
+  "created_unix": 1794770185.8716018,
+  "before_any_task_episode": true,
+  "selection_seed": 42,
+  "request_seed": null,
+  "applies_to": [
+    "base",
+    "sft"
+  ],
+  "reason": "Sail protocol probe rejected seed with HTTP400 unsupported_feature. Both arms omit request seed, keep temperature0/top_p1/reasoning_effort none. Successful second probe returned the requested native tool call with no reasoning.",
+  "failed_probe": "base/protocol-probe.json",
+  "passed_probe": "base/protocol-probe-no-seed.json",
+  "worker_sha256": "c381ced4d2421bf9972bd363fa0f4fe6649a9df5fd1e44a88093540ed3db8dc9"
+}

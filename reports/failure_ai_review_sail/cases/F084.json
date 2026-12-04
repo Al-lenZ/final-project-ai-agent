@@ -1,0 +1,45 @@
+{
+  "sample_id": "F084",
+  "condition": "sequential",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F084.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "dependency_error"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The chain broke at step 3: the agent's URL-based search for the step-3 term '14-Position' returned the entire catalog (34,445 items) rather than a real filtered result set, so the agent never obtained a valid page-1 cheapest for step 3 (expected 8.56, not 11.96). The agent recognized this at turn 7 but never fixed its search method (it abandoned the search-box attempt at turn 8-9 and kept using goto), and instead spent ~60 turns looping between re-verifying steps 1 and 2, then padded steps 3-8 with the step-2 value 11.96. The earliest observable failure is the search that never landed correctly plus the resulting search-page loop, i.e., navigation_failure; downstream, steps 4-8 were filled from the broken/assumed step-3 result, warranting dependency_error as secondary.",
+  "limitations": [
+    "The compact transcript omits page content, so the 'whole catalog' result and the step-3 page-1 price list are known only from the agent's own summaries, which may be unreliable.",
+    "It cannot be verified whether the correct step-3 search term was '14-Position' or a de-punctuated variant under the task's punctuation rule; if the term itself was wrong, the primary cause would shift to dependency_error.",
+    "The agent abandoned its search-box attempt for '14-Position' at turn 9, so there is no evidence of what a correctly executed search would have returned."
+  ],
+  "evidence": [
+    {
+      "line_start": 61,
+      "line_end": 64,
+      "quote": "The hyphen query returned the whole catalog (all 34,445 items), which isn't a real result."
+    },
+    {
+      "line_start": 141,
+      "line_end": 144,
+      "quote": "Step 3 gives a loop (14-Position \u2192 $11.96 \u2192 \"14-Position\"). That suggests my earlier steps weren't correctly observed."
+    },
+    {
+      "line_start": 366,
+      "line_end": 367,
+      "quote": "The \"14-Position\" search's cheapest is the same $11.96 product, so steps 3\u20138 stay at $11.96."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "b59441768ae0a53ffac0adf00da0d93ac2d4d8e1b15267718a4be807ad8edf70",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

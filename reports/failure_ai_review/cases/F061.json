@@ -1,0 +1,41 @@
+{
+  "sample_id": "F061",
+  "condition": "multitab",
+  "template": "price_to_forum",
+  "n": "4",
+  "episode": "price_to_forum-n4-cross-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F061.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated checking and forum backtracking are followed by guessed Reddit-style submission IDs that fail to reach comment forms. At the final turn the agent has no refs for lines 3/4, acknowledges it cannot post them, and submits only lines 1/2.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 107,
+      "line_end": 107,
+      "quote": "- says: A comment \"P639: $16.89\" already exists from another user. Let me re-verify product 1's price on its product page to be sure."
+    },
+    {
+      "line_start": 233,
+      "line_end": 233,
+      "quote": "- thinking: Only 1 turn left. I need to post comments 3 and 4 and then submit the answer. The submission IDs: providence is t3_125pl5z but /f/providence/125pl5z gave 404. Maybe the URL format requires slug: /f/providence/125pl5z/garden-of-eve... Let me just click title links."
+    },
+    {
+      "line_start": 235,
+      "line_end": 235,
+      "quote": "I need to be super efficient: in this final turn, can I post both comments? I need refs for comment boxes which I don't have."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b357bdf992db32aa5cb4cfd1d30668da97ca90b199ca9e77889bf1657e7ec32a",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

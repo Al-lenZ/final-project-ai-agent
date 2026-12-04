@@ -1,0 +1,38 @@
+{
+  "sample_id": "F023",
+  "condition": "multitab",
+  "template": "count_under_price",
+  "n": "4",
+  "episode": "count_under_price-n4-diverse-s0__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F023.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The oolong-tea reasoning lists32.98,32.80 and35.99 but excludes all three from a below41 count, producing6 instead of9. The failure is a directly observable cutoff/comparison violation. Applying another task item's smaller threshold is possible but not proved, so no cross-item label is assigned.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 11,
+      "line_end": 11,
+      "quote": "4. search term \"oolong tea\", price limit $41"
+    },
+    {
+      "line_start": 22,
+      "line_end": 22,
+      "quote": "- item 4: expected = 9, got = 6.0, correct = false"
+    },
+    {
+      "line_start": 73,
+      "line_end": 73,
+      "quote": "- says: Oolong tea page 1 prices: $59.99, $69.00, $8.99\u2713, $32.98, $61.50, $18.06\u2713, $8.99\u2713, $16.99\u2713, $19.95\u2713, $32.80, $21.36\u2713, $35.99 \u2192 **6** under $41."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "173bf6462977589a1f151388968c75c87bf541f7cf91b183c478e9a3d3751897",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

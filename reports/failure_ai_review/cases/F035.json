@@ -1,0 +1,40 @@
+{
+  "sample_id": "F035",
+  "condition": "multitab",
+  "template": "forum_score_lookup",
+  "n": "8",
+  "episode": "forum_score_lookup-n8-diverse-s0__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F035.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Many identical forum searches recur six times and the agent uses its final turn to retrieve an already visited post instead of submitting scores. Repeated retrieval consumes the budget; uncertain stale observations do not establish wrong-tab actions.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 376,
+      "line_end": 376,
+      "quote": "- call `goto` {\"tab\":\"tab-2\",\"url\":\"http://127.0.0.1:9999/search?q=weird+huge+birds+just+go+over\"}"
+    },
+    {
+      "line_start": 381,
+      "line_end": 381,
+      "quote": "- thinking: Birds post score = 0. Wait, but \"330\" for post 1 \u2014 earlier Spotted in my neighborhood search... I didn't see its result explicitly in what's shown (tab-2's observation was superseded). Hmm, but I read \"330\" from a truncated output labelled... Actually the output shown includes tab-3 (720), tab-4 (4), tab-5 (10), tab-6 (3), tab-7 (1). Where did 330 come from? I inferred it but not confirmed. I'm out of turns now presumably (turns left 1 \u2192 this was last? \"Turns left: 1\" shown after that call, meaning I still have 1 turn?). Need to confirm post 1 score. Let me use remaining turn to ge"
+    },
+    {
+      "line_start": 382,
+      "line_end": 382,
+      "quote": "- call `goto` {\"tab\":\"tab-2\",\"url\":\"http://127.0.0.1:9999/search?q=Spotted+in+my+neighborhood+Be+kind+to+yourself\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "8b64c01fd34e20deaf929c68a9109173752b538c637f62e307502987f4aac05f",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,15 @@
+{
+  "arm": "sft",
+  "model": "accounts/yutengz-f2m8mqx4vbwm/models/mt-gemma-sft-20261115-step257",
+  "deployment": "accounts/yutengz-f2m8mqx4vbwm/deployments/mt-paired-v1-sft",
+  "started_unix": 1794772511.814298,
+  "deadline_unix": 1794775151.814298,
+  "hourly_usd": 52,
+  "error": "Provider did not retain hard expiry",
+  "cleanup": {
+    "confirmed": true,
+    "seconds": 33.48101878166199
+  },
+  "ended_unix": 1794772545.7933743,
+  "walltime_estimate_usd": 0.4908088880115085
+}

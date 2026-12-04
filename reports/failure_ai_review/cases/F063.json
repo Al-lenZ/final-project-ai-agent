@@ -1,0 +1,38 @@
+{
+  "sample_id": "F063",
+  "condition": "multitab",
+  "template": "count_under_price",
+  "n": "8",
+  "episode": "count_under_price-n8-similar-s1__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F063.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "Only the tea-bags count is wrong (3 rather than 4). The retained counting reasoning is truncated before that item's calculation, so there is insufficient evidence to identify a comparison error, dropped product or item confusion.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 29,
+      "line_end": 29,
+      "quote": "- item 7: expected = 4, got = 3.0, correct = false"
+    },
+    {
+      "line_start": 59,
+      "line_end": 59,
+      "quote": "- thinking: We have all tabs. Let's count each carefully."
+    },
+    {
+      "line_start": 111,
+      "line_end": 111,
+      "quote": "35.95 ...[705 more chars]"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c4a839909cbc48640311b6daa65b3c41ee5a45d856bc4c7aab2b15e2fafb964a",
+  "source_inspection": "Structured excerpts and full source lines 85\u2013113; tea-bags calculation absent from compact source.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

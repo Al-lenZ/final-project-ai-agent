@@ -1,0 +1,10 @@
+{
+  "sample_id": "F073",
+  "reason": "Previous generation reached the reply limit before producing final JSON",
+  "previous_attempt": 3,
+  "previous_reply_max_tokens": 16384,
+  "recovery_max_tokens": 65536,
+  "same_model_prompt_inputs_source_hash_and_validation": true,
+  "phase_cap_usd_unchanged": 8.0,
+  "previous_reply_sha256": "c32bd327fe2cab286602ac9325d57e9e4006dc9567ba7baf1aa51c3b6c2b30bc"
+}

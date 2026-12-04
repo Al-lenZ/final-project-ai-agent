@@ -1,0 +1,45 @@
+{
+  "sample_id": "F090",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "4",
+  "episode": "price_to_forum-n4-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F090.md",
+  "primary": "misread_value",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "Items 1-2 were completed correctly, but items 3-4 have zero comments. Their sub-agents (echoing the orchestrator's dispatch phrasing) misread the task's 'starting with code P489/P991' - a prefix for the comment text, as confirmed by the correct items 1-2 using the task-given codes - as a requirement to select a site listing whose product code starts with P489/P991. The site only shows Amazon-style SKUs (B079Q7HK3X, B0756YMLGS), so the agents rejected the correct exact-title products they had already found ($70.33, $34.14) and burned their entire budgets looping on futile searches (direct 'P489'/'P991' queries returned no results), never reaching the forum. The same misreading sank the first attempts at item 2, and its decomposed retry consumed orchestrator turns 3-5; by the last visible orchestrator turn only price-finding for items 3-4 had been dispatched, so the turn limit hit before any forum post for items 3-4 or a final answer.",
+  "limitations": [
+    "Orchestrator dispatch payloads at turns 2 and 6 are truncated, so the exact timing and full contents of the dispatches that created sub-3 and sub-4 are inferred from their subtask texts rather than directly observed.",
+    "Page snapshots are omitted or marked superseded; SKU and price details rest on sub-agent reasoning text, which the agents themselves sometimes flagged as unverified.",
+    "The codebook has no explicit label for misreading the task instruction (inventing a product-code constraint); the same evidence could alternatively be labeled navigation_failure (futile search loop explaining the turn limit) as primary, so the misread_value choice is a judgment call.",
+    "The orchestrator's final turns are not shown, so the exact point at which it ran out of budget relative to dispatching forum posts for items 3-4 cannot be pinned down."
+  ],
+  "evidence": [
+    {
+      "line_start": 230,
+      "line_end": 230,
+      "quote": "There may be multiple listings; find the one whose product code starts with P489."
+    },
+    {
+      "line_start": 266,
+      "line_end": 269,
+      "quote": "This listing's SKU is B079Q7HK3X, not P489."
+    },
+    {
+      "line_start": 239,
+      "line_end": 240,
+      "quote": "I never reached the /f/providence submission page."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "feb1b1e5598e1ef668e77e28a800b6acb33bcb5401106b9a328b0922afd316b2",
+  "attempt": 4,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

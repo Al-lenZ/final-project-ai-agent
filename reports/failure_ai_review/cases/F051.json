@@ -1,0 +1,40 @@
+{
+  "sample_id": "F051",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s1__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F051.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Multiple dispatches search for the supplied comment label as an internal product code, even after price/SKU are known. The write succeeds, but an unnecessary verification dispatch consumes the planner's final turn instead of submitting.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 31,
+      "line_end": 31,
+      "quote": "- call `dispatch` {\"subtasks\":[\"Open http://localhost:7770 in your browser tab. I need the internal product code (of the form like P646, P646123 \u2014 a letter P followed by digits) for the product titled \\\"Tall Pink Taper Candles 4 Piece, orange Colored Tapered Candles, gradient candles, 10.6 inches tall tie-dye Candle set large, Dripless, Long Burning Candlesticks, two color taper candles candlesticks!\\\". Look carefu ...[520 more chars]"
+    },
+    {
+      "line_start": 43,
+      "line_end": 43,
+      "quote": "- thinking: Verify by another agent? Let's do a quick verification to ensure only one comment and correct text. Optional but good. I'll do one verification dispatch."
+    },
+    {
+      "line_start": 398,
+      "line_end": 398,
+      "quote": "Report: Posted one top-level comment on the submission \"J. Robert Oppenheimer, \"I am become death. The destroyer of worlds.\"\" in /f/videos."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "5584c23980adeff18938159632728c272ff59767432b54c142fe15d08b79173a",
+  "source_inspection": "Structured excerpts plus full planner source lines 30\u201346.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

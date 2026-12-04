@@ -1,0 +1,24 @@
+#!/bin/bash
+# Keep dependency downloads, caches, browser profiles and temporary files in this repo.
+set -euo pipefail
+REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+export UV_CACHE_DIR="$REPO_ROOT/.runtime/uv-cache"
+export UV_PYTHON_INSTALL_DIR="$REPO_ROOT/.runtime/python"
+export UV_PROJECT_ENVIRONMENT="$REPO_ROOT/.venv"
+export UV_NO_CONFIG=1
+export XDG_CACHE_HOME="$REPO_ROOT/.runtime/cache"
+export XDG_CONFIG_HOME="$REPO_ROOT/.runtime/config"
+export XDG_DATA_HOME="$REPO_ROOT/.runtime/data"
+export PIP_CACHE_DIR="$REPO_ROOT/.runtime/pip-cache"
+export MPLCONFIGDIR="$REPO_ROOT/.runtime/matplotlib"
+export UV_TOOL_DIR="$REPO_ROOT/.runtime/uv-tools"
+export UV_TOOL_BIN_DIR="$REPO_ROOT/.runtime/bin"
+export PATH="$REPO_ROOT/.runtime/bin:$PATH"
+export TMPDIR="$REPO_ROOT/.runtime/tmp"
+export PLAYWRIGHT_BROWSERS_PATH="$REPO_ROOT/.runtime/playwright"
+export PYTHONPYCACHEPREFIX="$REPO_ROOT/.runtime/pycache"
+export PYTHONUNBUFFERED=1
+mkdir -p "$UV_CACHE_DIR" "$UV_PYTHON_INSTALL_DIR" "$XDG_CACHE_HOME" "$TMPDIR" \
+    "$PLAYWRIGHT_BROWSERS_PATH" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$MPLCONFIGDIR"
+exec "$@"

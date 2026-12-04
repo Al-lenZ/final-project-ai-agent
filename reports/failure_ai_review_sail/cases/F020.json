@@ -1,0 +1,46 @@
+{
+  "sample_id": "F020",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F020.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The task line itself supplies the comment code ('starting with code P197'), so once sub-agents found the correct price ($19.99, confirmed on the product page and matching the pre-existing 'P197: $19.99' comments on the forum) the only remaining action was to post 'P197: $19.99'. Instead, the orchestrator misread the task as requiring a P-code to be discovered on the shopping site \u2014 its very first dispatch asks for 'the product code (SKU, usually shown as a code starting with P followed by digits)'. Because the site only exposes an ASIN SKU (B09655QSZS), the orchestrator spent the entire budget dispatching roughly eight sub-agents (1, 2, 4, 6, 7, 8, 9, 11) on a fruitless hunt for a nonexistent P-code, never posted the comment, and the episode ended at the turn limit with final answer None. This instruction-misinterpretation is not covered by a specific codebook label (page values were read correctly, needed pages were reachable, and the single item was never dropped from attention), so it is filed as 'other'; a case could also be made for 'dependency_error' (the found price was never carried into the posting step). Secondary navigation_failure: sub-3 repeatedly clicked the external richmond.com article link instead of the forum submission and hit its own turn limit (sub-5 completed the same lookup successfully, so it did not change the outcome).",
+  "limitations": [
+    "Orchestrator messages, dispatch results, and sub-agent observations are heavily truncated (e.g., '[6063 more chars]') and page content is omitted, so sub-agent reports are taken at face value.",
+    "Orchestrator turns after turn 6 are not shown even though sub-agents 7, 9, and 11 imply further dispatches; the final turns and any last-minute posting attempt cannot be verified directly (the checker's comments=0 indicates none landed).",
+    "The expected comment format is inferred from the task line and the pre-existing 'P197: $19.99' comments reported by sub-10, not from the checker's ground truth."
+  ],
+  "evidence": [
+    {
+      "line_start": 8,
+      "line_end": 8,
+      "quote": "starting with code P197"
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "the product code (SKU, usually shown as a code starting with P followed by digits)"
+    },
+    {
+      "line_start": 50,
+      "line_end": 50,
+      "quote": "No P-code appears on the shopping site at all."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "9716d38762e2f4b46b51a28d907dd8e4cb9b441cd6d62759c3ed8622aca21a0d",
+  "attempt": 3,
+  "validation_retry_errors": [
+    "primary must be a codebook label",
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

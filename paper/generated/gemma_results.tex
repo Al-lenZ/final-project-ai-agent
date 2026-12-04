@@ -1,0 +1,16 @@
+\paragraph{Observed task outcomes.}
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Task family & Base & SFT\\\midrule
+Add all to cart & 0/4 & 4/4\\
+Budget-filtered cart & 0/4 & 4/4\\
+Cheapest-$k$ cart & 0/4 & 2/4\\
+Price lookup & 1/4 & 4/4\\
+Price threshold & 1/4 & 4/4\\
+Quantity subtotal & 0/4 & 4/4\\
+\midrule
+All assigned & 2/24 & 22/24\\\bottomrule
+\end{tabular}\end{center}
+Completed tasks: 24/24 base and 24/24 SFT; valid terminal outcomes: 24 and 24. Missing or infrastructure outcomes are included as failures only in the all-assigned sensitivity rate.
+Across 24 valid pairs, SFT-only/base-only successes are 20/0. The paired difference is +83.33 percentage points (10,000 family-stratified bootstrap draws; 95\% interval [+70.83, +95.83]); exact McNemar $p=1.907\times10^{-6}$.
+Sail calls cost or reserve \$1.27, including validation and probes. The conservative SFT inference whole-walltime estimate is \$10.62, including an aborted deployment attempt; final provider billing can differ. Independent post-job verification confirms GPU release. No Babel GPU was allocated.

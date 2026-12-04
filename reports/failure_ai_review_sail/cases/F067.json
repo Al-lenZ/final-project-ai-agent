@@ -1,0 +1,42 @@
+{
+  "sample_id": "F067",
+  "condition": "multitab",
+  "template": "mixed_lookup",
+  "n": "8",
+  "episode": "mixed_lookup-n8-cross-s1__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F067.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The agent kept forum work in tab-1 and shopping in tab-2, navigated to searches for the exact target titles (e.g., the Afroman post in the forum and the Nyakers cookies on the shopping site), and answered all 8 items with 6 correct. The two failures (item 2: reported 11 vs expected 1; item 7: reported 22.99 vs expected 24.0) are values that match no other item's expected answer, so they are not cross-item or tab confusions. The most plausible earliest failure is that the agent picked or read the wrong forum submission/product (and hence its score/price) from the results pages it was on. Because page content is omitted, this cannot be verified directly.",
+  "limitations": [
+    "The compact transcript omits all page content, so what the agent actually saw on the search results pages (which posts/products and which numbers) cannot be verified.",
+    "No clicks into product detail or forum submission pages are recorded; the assumption that values were read from search-result listings is inferred from the navigation pattern and the 6/8 correct answers.",
+    "Cannot fully rule out that the exact post/product never appeared in the search results and the agent settled for a similar wrong one (which would shade into navigation_failure).",
+    "The wrong values (11 and 22.99) match no other item's expected value, ruling out cross_item_confusion only by value comparison, not by inspecting the pages."
+  ],
+  "evidence": [
+    {
+      "line_start": 80,
+      "line_end": 80,
+      "quote": "http://127.0.0.1:9999/search?q=Adams+County+Sheriff%27s+deputies+suing+Afroman"
+    },
+    {
+      "line_start": 286,
+      "line_end": 286,
+      "quote": "Nyakers+Sweet+and+Spicy+Gingersnap+Cookies+-+Original+Flavor+Nyakers+Gingersnap+Cookies"
+    },
+    {
+      "line_start": 24,
+      "line_end": 24,
+      "quote": "item 2: expected = 1, got = 11.0"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "7f7c7b3112f83d1b3a6e3af12b71c3fc1b961682a3be345db0a92064eb331cd8",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

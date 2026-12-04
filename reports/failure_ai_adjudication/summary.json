@@ -1,0 +1,48 @@
+{
+  "cases": 100,
+  "review_type": "AI evidence adjudication; not human validation",
+  "prior_primary_agreement": 48,
+  "prior_primary_disagreement": 52,
+  "evidence_status_counts": {
+    "supported_observation": 71,
+    "unresolved_cause": 10,
+    "spec_confounded": 19
+  },
+  "finding_counts": {
+    "navigation_loop": 20,
+    "wrong_subgoal": 5,
+    "shared_cart_interference": 2,
+    "unresolved_value": 10,
+    "value_record_inconsistent": 3,
+    "task_spec": 19,
+    "wrong_destination": 10,
+    "write_omitted": 2,
+    "duplicate_write": 6,
+    "threshold_error": 2,
+    "wrong_dependency": 1,
+    "premature_submission": 1,
+    "submission_missing": 11,
+    "ownership_misattribution": 3,
+    "counting_error": 3,
+    "keyword_mismatch": 1,
+    "answer_corruption": 1
+  },
+  "all_displayed_item_checks_pass_but_no_answer": [
+    "F005",
+    "F044",
+    "F049",
+    "F050",
+    "F051",
+    "F054",
+    "F059",
+    "F071",
+    "F075",
+    "F080",
+    "F088",
+    "F095",
+    "F100"
+  ],
+  "causal_accuracy_measured": false,
+  "new_sail_calls": 0,
+  "website_replays": 0
+}

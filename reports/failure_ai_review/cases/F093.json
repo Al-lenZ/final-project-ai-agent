@@ -1,0 +1,41 @@
+{
+  "sample_id": "F093",
+  "condition": "multitab_parallel",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__multitab_parallel__deepseek-flash__r0",
+  "trajectory": "trajectories/F093.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent correctly identifies literal second word 14-Position and follows its fixed point. Frozen references instead use Position due to leading-digit stripping, so later checker failures are affected by instruction/normalizer ambiguity.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "In each step, look only at the products on the first page of results, in the default sort order, and find the cheapest of them. The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 130,
+      "line_end": 130,
+      "quote": "- thinking: Confirmed: Living page 1 cheapest is $11.96, \"Adjustable 14-Position...\" second word \"14-Position\" (with hyphen). \u2192 14-Position page cheapest $11.96, \"ARLIME 14-Position...\" wait careful!"
+    },
+    {
+      "line_start": 132,
+      "line_end": 132,
+      "quote": "\"14-Position\" search page: cheapest is the Adjustable one ($11.96), which is NOT the first item. Its name is \"Adjustable 14-Position Floor Sofa, Purple...\" \u2192 second word \"14-Position\". Same loop."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "dead5270d0442d20b22171e516b632ab8987432d7f917d778aa9642b21447929",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "chain_digit_stripping"
+}

@@ -1,0 +1,41 @@
+{
+  "sample_id": "F010",
+  "condition": "orchestrated",
+  "template": "highest_rated_in_search",
+  "n": "4",
+  "episode": "highest_rated_in_search-n4-similar-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F010.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Only item 3 (crackers) is wrong (got 4.96, expected 1.11). Sub-agent 3 correctly identified the highest-rated product (FIREHOOK, 88%) and confirmed its price as $1.11 on both the product page and the listing multiple times, but at submission it recalled and reported a different price (4.96) along with a slightly different product name ('5.5 OZ' vs the observed '8 OZ'), even while expressing doubt. The orchestrator relayed the sub-agent's report verbatim (4.96 appears in sub-3's own submitted answer), so this is not a merge error; 4.96 matches no other item's expected or observed value, so it is a within-item wrong-value pick rather than cross-item confusion.",
+  "limitations": [
+    "Page content is omitted from the compact transcript, so it cannot be verified whether a 'FIREHOOK Baking Company Everything Cracker, 5.5 OZ' at $4.96 actually exists in the crackers results (possible conflation of two similar FIREHOOK variants) or whether the price was purely misremembered.",
+    "No direct observation of $4.96 appears anywhere in the transcript; the wrong value only surfaces in the agent's final thinking and answer, so the mechanism (faulty recall vs. variant confusion) is inferred from thinking text alone.",
+    "Cross-item confusion was ruled out because 4.96 matches no other item's expected or observed value in the available transcript, but omitted page content limits certainty on this."
+  ],
+  "evidence": [
+    {
+      "line_start": 185,
+      "line_end": 185,
+      "quote": "Product 11: FIREHOOK BAKED CRACKERS Organic Everything Crackers, 8 OZ \u2014 Rating 88%, price $1.11."
+    },
+    {
+      "line_start": 225,
+      "line_end": 225,
+      "quote": "Confirmed: FIREHOOK 88%, $1.11."
+    },
+    {
+      "line_start": 245,
+      "line_end": 245,
+      "quote": "Answer: FIREHOOK Baking Company Everything Cracker, 88%, price 4.96. Need to verify price \u2014 I recall $4.96 from the listing."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "a89ab570bfebac5669e161beb127203ab82a720c78ec63955ed7031d57cea7af",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

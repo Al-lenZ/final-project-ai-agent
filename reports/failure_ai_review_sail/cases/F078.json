@@ -1,0 +1,41 @@
+{
+  "sample_id": "F078",
+  "condition": "multitab",
+  "template": "cheapest_search_to_cart",
+  "n": "2",
+  "episode": "cheapest_search_to_cart-n2-diverse-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F078.md",
+  "primary": "duplicate_write",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Item 1's product was chosen correctly (cheapest 'dark' match), but the coffee sampler ended up in the cart with qty = 2 (checker: duplicate_units = 1). The trajectory shows two add-to-cart clicks on the coffee-pods results pages in two different tabs: one in tab-1 (Turn 2) and a repeat in tab-2 after re-opening the coffee-pods search (Turn 6). By elimination these are the only possible sources of the two units (item 2's single click yielded qty 1, and no other products are in the cart). At Turn 10 the agent observed 'Coffee Variety Sampler qty 2' but rationalized it as a pre-existing cart item and submitted without removing the extra unit, so the duplicate write is the earliest failure explaining the wrong outcome for item 1; item 2 is correct.",
+  "limitations": [
+    "Page content and element identities are omitted, so refs f1e126 and e129 cannot be directly confirmed as 'Add to Cart' buttons; the double-add is inferred from the final cart state (qty 2, duplicate_units 1) and these being the only clicks on the coffee-pods results pages.",
+    "The agent's Turn-10 claim that the cart initially contained a pre-existing unit is speculation; no cart visit occurs before Turn 7, so it cannot be verified (if true, the interpretation would change).",
+    "Turn 10 thinking is truncated ('...[2324 more chars]'), so the agent's full reasoning is unavailable."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 32,
+      "quote": "call `click` {\"ref\":\"f1e126\",\"tab\":\"tab-1\"}"
+    },
+    {
+      "line_start": 52,
+      "line_end": 54,
+      "quote": "call `click` {\"ref\":\"e129\",\"tab\":\"tab-2\"}"
+    },
+    {
+      "line_start": 72,
+      "line_end": 72,
+      "quote": "Cart: Coffee Variety Sampler qty 2 ($20.05 each), Console Table qty 1 ($206.70)."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "d3e537e2cf56ed6e95b58e52d10693c30abbacfd036593133955d30e85cc665c",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

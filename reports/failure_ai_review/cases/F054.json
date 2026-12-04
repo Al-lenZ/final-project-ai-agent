@@ -1,0 +1,40 @@
+{
+  "sample_id": "F054",
+  "condition": "orchestrated",
+  "template": "forum_comment",
+  "n": "8",
+  "episode": "forum_comment-n8-diverse-s1__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F054.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Workers repeatedly reach images/external links while seeking two forum submissions. All eight comments are ultimately correct, but the planner continues verification dispatches through its limit instead of submitting, so complete site effects still receive failed status.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- item 8: post = \"/f/UpliftingNews/122731/parents-stopped-teen-s-wedding-and-60-years-later-she\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 273,
+      "line_end": 273,
+      "quote": "Report: NOT posted. I was unable to complete the comment: repeated navigation issues (clicks landing on the image rather than the submission page) consumed the available turns, and the run ended before I could open \"PsBattle: This hawk being rescued.\" (t3_11gmr5x) and submit the comment. Intended comment text (exactly): \"I agree with this.\" No comment was created, so the exact text was not confirmed as posted."
+    },
+    {
+      "line_start": 1177,
+      "line_end": 1177,
+      "quote": "Report: mtpool_165 has 1 top-level comment on submission 131245 ('Chinese Room, My Ass.'):"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "76d4220c207478c759435ff0fdce5afab04bf6f07bd99a0b6a0273701e98064a",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

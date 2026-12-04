@@ -1,0 +1,13 @@
+{
+  "launch_enabled": false,
+  "reason": "B200 now authorized only through the separate 20-minute bounded_b200.py runner; generic paid launch remains disabled.",
+  "shape": null,
+  "max_run_hours": 2,
+  "previous_fireworks_usd": 0,
+  "fireworks_total_cap_usd": 200,
+  "resume_checkpoint": null,
+  "method": "SFT",
+  "checkpoint_every_steps": 20,
+  "model": "accounts/fireworks/models/gemma-4-31b-it",
+  "bounded_b200_authorized": true
+}

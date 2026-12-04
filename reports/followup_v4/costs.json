@@ -1,0 +1,64 @@
+{
+  "estimated_not_invoice": true,
+  "new_sail_phases": {
+    "smoke_mechanism": {
+      "recorded_token_cost_usd": 0.014068510000000001,
+      "ledger_entries": 17
+    },
+    "smoke_qwen": {
+      "recorded_token_cost_usd": 0.03585949,
+      "ledger_entries": 55
+    },
+    "mechanism": {
+      "recorded_token_cost_usd": 4.166957340000001,
+      "ledger_entries": 5570
+    },
+    "qwen": {
+      "recorded_token_cost_usd": 5.59844469,
+      "ledger_entries": 7202
+    },
+    "probe": {
+      "recorded_token_cost_usd": 9.970000000000001e-05,
+      "ledger_entries": 2
+    },
+    "additional_glm_ai_review": {
+      "recorded_token_cost_usd": 6.34379428,
+      "ledger_entries": 170
+    }
+  },
+  "new_sail_recorded_token_cost_usd": 16.15922401,
+  "new_aws_usd": {
+    "compute": 17.63013608608,
+    "gp3_120gb": 0.5830071457037037,
+    "public_ipv4": 0.21862767963888888,
+    "subtotal": 18.431770911422593
+  },
+  "prior_supplemental_sail_usd": 27.736722590000003,
+  "prior_supplemental_aws_estimated_usd": 7.714896523766776,
+  "cumulative_supplemental_estimates_usd": {
+    "sail": 43.8959466,
+    "aws": 26.146667435189368
+  },
+  "cumulative_ceilings_usd": {
+    "aws": 75,
+    "sail": 200
+  },
+  "original_project_approximately_205_sail_excluded_from_supplemental_budget": true,
+  "launch_utc": "2026-11-11T19:41:35.337264+00:00",
+  "termination_verified_utc": "2026-11-13T15:25:07.266604+00:00",
+  "lifetime_hours_upper_bound": 43.72553592777778,
+  "cloud_cleanup_verified": true,
+  "backup_archive_sha256": "563b1bd85794ca33036265973217ef11e23df0a87d4a7c5b26262e3c9cd07c46",
+  "cleanup_receipt_sha256": "64c946be59bf8a64261ce096546a90a04ac6cdb71abdfbfd122bca0fcc727f76",
+  "limitations": [
+    "Sail cost uses provider-reported token usage and repository route prices; this is not an account invoice.",
+    "Canceled in-flight pilot requests may incur a small additional charge outside the saved ledger.",
+    "AWS estimate conservatively uses the time until termination was verified; excludes taxes, credits, and minor network charges."
+  ],
+  "pricing_sources": {
+    "sail": "reports/followup_v4/pricing.json",
+    "ec2": "AWS Price List API, queried2026-11-10, m7i.2xlarge Linux us-east-1 $0.4032/hour",
+    "gp3": "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html",
+    "ipv4": "https://aws.amazon.com/vpc/pricing/"
+  }
+}

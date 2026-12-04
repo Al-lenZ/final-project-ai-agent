@@ -1,0 +1,54 @@
+[
+  {
+    "task_id": "scale-v2-test-cheapest_k_cart-0037",
+    "template": "cheapest_k_cart",
+    "n": 4,
+    "check": {
+      "answered_all": true,
+      "duplicate_units": 0,
+      "extra_items": {},
+      "per_item": [
+        {
+          "correct": false,
+          "item": 1,
+          "name": "5 Pack Removable Soap Drainers,Plastic Soap Dish Container,Portable Soap Box Holder Travel Soap Case with Lid and Removable Soap Drainers for Bathroom Shower Home Outdoor Camping",
+          "options_ok": true,
+          "qty": 0
+        }
+      ],
+      "recall": 0.0,
+      "state_success": false,
+      "submitted": true,
+      "success": false,
+      "wrong_options": 0
+    },
+    "source_sha256": "81cb5c68c8ed2b8e9bf53786595adfcae480a3c028241f1daad05bbacbd4c91c"
+  },
+  {
+    "task_id": "scale-v2-test-cheapest_k_cart-0030",
+    "template": "cheapest_k_cart",
+    "n": 2,
+    "check": {
+      "answered_all": true,
+      "duplicate_units": 0,
+      "extra_items": {
+        "Commercial Care Steam Cleaner with 9 Piece Accessory Set, Upholstery Cleaner, Handheld Steamer, Steamer for Cleaning, Couch Cleaner, Tile Cleaner": 1
+      },
+      "per_item": [
+        {
+          "correct": true,
+          "item": 1,
+          "name": "SPAAS White Taper Candles - 4 Pack | 10 Inch Tall Candles, Scent-Free Premium Wax Candle Sticks | 8 Hour Long Burning White Candlesticks for Home Decoration, Wedding, Holiday and Parties",
+          "options_ok": true,
+          "qty": 1
+        }
+      ],
+      "recall": 1.0,
+      "state_success": false,
+      "submitted": true,
+      "success": false,
+      "wrong_options": 0
+    },
+    "source_sha256": "e9bde61f4135761f67fe6ee528ec986dc6f6bd031fd548a0a23922cd8a9c111d"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "sample_id": "F076",
+  "condition": "sequential",
+  "template": "cheapest_in_search",
+  "n": "8",
+  "episode": "cheapest_in_search-n8-diverse-s0__sequential__deepseek-flash__r2",
+  "trajectory": "trajectories/F076.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated searches consume the action budget; the agent reaches the end with only granola and soap values, supplies unsupported earlier minima, and leaves item 8 out entirely. This is incomplete retrieval with an omitted answer rather than evidence of a particular cross-item swap.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- item 8: expected = 9.26, got = null, correct = false, ignored_keyword = false"
+    },
+    {
+      "line_start": 296,
+      "line_end": 296,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=soap\"}"
+    },
+    {
+      "line_start": 305,
+      "line_end": 305,
+      "quote": "Now submit with 7 answers (black tea missing). Values:"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "25852d6ace2ab505bda844f09cfc89eb7244724532e74de0a4a0a03a0589facb",
+  "source_inspection": "Structured excerpts plus source lines 299\u2013318.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

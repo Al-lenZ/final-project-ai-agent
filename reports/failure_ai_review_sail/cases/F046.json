@@ -1,0 +1,41 @@
+{
+  "sample_id": "F046",
+  "condition": "multitab",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F046.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "For item 2 (search 'deodorant', keyword 'perspirant'), the agent added the $4.52 'Men Deodorant ... Antiperspirant ... Stick', whose name contains the keyword only inside the compound word 'Antiperspirant'. The ground-truth cheapest valid match is the REXONA 'Anti-Perspirant' at $15.99, which the agent itself listed at turn 9 but rejected in favor of $4.52; it was never added (qty = 0) and the Men Deodorant shows up as an extra item, also breaking the 'Add nothing else' rule. The wrong pick was made with the turn-3 click in tab-2 while tab-2 correctly held the deodorant results, and the turn-9 verification repeated the same keyword misapplication, so the root cause is a keyword-filter violation, not a tab/multi-item error.",
+  "limitations": [
+    "Page content is omitted from the transcript, so the product targeted by the turn-3 click in tab-2 is inferred from the checker outcome (extra_items shows the Men Deodorant with qty 1, REXONA qty 0) rather than directly observed.",
+    "The checker's keyword semantics are inferred: the task text says 'contains the keyword (case-insensitive)', under which the agent's substring reading ('Antiperspirant' contains 'perspirant') is defensible; the expected REXONA answer implies stricter word-boundary matching.",
+    "The Men Deodorant's presence on page 1 in default sort is known only from the agent's own turn-9 listing and cannot be independently verified from the transcript."
+  ],
+  "evidence": [
+    {
+      "line_start": 79,
+      "line_end": 79,
+      "quote": "Men Deodorant ... Antiperspirant ... Stick $4.52"
+    },
+    {
+      "line_start": 87,
+      "line_end": 87,
+      "quote": "Cheapest = $4.52 \u2713 (already added)."
+    },
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "qty = 0, options_ok = true, correct = false"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "86954416492049759c14fd54f9aa873afe8bcdb1ba81ef7aa54d8ac6e7f8bb7f",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

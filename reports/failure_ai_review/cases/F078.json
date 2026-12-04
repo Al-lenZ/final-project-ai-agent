@@ -1,0 +1,38 @@
+{
+  "sample_id": "F078",
+  "condition": "multitab",
+  "template": "cheapest_search_to_cart",
+  "n": "2",
+  "episode": "cheapest_search_to_cart-n2-diverse-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F078.md",
+  "primary": "duplicate_write",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent clicks the coffee-pods result once, later opens the same search in a second tab and clicks again. It observes qty 2 but rationalizes the extra unit as pre-existing rather than correcting it; checker finds one duplicate. Missing snapshots prevent mapping both refs to exact button text with certainty.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- call `click` {\"ref\":\"f1e126\",\"tab\":\"tab-1\"}"
+    },
+    {
+      "line_start": 52,
+      "line_end": 52,
+      "quote": "- call `click` {\"ref\":\"e129\",\"tab\":\"tab-2\"}"
+    },
+    {
+      "line_start": 74,
+      "line_end": 74,
+      "quote": "Now the question: should the sampler qty be 1 or 2? Initial cart had sampler qty 1 (pre-existing, presumably a distractor/trap from the environment). The task says add exactly one unit \u2014 so my addition is correct; the pre-existing item isn't my addition. However, a grader checking \"cart contains exactly one unit of the target product\" would fail."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "d3e537e2cf56ed6e95b58e52d10693c30abbacfd036593133955d30e85cc665c",
+  "source_inspection": "Structured excerpts plus source lines 29\u201365.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,42 @@
+{
+  "sample_id": "F012",
+  "condition": "orchestrated",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F012.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The worker selects Men Deodorant Antiperspirant rather than REXONA Anti-Perspirant. Literal contains allows the substring perspirant in Antiperspirant; the generator instead matches whole alphabetic tokens. This possible task-spec inconsistency needs adjudication before attributing the cart mismatch to model misreading.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 20,
+      "line_end": 20,
+      "quote": "- item 2: name = \"REXONA Teens Tropical Energy Spray Deodorant 102 ml -24 hours Anti-Perspirant Deodorant\", qty = 0, options_ok = true, correct = false"
+    },
+    {
+      "line_start": 103,
+      "line_end": 103,
+      "quote": "Product name: \"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\""
+    },
+    {
+      "line_start": 116,
+      "line_end": 116,
+      "quote": "2. \"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\" - contains Antiperspirant. $4.52"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "ac28edc1e7e03bf47611fa490595a18abfdb23501e3fd1d441df0e66c8af2179",
+  "source_inspection": "Structured view and full deodorant-worker source97-155.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "revision_reason": "Offline task-generator audit established substring/token mismatch; initial provisional value-reading label withdrawn.",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

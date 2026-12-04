@@ -1,0 +1,44 @@
+{
+  "sample_id": "F026",
+  "condition": "multitab",
+  "template": "cheapest_in_search",
+  "n": "8",
+  "episode": "cheapest_in_search-n8-similar-s0__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F026.md",
+  "primary": "constraint_violation",
+  "secondary": [
+    "misread_value"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The first wrong item is item 2 (search 'chips', keyword 'variety'): the agent submitted 6.99, which the checker flags as ignored_keyword, meaning it reported the cheapest chips result without applying the required keyword filter \u2014 a direct violation of the task's explicit keyword rule. Items 4 (14.8 vs 30.36) and 8 (11.02 vs 19.95) are also wrong; their values match no other item's expected price (no cross-item confusion evidence) and are not flagged as keyword-ignoring, so misread_value on the correct search page is the tentative secondary cause, but this cannot be verified from the compact transcript.",
+  "limitations": [
+    "Page content is omitted from the transcript, so the products and prices the agent actually saw for items 2, 4 and 8 cannot be verified",
+    "The agent's final reasoning is truncated ('Wait ...[466 more chars]'), hiding its per-item justification for items 2, 4 and 8",
+    "The causes of the item 4 and item 8 errors are not directly observable; misread_value is tentative and could instead be a first-page/sort violation or an invented price",
+    "Turns 1-52 show repeated goto cycling with no visible read events, so the agent's intent during navigation is unclear"
+  ],
+  "evidence": [
+    {
+      "line_start": 7,
+      "line_end": 7,
+      "quote": "Among those whose name contains the keyword (case-insensitive), find the cheapest one and report its price."
+    },
+    {
+      "line_start": 24,
+      "line_end": 24,
+      "quote": "item 2: expected = 16.99, got = 6.99, correct = false, ignored_keyword = true"
+    },
+    {
+      "line_start": 391,
+      "line_end": 391,
+      "quote": "\\\"2\\\": 6.99"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "152a19f64724df5e6fd10d4d4d0e753fa46ea857b8765d63de0a7d0df7b94eab",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

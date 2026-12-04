@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-11T21:27:47.959641+00:00",
+  "authorized_by": "User explicit message in this task",
+  "previous_cumulative_ceilings_usd": {
+    "aws": 50,
+    "sail": 100
+  },
+  "current_cumulative_ceilings_usd": {
+    "aws": 75,
+    "sail": 200
+  },
+  "prior_sail_recorded_usd": 27.73672259,
+  "prior_aws_estimated_usd": 7.7148965238,
+  "phase_caps_changed": false,
+  "scientific_grid_changed": false,
+  "aws_watchdog_hours": 64,
+  "note": "Original frozen manifest remains a historical protocol record; this amendment updates the cumulative spending authorization without changing measured conditions or schedules."
+}

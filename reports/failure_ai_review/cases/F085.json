@@ -1,0 +1,40 @@
+{
+  "sample_id": "F085",
+  "condition": "sequential",
+  "template": "most_commented_in_forum",
+  "n": "8",
+  "episode": "most_commented_in_forum-n8-diverse-s0__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F085.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The same forum listings recur roughly nine or ten times each. At turn 68 the agent still says two values remain unknown and uses the final budget without submitting; repeated retrieval, not steady one-pass progress, explains the limit.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 302,
+      "line_end": 302,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/f/gifs/new\"}"
+    },
+    {
+      "line_start": 306,
+      "line_end": 306,
+      "quote": "- thinking: gifs: max = 115 (\"Rowdy pig zoomies\"). Note \"No comments\" links."
+    },
+    {
+      "line_start": 308,
+      "line_end": 308,
+      "quote": "Now: ManchesterNH and BuyItForLife remain. I have 0 turns left after this observation? Turns left: 1 after this observation shown means I have 1 call remaining. I need to submit. But I also need ManchesterNH and BuyItForLife values."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b5f761d24dba84dcf2c30387bffdf08e4b4d5bdf9d7259404ff2502012749999",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

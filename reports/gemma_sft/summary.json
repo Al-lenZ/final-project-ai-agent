@@ -1,0 +1,226 @@
+{
+  "assigned_pairs": 24,
+  "arms": {
+    "base": {
+      "completed": 24,
+      "valid": 24,
+      "success": 2,
+      "statuses": {
+        "turn_limit": 14,
+        "submitted": 10
+      }
+    },
+    "sft": {
+      "completed": 24,
+      "valid": 24,
+      "success": 22,
+      "statuses": {
+        "submitted": 24
+      }
+    }
+  },
+  "valid_pairs": 24,
+  "sft_only": 20,
+  "base_only": 0,
+  "paired_delta": 0.8333333333333334,
+  "paired_bootstrap_ci95": [
+    0.7083333333333334,
+    0.9583333333333334
+  ],
+  "mcnemar_exact_p": 1.9073486328125e-06,
+  "pairs": [
+    {
+      "id": "scale-v2-test-price_lookup-0014",
+      "family": "price_lookup",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-budget_subset_cart-0013",
+      "family": "budget_subset_cart",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_threshold-0034",
+      "family": "price_threshold",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-unit_cost-0029",
+      "family": "unit_cost",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_lookup-0018",
+      "family": "price_lookup",
+      "n": 2,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-cheapest_k_cart-0037",
+      "family": "cheapest_k_cart",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": false
+    },
+    {
+      "id": "scale-v2-test-price_threshold-0007",
+      "family": "price_threshold",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-cheapest_k_cart-0011",
+      "family": "cheapest_k_cart",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_lookup-0025",
+      "family": "price_lookup",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_threshold-0006",
+      "family": "price_threshold",
+      "n": 2,
+      "valid": true,
+      "base_success": true,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-add_to_cart-0039",
+      "family": "add_to_cart",
+      "n": 2,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_lookup-0002",
+      "family": "price_lookup",
+      "n": 1,
+      "valid": true,
+      "base_success": true,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-unit_cost-0031",
+      "family": "unit_cost",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-budget_subset_cart-0001",
+      "family": "budget_subset_cart",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-cheapest_k_cart-0019",
+      "family": "cheapest_k_cart",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-add_to_cart-0010",
+      "family": "add_to_cart",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-unit_cost-0004",
+      "family": "unit_cost",
+      "n": 4,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-budget_subset_cart-0003",
+      "family": "budget_subset_cart",
+      "n": 2,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-price_threshold-0032",
+      "family": "price_threshold",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-budget_subset_cart-0023",
+      "family": "budget_subset_cart",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-cheapest_k_cart-0030",
+      "family": "cheapest_k_cart",
+      "n": 2,
+      "valid": true,
+      "base_success": false,
+      "sft_success": false
+    },
+    {
+      "id": "scale-v2-test-add_to_cart-0002",
+      "family": "add_to_cart",
+      "n": 1,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-add_to_cart-0032",
+      "family": "add_to_cart",
+      "n": 8,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    },
+    {
+      "id": "scale-v2-test-unit_cost-0030",
+      "family": "unit_cost",
+      "n": 2,
+      "valid": true,
+      "base_success": false,
+      "sft_success": true
+    }
+  ],
+  "warning": "Exploratory small fixed-site subset; task bootstrap may understate dependence from repeated products. No repeated training seeds or unseen-site claim."
+}

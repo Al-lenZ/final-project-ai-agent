@@ -1,0 +1,38 @@
+{
+  "sample_id": "F097",
+  "condition": "multitab_parallel",
+  "template": "count_under_price",
+  "n": "8",
+  "episode": "count_under_price-n8-diverse-s1__multitab_parallel__deepseek-flash__r0",
+  "trajectory": "trajectories/F097.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The granola list explicitly marks seven prices under 17 as yes, including two distinct 10.99 products, but reports six. The checker expects seven. This is a local tally error, not a demonstrated item/tab confusion.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 75,
+      "line_end": 75,
+      "quote": "- $2.87 yes"
+    },
+    {
+      "line_start": 87,
+      "line_end": 87,
+      "quote": "Count = 6"
+    },
+    {
+      "line_start": 106,
+      "line_end": 106,
+      "quote": "2. **granola** ($17): **2.87**\u2714, 22.95, 27.84, 62.55, 21.89, **11.49**\u2714, **12.99**\u2714, 32.49, **6.51**\u2714, **10.99**\u2714, **11.95**\u2714, **10.99**\u2714 \u2192 **6**"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "35aef2c246061e0c214b96d05b69047db87a41c30a26787efc2c1d2694920cd2",
+  "source_inspection": "Source lines 70\u2013110 inspected; seven yes entries counted.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,10 @@
+{
+  "verified_unix": 1794774247.7957559,
+  "verifier_job": "11162318",
+  "sft_gpu_released": true,
+  "sft_deployment_state": "DELETED",
+  "temporary_sail_env_removed": true,
+  "sail_charged_or_reserved_usd": 1.26696964,
+  "fireworks_token_ledger_is_not_gpu_cost": true,
+  "outcomes": 60
+}

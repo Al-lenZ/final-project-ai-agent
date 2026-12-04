@@ -1,0 +1,40 @@
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{An information interface, not just parallel hardware.}
+The original prompted multi-tab agent combines physical tabs, retained page
+observations, batched actions, and a scheduling instruction. Its success and
+latency gains remain evidence for that combined policy. The fixed-prompt
+factorial study narrows the mechanism claim: the observation-retention factor
+has the clearer success effect, while browser-action concurrency saves browser
+time without an established end-to-end success or latency improvement. Retention
+also changes context size and available action references. Further work must
+control those representations before interpreting the result as a pure memory
+capacity effect.
+
+\paragraph{Coordination controls need strong baselines.}
+The ledger helps the initial multi-tab baseline, not the stronger DeepSeek
+prompted multi-tab setup. Qwen's positive ledger contrast shows that this is not a
+universal null result either. Progress interfaces, model behavior, and task
+difficulty jointly determine the room for improvement. A never-triggered gate
+cannot explain an observed gain through rescues, and a write refusal can block a
+legitimate retry. Ablations should therefore be accompanied by utilization and
+outcome checks, not interpreted from their names alone.
+
+\paragraph{Completion includes termination and write accounting.}
+The 13 cases with passing per-item checks but no final answer distinguish
+website-state completion from protocol completion. F032 further illustrates
+that submitting alongside an unfinished write can terminate the write. F079
+and F081 motivate checking existing side effects before retries and preserving
+other workers' changes. These are diagnostic targets for future controls,
+not measured gains from a new policy.
+
+\paragraph{More agents are not automatically more useful.}
+Providing the correct split improves the planner-worker agent by only $+1.5\pp$
+[$-1.9,+4.8$] on 90 matched instances. Offline read-report re-merging attributes
+seven of nine ordinary planner-worker read failures to worker execution and two
+to merging; those are automatic diagnostics. Shared writes and result transfer
+remain challenges even with a good decomposition. In the main architecture comparison, an
+offline ``parallel unless dependent'' rule scores 97.4\% versus 97.0\% for always
+parallel. It differs on only two instances and is not an online policy result.
+These controls suggest that additional architectural complexity should be
+justified by an observed bottleneck.

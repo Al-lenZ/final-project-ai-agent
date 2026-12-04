@@ -1,0 +1,41 @@
+{
+  "sample_id": "F052",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "2",
+  "episode": "price_to_forum-n2-cross-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F052.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The planner and workers interpret supplied P149/P741 comment prefixes as product SKUs and repeatedly search for nonexistent codes, then diagnose unrelated numeric product URLs. Neither forum comment is posted before the planner budget ends.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "- item 1: post = \"/f/springfieldMO/134490/obsessed-much\", comments = 0, matching = 0, correct = false"
+    },
+    {
+      "line_start": 77,
+      "line_end": 77,
+      "quote": "- thinking: The product page shows SKU B08128LL98 and price $32.98. But the task says the product code should start with P149. So this may be the wrong product? Wait, the search result might have multiple. Actually the SKU is B08128LL98, but the URL/SKU should start with P149. Hmm."
+    },
+    {
+      "line_start": 610,
+      "line_end": 610,
+      "quote": "Report: Search \"P741\": no results found."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "ffe6be473ad92a560b386ad12458265bc5640c2b9d1dbed95e1b879e37e3a3f7",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

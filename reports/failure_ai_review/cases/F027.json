@@ -1,0 +1,40 @@
+{
+  "sample_id": "F027",
+  "condition": "multitab",
+  "template": "most_commented_in_forum",
+  "n": "8",
+  "episode": "most_commented_in_forum-n8-diverse-s1__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F027.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "After initially reporting forum maxima, the agent repeatedly revisits the same first forums to re-read them, exhausting68turns while other forum values remain unresolved. The repeated navigation is directly visible and explains failure to submit; speculation about superseded observations does not itself prove the memory mechanism.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 44,
+      "line_end": 44,
+      "quote": "- says: Newhaven max: 40. ManchesterNH max: 28. Next two forums."
+    },
+    {
+      "line_start": 68,
+      "line_end": 68,
+      "quote": "- says: I still need to read the actual data for the first four forums (earlier observations were superseded). Let me revisit them."
+    },
+    {
+      "line_start": 459,
+      "line_end": 459,
+      "quote": "I have turns left: 1 (just exhausted). Hmm, \"Turns left: 1\" before this call means now 0? Risky. I need BuyItForLife, nosleep, consoles, jerseycity data still unread. That's dangerous."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "8884f6ce58e531437655f590177fa28ac7e307121563e3b195446e92963ffe60",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

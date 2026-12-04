@@ -1,0 +1,38 @@
+{
+  "sample_id": "F057",
+  "condition": "multitab_parallel",
+  "template": "cheapest_search_to_cart",
+  "n": "8",
+  "episode": "cheapest_search_to_cart-n8-diverse-s1__multitab_parallel__deepseek-flash__r0",
+  "trajectory": "trajectories/F057.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent adds Fusion Select Oolong Tea and labels it the taiwanese choice even though that name lacks the required keyword. It claims all lines complete while the expected YUAN RONG TANG Taiwanese product is absent. No specific cross-tab swap is visible.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 12,
+      "line_end": 12,
+      "quote": "5. search term \"oolong tea\", keyword \"taiwanese\""
+    },
+    {
+      "line_start": 31,
+      "line_end": 31,
+      "quote": "- other checks: {\"answered_all\": true, \"extra_items\": {\"Fusion Select 100% Organic Oolong Tea Smooth, Mildly Sweet Flavor - Relaxing, Fresh Herbal Drink for Healthy Weight Levels 100 Individually Wrapped Tea Bags\": 1}}"
+    },
+    {
+      "line_start": 165,
+      "line_end": 165,
+      "quote": "| 5 | Fusion Select 100% Organic Oolong Tea (oolong tea/taiwanese) | $8.99 |"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "d1623ae1db60cd07aa39dd47fb4837dedd3c928796ef82b08de4ece6e4ee0a68",
+  "source_inspection": "Structured excerpts and source lines 85\u2013169 inspected, long tab lists clipped by output.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

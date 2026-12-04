@@ -1,0 +1,40 @@
+{
+  "sample_id": "F013",
+  "condition": "sequential",
+  "template": "search_chain",
+  "n": "4",
+  "episode": "search_chain-n4-chain-s3__sequential__deepseek-flash__r2",
+  "trajectory": "trajectories/F013.md",
+  "primary": "misread_value",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The first two submitted chain prices are incorrect. The final reasoning acknowledges inconsistent internal notes and elects to trust unverified2.99/4.49 values after repeated searches, while later values are correct. The evidence supports stale/incorrect value selection; it does not directly prove a swap between numbered items or a particular browser-memory cause.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 18,
+      "line_end": 18,
+      "quote": "- item 1: expected = 4.56, got = 2.99, correct = false"
+    },
+    {
+      "line_start": 156,
+      "line_end": 156,
+      "quote": "- thinking: Step 4 \"Minimalist\": prices: 108.79, 949.99, 11.39, 14.39, 63.37, 21.32, 315.99, 129.99, 268.64, 15.99, 58.45, 674.99. Cheapest = 11.39."
+    },
+    {
+      "line_start": 158,
+      "line_end": 158,
+      "quote": "Now I need to verify steps 1-3 values which I recorded. Earlier I recorded: step1 2.99, step2 4.49, step3 8.59. But some observations I noted 5.99, 4.65. Hmm, there was inconsistency in my internal notes. I have 2 turns left. Let me re-verify step 1 quickly? I only have limited turns. Actually my notes at the end confirmed step 3 cheapest = 8.59 (Renzhe Minimalist). For step 1 I noted 2.99 with \"Cao\" as second word at the end. I'll trust those."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c0c9094e02a8a4d68867332d6972bae13a949b3bfb643338ee5107ab12c62de4",
+  "source_inspection": "Structured view plus source120-162 (final search cycle and inconsistent notes).",
+  "review_type": "Current-assistant AI review; not human validation"
+}

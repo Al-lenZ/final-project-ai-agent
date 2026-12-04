@@ -1,0 +1,41 @@
+{
+  "sample_id": "F034",
+  "condition": "multitab_parallel",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab_parallel__deepseek-flash__r2",
+  "trajectory": "trajectories/F034.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The selected Men Deodorant contains Antiperspirant, which contains the instructed substring perspirant. The generator uses alphabetic token equality, so it excludes that product and expects REXONA Anti-Perspirant. Compact click records alone cannot establish a model mistake; possible instruction/checker mismatch needs adjudication.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "2. search term \"deodorant\", keyword \"perspirant\""
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- other checks: {\"answered_all\": true, \"extra_items\": {\"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\": 1}}"
+    },
+    {
+      "line_start": 41,
+      "line_end": 41,
+      "quote": "- call `click` {\"ref\":\"e156\",\"tab\":\"tab-2\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "22555cd81228a4db3f74373a076ec56664a53ed6dc7a82b882221b0bde153aec",
+  "source_inspection": "Structured excerpts, matching sequential case F036, and task generator _keyword_target lines 389\u2013410.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

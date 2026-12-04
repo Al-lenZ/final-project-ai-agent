@@ -1,0 +1,40 @@
+{
+  "sample_id": "F100",
+  "condition": "multitab",
+  "template": "forum_comment",
+  "n": "2",
+  "episode": "forum_comment-n2-similar-s1__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F100.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The first forum click opens an external tourism site and repeated backtracking consumes the budget. Both required comments ultimately pass site checks, but the final turn is used posting the second one and there is no final submit_answer.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 18,
+      "line_end": 18,
+      "quote": "- item 2: post = \"/f/todayilearned/135857/til-that-the-us-canada-and-cuba-have-the-lowest-burden-of\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 33,
+      "line_end": 33,
+      "quote": "- tabs: tab-1 = Helen GA - German Town In Georgia <https://helenga.org/>"
+    },
+    {
+      "line_start": 126,
+      "line_end": 126,
+      "quote": "- thinking: I need to click Post. But note: mtpool_042 already posted \"Nice find.\" 29 seconds ago \u2014 that's not me (I'm mtpool_041). Hmm, but wait \u2014 maybe it is a decoy indicating I already commented? Let me think: mtpool_042 posted 29 seconds ago. That timing coincides with my browsing. But my account is mtpool_041. So it's not me."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c057db308739469a4188a06dc34e9b9ef646485e43d041c2a21b63625637d74f",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

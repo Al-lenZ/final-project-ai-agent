@@ -1,0 +1,47 @@
+{
+  "sample_id": "F081",
+  "condition": "orchestrated",
+  "template": "add_to_cart",
+  "n": "2",
+  "episode": "add_to_cart-n2-similar-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F081.md",
+  "primary": "cross_item_confusion",
+  "secondary": [
+    "item_dropped"
+  ],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "Sub-agent 1 successfully added item 1 (OREO Gingerbread) and verified quantity 1 in the shared cart. Sub-agent 2, working on item 2 in the same shared cart, then saw the OREO row, misattributed it as 'pre-existing (or added by mistake)' instead of recognizing it as item 1's product added by the parallel sub-agent, and deliberately removed it so the cart would contain only its own product ('Cart is now empty'). It then added item 2 correctly. The final check therefore found item 1 with qty = 0 while item 2 was correct. The orchestrator faithfully relayed the sub-agents' reported IDs (23008, 78447), so this is not a merge error; the earliest causal failure is sub-agent 2's mishandling of another item's product in the shared cart, and item 1's result was found and then lost.",
+  "limitations": [
+    "Sub-agent 2's Turn 4 thinking is truncated ('...[535 more chars]'), but the visible reasoning plus the next turn's 'Cart is now empty' confirm the removal of the OREO item.",
+    "The transcript does not name the clicked element f3e146 or show the cart page content; the removed row is identified as item 1's OREO product from the agent's own turn-3/turn-4 observations, which are consistent.",
+    "Sub-agent turn interleaving/timestamps are not shown, though sub-2's Turn 1 note that the cart already had 1 item indicates sub-1's add preceded the removal.",
+    "Classifying the deliberate removal as cross_item_confusion rather than wrong_tab_action is a judgment call: the agent intended to remove that row, and no accidental tab/page mix-up is evidenced (per the codebook, wrong-tab actions need direct evidence).",
+    "The final answer listed product IDs [23008, 78447] rather than item numbers [1, 2], but the checker marked answered_all true and judged items by cart quantity, so answer format was not treated as the failure cause."
+  ],
+  "evidence": [
+    {
+      "line_start": 126,
+      "line_end": 128,
+      "quote": "The cart contains a different product (OREO Gingerbread). That was pre-existing (or added by mistake)."
+    },
+    {
+      "line_start": 131,
+      "line_end": 131,
+      "quote": "Cart is now empty. Now search for target product."
+    },
+    {
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "qty = 0, options_ok = true, correct = false"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "4ddaa3b02f463ffb3fdf99dda0d7d69afe7bfc0fdd29644be3adf3b5ff1afbcf",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

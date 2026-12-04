@@ -1,0 +1,41 @@
+{
+  "sample_id": "F090",
+  "condition": "orchestrated",
+  "template": "price_to_forum",
+  "n": "4",
+  "episode": "price_to_forum-n4-cross-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F090.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Workers waste turns treating supplied P-labels as product codes and repeatedly verifying search results/product identities. At the end the planner is still dispatching research on Sisley and socks rather than posting their comments. Only lines 1/2 are written and no final answer occurs.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 87,
+      "line_end": 87,
+      "quote": "- thinking: Price is $16.89. But task says product code starts with P639 \u2014 use full code as shown. Hmm, this product's SKU is B016PGW35M, not P639. The task expects a code starting with P639. Maybe on this site product codes look like \"P639\" style? The task says \"use the full code as shown, which begins with P639\". Hmm, perhaps the price list has a code shown somewhere. Maybe this search result is wrong product? Let me check: the product title matches exactly. But the code P639... Maybe the search results page shows a code. Or maybe there's another product with same name but different price/co"
+    },
+    {
+      "line_start": 648,
+      "line_end": 648,
+      "quote": "- thinking: Page 2 has unrelated items. The exact match was on page 1. I clicked f7e120 which was presumably the \"Sisley Shampoos, 280 ml\" listing, but I didn't record the price from that observation (it was superseded). I have 1 turn left. I need to report. Unfortunately I don't have the price details in visible context. Hmm."
+    },
+    {
+      "line_start": 692,
+      "line_end": 692,
+      "quote": "- thinking: I should also check whether there are other listings with the same title. The search results page had one exact match (page 1). To be efficient, I could go back and check if there were other results pages. But the search results observation is superseded and I didn't fully see it. Let me go back to the results and check for other exact matches / page 2."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "feb1b1e5598e1ef668e77e28a800b6acb33bcb5401106b9a328b0922afd316b2",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

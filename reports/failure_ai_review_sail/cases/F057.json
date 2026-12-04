@@ -1,0 +1,41 @@
+{
+  "sample_id": "F057",
+  "condition": "multitab_parallel",
+  "template": "cheapest_search_to_cart",
+  "n": "8",
+  "episode": "cheapest_search_to_cart-n8-diverse-s1__multitab_parallel__deepseek-flash__r0",
+  "trajectory": "trajectories/F057.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "For line 5 (search 'oolong tea', keyword 'taiwanese'), the agent added the Fusion Select 100% Organic Oolong Tea product, whose name contains no form of 'Taiwanese', while the correct keyword-matching product (YUAN RONG TANG 'Best Taiwanese Gift' plums) ends with qty 0 and appears as an extra cart item. The agent's own final table tags the Fusion Select product as '(oolong tea/taiwanese)', showing it applied or verified the keyword filter incorrectly. Breaking the explicit keyword-filter rule is the earliest failure and fully explains the one wrong item.",
+  "limitations": [
+    "The compact transcript omits page content, so the oolong tea search results (names and prices the agent saw) are not visible and no selection reasoning for item 5 is shown before the clicks.",
+    "It cannot be distinguished whether the agent ignored the keyword constraint or misread the product name as containing 'Taiwanese', though both manifest as a keyword-filter violation per the codebook example.",
+    "No evidence is available on whether the agent ever viewed the YUAN RONG TANG product, only that the wrong product ended up in the cart."
+  ],
+  "evidence": [
+    {
+      "line_start": 12,
+      "line_end": 12,
+      "quote": "5. search term \"oolong tea\", keyword \"taiwanese\""
+    },
+    {
+      "line_start": 104,
+      "line_end": 104,
+      "quote": "tab-6 = Fusion Select 100% Organic Oolong Tea Smooth, Mildly Sweet F"
+    },
+    {
+      "line_start": 165,
+      "line_end": 165,
+      "quote": "| 5 | Fusion Select 100% Organic Oolong Tea (oolong tea/taiwanese) | $8.99 |"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "d1623ae1db60cd07aa39dd47fb4837dedd3c928796ef82b08de4ece6e4ee0a68",
+  "attempt": 1,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

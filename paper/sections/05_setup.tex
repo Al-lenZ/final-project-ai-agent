@@ -1,0 +1,93 @@
+\section{Experimental Setup}
+\label{sec:setup}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\columnwidth}{Yrrr}
+\toprule
+Study & Tasks & \shortstack{Conditions\\$\times$ repeats} & Episodes\\
+\midrule
+Architecture comparison & 167 & $4\times3$ & 2,004\\
+Initial ledger ablations & 95 & $7\times(1\text{ or }3)$ & 1,615\\
+Oracle task decomposition & 90 & $1\times3$ & 270\\
+Architecture timing & 18 & $4\times2$ & 144\\
+Official shopping tasks & 126 & $2\times1$ & 252\\
+Batching and ledger controls & 95 & $7\times3$ & 1,995\\
+GLM Flash model comparison & 28 & $3\times3$ & 252\\
+Batching and tab timing & 6 & $3\times3$ & 54\\
+Retention/execution study & 28 & $4\times3$ & 336\\
+Qwen model comparison & 28 & $3\times3$ & 252\\
+\bottomrule
+\end{tabularx}
+\caption{Experiment overview. Tasks are task instances; a condition is an agent
+configuration and a repeat is a fresh run. An episode is one task attempt. Initial ledger conditions use either
+one or three repeats. Some comparisons reuse architecture-comparison baselines;
+tasks also overlap across studies. Results are not pooled. Development pilots,
+an earlier official-task prompt, and basic software checks are excluded.}
+\label{tab:studies}
+\end{table}
+
+\paragraph{Models and budgets.}
+We use DeepSeek-V4.1-Flash (DeepSeek), GLM-5.3-Flash (GLM Flash), and
+Qwen3.6-35B-A3B (Qwen) through Sail \citep{sail2026models}. The latter two models
+are compared on the shared 28-task subset; model names denote API routes,
+not independently verified weight snapshots. DeepSeek and GLM Flash use Balanced Chat
+Completions, while Qwen is served through Flex background Responses. Its adapter
+converts full tool-call history, saves accepted response IDs, and polls the same
+ID after transient retrieval errors. A synthetic tool-call probe and browser
+checks precede the formal Qwen run. The failure reviewer GLM-5.3 is a separate
+model from the task-executing GLM Flash. We do not infer cross-model speed differences
+from these different protocols and scheduling tiers.
+
+In the main architecture comparison, the single-agent model-turn ceiling is $8N+4$; no matching
+explicit browser-action ceiling was imposed. Worker agents have ten turns,
+and their planner normally has six, with a larger allowance for dependent tasks.
+Thus the original comparison is between complete organizations, not identical
+total inference budgets. Supplemental single-agent studies impose both $8N+4$
+model turns and $8N+4$ browser-action attempts, with an 8,192-token reply cap.
+Navigation, click, typing, selection, and back attempts count; ledger and tab
+management calls do not. Equal ceilings do not imply equal realized work or spend.
+
+\paragraph{Metrics and uncertainty.}
+Success is all-item correctness with submission; item recall, incorrect submissions,
+model calls, tokens, and token-price cost are secondary metrics. Incorrect
+submissions and turn-limit outcomes remain in every primary analysis.
+For condition $c$, task $i$, and repetition $r$, let $s_{icr}$ be success.
+We first average repetitions, $\bar s_{ic}=R^{-1}\sum_r s_{icr}$, and estimate
+the success difference in percentage points (pp):
+\begin{equation}
+\Delta_{a-b}=\frac{100}{I}\sum_{i=1}^{I}(\bar s_{ia}-\bar s_{ib}).
+\end{equation}
+We bootstrap task instances with all their conditions and repetitions intact
+(2,000 draws, 95\% pointwise confidence intervals, or CIs). The independent units are tasks, not
+individual episodes. Intervals are not multiplicity-adjusted and do not establish
+equivalence when they include zero. Repetitions are repeated API runs, not three
+explicitly seeded model decodes. Supplemental schedules are shuffled before runs.
+
+\paragraph{Timing and execution.}
+Main architecture-comparison episodes shared API resources, so their runtimes are
+descriptive only. The 18-instance timing study, separate six-instance timing
+study, and factorial phase run one episode at a time without other Sail generation
+jobs from this experiment. Provider-side queues can still vary. Agent runtime
+is elapsed time in the agent loop after authentication/baseline capture and before
+final checking, including model-service latency and browser work. Supplemental
+time contrasts average log times within task, difference conditions, and
+exponentiate; they are not ratios of displayed medians. Failures are included.
+
+The retention/execution and Qwen studies run the agent/browser on a local arm64 host with Python 3.13.7, Playwright
+1.64.1, and Chrome 157.0.8103.39; an EC2 instance hosts the sites through SSH
+forwards. A controller interruption is recovered with immutable attempt archives.
+One apparent turn-limit outcome with connection-refused tool errors is reclassified
+as infrastructure failure using a rule applied to successes and failures alike;
+198 valid outcomes are retained unchanged. Resume uses Chrome for Testing at the
+same version after the installed browser auto-updates. This distribution change
+motivates the additional timing sensitivity in Section~\ref{sec:mechanism_results}.
+
+\paragraph{Pre-outcome and post-hoc decisions.}
+The four mechanism cells, 28-task subset, caps, and 27-task specification
+sensitivity are frozen before the new paid website runs. The same-distribution
+timing sensitivity and exclusions applied to older results are post-hoc.
+All infrastructure charges remain in spending records. A known comment-count
+mismatch in the supplied container's unused \texttt{books} forum is documented
+and independently checked; no task uses that forum and no website or reference
+answer is edited to force a match.

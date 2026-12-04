@@ -1,0 +1,40 @@
+{
+  "sample_id": "F050",
+  "condition": "sequential",
+  "template": "cheapest_rated_to_cart",
+  "n": "8",
+  "episode": "cheapest_rated_to_cart-n8-similar-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F050.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The correct qualifying product is already in the cart, but repeated research continues through turn 68. The final reasoning is still comparing incomplete product ratings and the episode ends without submitting the completed item.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- item 1: name = \"Biogreen Roots Shampoo - Dark Brown Hair color Shampoo with herbals for Men and Women - Clinically Tested Dark brown hair Color Shampoo for All Hair Types -with Herbals Ingredients Darken Hair Shampoo - 200ml\", qty = 1, options_ok = true, correct = true"
+    },
+    {
+      "line_start": 293,
+      "line_end": 293,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=500ml+Coconut+Ginger+Shampoo+Fast+Black+Hair+Hair+Dye+Coloring+Nourishing+Shampoo\"}"
+    },
+    {
+      "line_start": 299,
+      "line_end": 299,
+      "quote": "So the cheapest qualifying so far: Biogreen $18.99 (100%). Others: Pravana (?), OGX (?), Wellness (?), brush (?), garlic $19.99 no rating."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "12da3908e63f6285195231707fba720515278d56fac4848bfcb2f61575472d84",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

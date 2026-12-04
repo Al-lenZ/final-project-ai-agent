@@ -1,0 +1,86 @@
+\section{Method}
+\label{sec:method}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/harness.pdf}
+\caption{Common inference loop on benchmark websites. After termination, the
+outcome checker compares submitted answers and/or final site state with task
+references. Scoring is outside the policy; the optional ledger checks actions
+during execution.}
+\label{fig:harness}
+\end{figure}
+
+\subsection{A Common Browser Interface}
+Each episode supplies an instruction, an initial page, and a set of native
+function tools. Observations are accessibility snapshots with element references,
+tab identifiers, and action feedback, rather than screenshots or raw HTML.
+Full-observation experiments cap each page snapshot at 30,000 characters; the
+complete multi-tab prompt may be much longer. The agent can navigate, click,
+type, select, and go back, plus manage tabs when enabled. Navigation targets are
+restricted to the benchmark hosts; explicit access to known REST, GraphQL, and
+related API paths is rejected. These URL checks are a task constraint, not a
+complete security sandbox against arbitrary future tools.
+
+For a batch, tab-management calls run serially. Browser actions are grouped by
+tab, ordered within each group, and normally dispatched concurrently across
+groups. Observations are collected after the batch. The harness keeps the latest
+visible snapshot for a tab by replacing superseded snapshots with markers; it
+does not retain every historical page snapshot. This bounds repeated page text
+but also limits post-hoc reconstruction of earlier model inputs.
+
+\subsection{Agent Organizations}
+\textbf{\seq} uses one tab and one tool call per turn.
+\textbf{\mt} adds tab tools and up to eight calls per turn in one model context.
+\textbf{\paragent} uses the same multi-tab execution interface, adding a prompt
+that encourages one tab per item and actions on all waiting tabs each round.
+Consequently, its comparison with \mt\ measures a prompting change, not a new
+browser execution primitive.
+\textbf{\orch} gives a planner a dispatch tool; workers receive separate model
+contexts and their own tabs within the shared session. Worker reports return to
+the planner for combination and possible redispatch. Shared cart state can still
+couple workers even when their model contexts are separate.
+
+An additional \textbf{single-tab + batching} control permits up to eight calls in one
+turn, executed serially on one page, followed by observation. It tests the effect
+of allowing batching, not a forced, matched action schedule. An oracle-split
+condition supplies the correct decomposition to the planner before its
+first decision. Offline oracle merging re-evaluates workers' own read reports;
+it is not an online oracle agent.
+
+\subsection{A Harness-Maintained Subtask Ledger}
+\label{sec:ledger}
+The ledger presents one row per requested item: a task label, bound tab, status,
+short result, and write count. Labels describe the requested subtask without
+revealing the hidden reference answer. The agent updates rows through a tool.
+Three independently removable controls operate on this state:
+\textbf{tab binding} requires browser actions to name their item and refuses a tab
+owned by another unfinished item; a row may move to a free tab;
+\textbf{the completion gate} refuses submission while an item is neither done nor
+impossible, requiring a reason for the latter;
+\textbf{the repeat-write guard} requires explicit confirmation before a detected repeat
+write or redispatch of an already-written item.
+
+These are operational safeguards, not correctness oracles. The gate trusts the
+agent's status updates, not ground truth. Write detection uses accessible control
+names such as ``Add to Cart'' or ``Post.'' A blocked action may be legitimate,
+and a block count does not establish how many mistakes were prevented. We first
+test the ledger on plain \mt\ and \orch, then test it on the stronger
+\paragent\ baseline and across models.
+
+\subsection{Separating Observation Retention and Execution}
+\label{sec:factorial}
+The $2\times2$ experiment holds the neutral batching prompt, multi-tab tools,
+action/turn ceilings, page cap, and observation order constant. One factor either
+retains the latest snapshot for every tab or retains only snapshots returned in
+the current round. The second runs the same per-tab action groups serially or
+concurrently. A canonical tab order removes observation arrival order as a
+separate factor. Tab controls, including navigation inside an
+\texttt{open\_tab(URL)} call, remain serial in every cell.
+
+Physical tabs, cookies, tab lists, action history, and model-written notes remain
+available in all four cells. The retention factor therefore changes model-visible
+observations, not physical tab persistence. It also changes context length and
+replacement-marker text. Parallel execution is enabled, not forced; we measure
+actual browser-action overlap and retained/dropped snapshot exposures. These
+controls estimate the effects of the implemented interfaces and induced behavior,
+not a replay of identical action sequences or a pure hardware speedup.

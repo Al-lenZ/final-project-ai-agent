@@ -1,0 +1,6 @@
+{
+  "time": 1794774049.760681,
+  "deployment": "accounts/yutengz-f2m8mqx4vbwm/deployments/mt-paired-v2-sft",
+  "reason": "Provider requires ignoreChecks=true for a deployment used in the last hour; all 24 test outcomes saved before delete.",
+  "action": "DELETE with ignoreChecks=true; model/checkpoint retained"
+}

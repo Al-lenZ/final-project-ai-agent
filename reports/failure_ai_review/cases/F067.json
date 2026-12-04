@@ -1,0 +1,40 @@
+{
+  "sample_id": "F067",
+  "condition": "multitab",
+  "template": "mixed_lookup",
+  "n": "8",
+  "episode": "mixed_lookup-n8-cross-s1__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F067.md",
+  "primary": "other",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "low",
+  "needs_human_review": true,
+  "explanation": "The final Afroman score and Nyakers price disagree with checker values. The compact transcript contains tool calls/repeated searches and final answers but no retained reasoning or page values explaining those selections, so neither cross-item confusion nor value misreading is established.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 24,
+      "line_end": 24,
+      "quote": "- item 2: expected = 1, got = 11.0, correct = false"
+    },
+    {
+      "line_start": 29,
+      "line_end": 29,
+      "quote": "- item 7: expected = 24.0, got = 22.99, correct = false"
+    },
+    {
+      "line_start": 427,
+      "line_end": 427,
+      "quote": "- says: {\"1\": 35.99, \"2\": 11, \"3\": 29.49, \"4\": 16, \"5\": 25.99, \"6\": 5, \"7\": 22.99, \"8\": 5}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "7f7c7b3112f83d1b3a6e3af12b71c3fc1b961682a3be345db0a92064eb331cd8",
+  "source_inspection": "Structured excerpts plus search for all thinking/says lines (only terminal answer present).",
+  "review_type": "Current-assistant AI review; not human validation"
+}

@@ -1,0 +1,125 @@
+{
+  "posthoc": true,
+  "runtime_membership_source": "recovery.json and immutable attempt_2 snapshot hashes",
+  "retained_installed_chrome_episodes": 198,
+  "fixed_testing_chrome_episodes": 138,
+  "chrome_version": "157.0.8103.39",
+  "analysis": {
+    "all28": {
+      "parallel_with_retention / success": {
+        "point": 1.9230769230769231,
+        "lo": -9.615384615384617,
+        "hi": 13.461538461538462,
+        "instances": 26,
+        "within_distribution_rep_pairs": 45
+      },
+      "parallel_with_retention / wall_s": {
+        "point": 1.015587937714988,
+        "lo": 0.8222858479776605,
+        "hi": 1.2837851217089644,
+        "instances": 26,
+        "within_distribution_rep_pairs": 45
+      },
+      "parallel_without_retention / success": {
+        "point": 8.333333333333332,
+        "lo": -0.6410256410256411,
+        "hi": 19.871794871794872,
+        "instances": 26,
+        "within_distribution_rep_pairs": 49
+      },
+      "parallel_without_retention / wall_s": {
+        "point": 0.765219622107877,
+        "lo": 0.5244911387481854,
+        "hi": 1.0968244320258052,
+        "instances": 26,
+        "within_distribution_rep_pairs": 49
+      },
+      "retention_with_serial / success": {
+        "point": 16.049382716049383,
+        "lo": 5.555555555555555,
+        "hi": 27.77777777777778,
+        "instances": 27,
+        "within_distribution_rep_pairs": 50
+      },
+      "retention_with_serial / wall_s": {
+        "point": 0.5263462311366098,
+        "lo": 0.3982981283394111,
+        "hi": 0.6805416221104976,
+        "instances": 27,
+        "within_distribution_rep_pairs": 50
+      },
+      "retention_with_parallel / success": {
+        "point": 9.722222222222223,
+        "lo": -4.861111111111112,
+        "hi": 23.61111111111111,
+        "instances": 24,
+        "within_distribution_rep_pairs": 44
+      },
+      "retention_with_parallel / wall_s": {
+        "point": 0.7201687553766507,
+        "lo": 0.5383546671021753,
+        "hi": 0.9587135027198966,
+        "instances": 24,
+        "within_distribution_rep_pairs": 44
+      }
+    },
+    "sensitivity27": {
+      "parallel_with_retention / success": {
+        "point": 2.0,
+        "lo": -10.0,
+        "hi": 14.000000000000002,
+        "instances": 25,
+        "within_distribution_rep_pairs": 44
+      },
+      "parallel_with_retention / wall_s": {
+        "point": 1.0254214951358067,
+        "lo": 0.8252645682648406,
+        "hi": 1.3152052638767326,
+        "instances": 25,
+        "within_distribution_rep_pairs": 44
+      },
+      "parallel_without_retention / success": {
+        "point": 8.666666666666668,
+        "lo": -0.6666666666666667,
+        "hi": 19.34999999999991,
+        "instances": 25,
+        "within_distribution_rep_pairs": 48
+      },
+      "parallel_without_retention / wall_s": {
+        "point": 0.7693524600186165,
+        "lo": 0.5251322088639099,
+        "hi": 1.1239639756384845,
+        "instances": 25,
+        "within_distribution_rep_pairs": 48
+      },
+      "retention_with_serial / success": {
+        "point": 16.666666666666664,
+        "lo": 5.769230769230769,
+        "hi": 28.846153846153843,
+        "instances": 26,
+        "within_distribution_rep_pairs": 48
+      },
+      "retention_with_serial / wall_s": {
+        "point": 0.5144123421740229,
+        "lo": 0.3904265811171507,
+        "hi": 0.6654184508959978,
+        "instances": 26,
+        "within_distribution_rep_pairs": 48
+      },
+      "retention_with_parallel / success": {
+        "point": 10.144927536231883,
+        "lo": -4.3478260869565215,
+        "hi": 24.637681159420293,
+        "instances": 23,
+        "within_distribution_rep_pairs": 42
+      },
+      "retention_with_parallel / wall_s": {
+        "point": 0.7133671594854738,
+        "lo": 0.5320568568482248,
+        "hi": 0.9571060425147585,
+        "instances": 23,
+        "within_distribution_rep_pairs": 42
+      }
+    }
+  }
+}

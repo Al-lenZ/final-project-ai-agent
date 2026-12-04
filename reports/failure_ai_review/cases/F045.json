@@ -1,0 +1,41 @@
+{
+  "sample_id": "F045",
+  "condition": "orchestrated",
+  "template": "forum_comment",
+  "n": "8",
+  "episode": "forum_comment-n8-diverse-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F045.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated workers fail to navigate the last PhotoshopBattles target, following images/external links and guessing Reddit IDs. Even after a worker returns the correct local numeric URL, subsequent reconnaissance keeps browsing instead of posting. Seven writes succeed, line 7 remains absent and the planner never submits.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 29,
+      "line_end": 29,
+      "quote": "- item 7: post = \"/f/photoshopbattles/131442/psbattle-philippines-former-vice-president-in-japan\", comments = 0, matching = 0, correct = false"
+    },
+    {
+      "line_start": 1258,
+      "line_end": 1258,
+      "quote": "Report: Found: \"PsBattle: Philippines former Vice President in Japan\" \u2014 http://127.0.0.1:9999/f/photoshopbattles/131442. Reconnaissance only; no submissions opened and nothing posted."
+    },
+    {
+      "line_start": 1375,
+      "line_end": 1375,
+      "quote": "- thinking: Post id t3_126w47y in forum photoshopbattles. Standard Postmill URL: http://127.0.0.1:9999/f/photoshopbattles/126w47y/psbattle-philippines-former-vice-president-in"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "80425f8d335f771ef2813f997d98bc6e97056c6bf70dfedeeec932df361707c0",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

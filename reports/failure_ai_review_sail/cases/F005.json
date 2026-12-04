@@ -1,0 +1,45 @@
+{
+  "sample_id": "F005",
+  "condition": "orchestrated",
+  "template": "add_with_options",
+  "n": "2",
+  "episode": "add_with_options-n2-diverse-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F005.md",
+  "primary": "cross_item_confusion",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The orchestrator's first dispatch ran the two items' sub-agents in parallel on one shared cart session, each instructed to leave only its own product and 'nothing else'. Each sub-agent then encountered the other task item's product in the shared cart, misattributed it as unrelated/pre-existing, and removed it (sub-1, working on item 1's coffee, deleted item 2's laptop case; sub-2, working on item 2's laptop case, deleted item 1's coffee), emptying the cart and failing both subtasks. This cross-item destruction is the earliest failure: the recovery it forced (re-planning, URL lookups, cart clear, re-adding both items) consumed the remaining turns, and although both items were correctly in the cart by Turn 6, the episode hit the turn limit before the orchestrator could submit the required final answer (None).",
+  "limitations": [
+    "Sub-agent page observations are omitted or truncated ('superseded' notes and bracketed character counts), so the exact cart contents at each click and the precise effect of each remove click cannot be verified; the mutual-removal account rests on both sub-agents' stated intents, the resulting empty cart, and the orchestrator's own diagnosis.",
+    "No direct evidence of a wrong-tab action: each sub-agent acted in its own tab on the shared cart page, so wrong_tab_action's mechanism (acting in a tab holding another item's page) is not evidenced; cross_item_confusion is the closest tab label, but the codebook's examples concern reported values rather than deletions, so the mapping is uncertain.",
+    "The orchestrator's exact turn budget is not shown; that no turn remained after sub-8's report is inferred from the turn_limit status and the transcript ending after Turn 6.",
+    "Because the mutual removal was fully repaired (final cart state is correct for both items) and only the final answer is missing, budget_exhausted (or other, for the orchestrator's conflicting parallel subtask design) is a defensible alternative primary."
+  ],
+  "evidence": [
+    {
+      "line_start": 107,
+      "line_end": 113,
+      "quote": "plus a pre-existing laptop case. I need to remove the laptop case so cart contains only the coffee."
+    },
+    {
+      "line_start": 199,
+      "line_end": 209,
+      "quote": "However, the cart contains 2 items \u2014 an unrelated coffee product is also there. Let me remove it."
+    },
+    {
+      "line_start": 28,
+      "line_end": 29,
+      "quote": "Both sub-agents conflicted (they shared the same cart session and removed each other's items)."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "4ce64c927cb31e39c07c30cd6c4a9a68a6262f995d326b1325a713be51dc1d2d",
+  "attempt": 4,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

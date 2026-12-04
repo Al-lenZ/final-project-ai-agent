@@ -1,0 +1,41 @@
+{
+  "sample_id": "F047",
+  "condition": "sequential",
+  "template": "forum_comment",
+  "n": "4",
+  "episode": "forum_comment-n4-diverse-s0__sequential__deepseek-flash__r2",
+  "trajectory": "trajectories/F047.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The agent clicks the external article when trying to reach the fourth forum submission and backtracks only on turn 35. It then acknowledges that reaching the comment form and posting cannot fit in the remaining turn; the fourth write is missing.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 22,
+      "line_end": 22,
+      "quote": "- item 4: post = \"/f/UpliftingNews/122719/texas-researchers-use-okra-to-remove-microplastics-from\", comments = 0, matching = 0, correct = false"
+    },
+    {
+      "line_start": 167,
+      "line_end": 167,
+      "quote": "- says: That was the external article link. Going back to open the post itself."
+    },
+    {
+      "line_start": 172,
+      "line_end": 172,
+      "quote": "- thinking: I have 1 turn left. I need to both click and comment and submit answer \u2014 impossible in 1 turn. Hmm. \"Turns left: 1\" \u2014 maybe it means 1 remaining after this? Likely the budget will allow... Risky."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "2555b7776df007506354065c12865f7bc767444d3c849c1cddc78c0a2d40e69c",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

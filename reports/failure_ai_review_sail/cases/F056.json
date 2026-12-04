@@ -1,0 +1,43 @@
+{
+  "sample_id": "F056",
+  "condition": "orchestrated",
+  "template": "count_under_price",
+  "n": "8",
+  "episode": "count_under_price-n8-similar-s0__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F056.md",
+  "primary": "misread_value",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "Only item 8 (toothpaste, <$14) failed. Sub-agent sub-8 reached the correct first page of 'toothpaste' results in the default sort, but its own enumeration marks ten products (list items 2-11, all priced under $14) as qualifying, while it reported a count of 9 \u2014 an off-by-one counting/reading error on the correct page, unrelated to any other item. The orchestrator relayed the sub-agent's count unchanged ('8. toothpaste <$14: 9'), so the error originates in the sub-agent, not a merge error.",
+  "limitations": [
+    "The compact transcript truncates sub-8's full report and item list ('[1657 more chars]', '[782 more chars]'), so the price of product 12 is not directly visible; it is inferred to be >= $14 from the expected count of 10.",
+    "Raw page observations are omitted, so prices are taken from the sub-agent's own transcription rather than the page itself.",
+    "The visible evidence cannot fully distinguish a pure arithmetic miscount from a misread of one product's price or eligibility in the truncated portion."
+  ],
+  "evidence": [
+    {
+      "line_start": 313,
+      "line_end": 313,
+      "quote": "Count of products strictly less than $14: 9"
+    },
+    {
+      "line_start": 330,
+      "line_end": 339,
+      "quote": "2. AKOYA Wicker Collection Fun Toothpaste Head $1.99 \u2014 yes\n3. Toothpaste, 100ml whitening toothpaste $9.29 \u2014 yes\n4. Teeth Whitening Toothpaste, 2pcs Bottled $11.09 \u2014 yes\n5. Pressing Type... #25 $10.99 \u2014 yes\n6. ...#52 $7.99 \u2014 yes\n7. ...#28 $3.99 \u2014 yes\n8. ...#09 $4.99 \u2014 yes\n9. ...#51 $6.99 \u2014 yes\n10. Teeth Whitening Toothpaste Foam Mint ... Ultra-fin 60ml $4.21 \u2014 yes\n11. Toothpaste Whitening Stain Removal Deep Cleaning 60g 1PC $3.75 \u2014 yes"
+    },
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "item 8: expected = 10, got = 9.0, correct = false"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "67691547361c5eae01a751453073212439a5396a8d43510961ba367eef2cdc6d",
+  "attempt": 2,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

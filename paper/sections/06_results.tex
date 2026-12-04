@@ -1,0 +1,227 @@
+\section{Results}
+\label{sec:results}
+\subsection{Architecture Comparison}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Yrrr}
+\toprule
+Configuration & Success & LLM calls & Cost (USD)\\
+\midrule
+\seq & 423/501 (84.4\%) & 24.8 & 0.011\\
+\mt & 467/501 (93.2\%) & 16.5 & 0.009\\
+\paragent & \textbf{486/501 (97.0\%)} & 7.2 & 0.006\\
+\orch & 460/501 (91.8\%) & 32.2 & 0.011\\
+\bottomrule
+\end{tabularx}
+\caption{Main DeepSeek architecture comparison: 167 tasks, three repeats.
+LLM calls and costs are per-episode means. Runtimes are omitted because these
+runs share API queues.}
+\label{tab:original}
+\end{table}
+
+\paragent\ achieves the highest success and the fewest calls
+(Table~\ref{tab:original}). Its paired gain over \seq\ is $+12.6\pp$
+\ci{+8.6}{+16.8}; the gains for \mt\ and \orch\ are $+8.8\pp$ \ci{+5.0}{+12.8}
+and $+7.4\pp$ \ci{+3.4}{+11.2}. On read-then-write tasks, the prompted multi-tab gain
+is $+22.5\pp$ \ci{+10.8}{+36.3}. Cross-site work is particularly discriminative:
+\texttt{price\_to\_forum} succeeds in 8\% of single-tab episodes and 96\% of
+prompted multi-tab episodes, compared with 33\% for the planner-worker agent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fanout.pdf}
+\caption{Architecture-comparison success by task size, using the archived rounded
+rates. Task counts are 22, 50, 50, and 45 at $N=1,2,4,8$. Item/template mix changes
+across $N$, so the lines are not a controlled causal effect of task size alone.}
+\label{fig:fanout}
+\end{figure}
+
+There is no observed crossover in which the planner-worker agent becomes the best
+organization by $N\leq8$ (Figure~\ref{fig:fanout}); fitted crossover intervals are
+too broad to establish one. Similar-looking pages are not consistently harder
+than diverse pages. Incorrect submissions are also lower for \paragent\ (2\%)
+than \seq\ (10\%), counter to a simple concern that parallel work necessarily
+causes more confident incompleteness. These are outcomes on this task mix, not
+validated causal labels for the underlying errors.
+
+\paragraph{Controlled latency is a separate result.}
+On 18 timing instances with two repetitions, the prompted multi-tab/single-tab runtime ratio is
+0.37 [0.24, 0.56]; the planner-worker/single-tab ratio is 0.53 [0.30, 0.96]. A later six-instance
+study gives 0.17 [0.10, 0.26] for prompted multi-tab versus single-tab and 0.19 [0.13, 0.30]
+versus single-tab batching. The task subsets and runtime placements differ, so
+these ratios are not a before/after improvement. They compare complete policies,
+including their numbers of model decisions, not only concurrent browser work.
+
+\subsection{Batching and Ledger Controls}
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\columnwidth}{Yr}
+\toprule
+DeepSeek configuration & Success\\
+\midrule
+\seq & 237/285 (83.2\%)\\
+Single-tab + batching & 207/285 (72.6\%)\\
+\paragent & 269/285 (94.4\%)\\
+\paragent\ + full ledger & 268/285 (94.0\%)\\
+\quad without tab binding & 270/285 (94.7\%)\\
+\quad without completion gate & 270/285 (94.7\%)\\
+\quad without repeat-write guard & 269/285 (94.4\%)\\
+\bottomrule
+\end{tabularx}
+\caption{Batching and ledger controls: 95 $N=4/8$ instances, three repeats,
+matched turn/action ceilings. Each indented row removes one component from
+the full ledger. These runs are separate from Table~\ref{tab:original}.}
+\label{tab:controls}
+\end{table}
+
+Under equal explicit ceilings, prompted multi-tab minus single-tab success is $+11.23\pp$
+\ci{+6.67}{+16.14} (Table~\ref{tab:controls}). Prompted multi-tab exceeds the single-tab batching
+control by $+21.75\pp$ \ci{+16.14}{+27.37}. However, the model batches in only
+45/285 single-tab batch episodes, compared with 199/285 prompted multi-tab
+episodes. Enabling batching alone therefore fails to match the prompted multi-tab setup;
+this is not a comparison with identical realized batching behavior.
+
+In the initial ledger study, on the \mt\ baseline, the ledger improves success from 91.6\%
+to 96.1\%, a gain of $+4.6\pp$ \ci{+1.8}{+7.7}. Removing tab binding or the repeat-write guard
+is associated with drops of $5.3\pp$ and $4.9\pp$, respectively, across three
+repetitions. These gaps are not additive mechanism effects. A one-repetition
+completion-gate removal control also differs substantially; it is weaker evidence and highlights
+run-to-run variability. The ledger does not improve the initial planner-worker agent.
+
+On the stronger \paragent\ baseline, the fresh full-ledger effect is instead
+$-0.35\pp$ \ci{-3.16}{+2.11}, and no component removal establishes a change. The
+gate never blocks a submission in these DeepSeek controls; binding blocks 22 actions
+and the guard blocks two. Both the full-ledger and prompted multi-tab conditions
+have zero checker-detected duplicate-write episodes. These diagnostics provide
+no observed gate rescue or evidence that each refusal prevented an error.
+
+\subsection{Observation Retention Versus Execution}
+\label{sec:mechanism_results}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
+\toprule
+Page history & Execution & Success & \shortstack{Median\\runtime (s)}\\
+\midrule
+Latest per tab & Serial & 78/84 (92.9\%) & 65.6\\
+Latest per tab & Concurrent & 76/84 (90.5\%) & 61.6\\
+This round only & Serial & 66/84 (78.6\%) & 150.7\\
+This round only & Concurrent & 69/84 (82.1\%) & 95.5\\
+\bottomrule
+\end{tabular}
+\caption{Retention/execution study: 28 tasks, three repeats per condition.
+History contains the latest snapshot of every tab or only this round's returned
+snapshots. All conditions keep physical tabs and the same neutral batching prompt.}
+\label{tab:factorial}
+\end{table}
+
+Retaining prior per-tab observations improves success by $\RetainEffect\pp$
+(95\% CI $\RetainCI$), averaging serial and concurrent execution
+(Table~\ref{tab:factorial}; Figure~\ref{fig:effects}). In contrast, the direct
+execution main effect is $\ExecEffect\pp$ ($\ExecCI$). Its interval spans zero,
+as does the interaction, $-5.95\pp$ \ci{-16.67}{+4.76}. The 27-task sensitivity
+preserves this pattern: retention $+11.73\pp$ \ci{+5.56}{+18.53} and execution
+$+0.62\pp$ \ci{-6.17}{+7.41}. This supports the implemented observation interface,
+not the necessity of physical tabs, which remain open in every cell.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/factorial_effects.pdf}
+\caption{Prespecified factorial success effects on 28 task instances. Bars are
+paired task-bootstrap 95\% pointwise intervals, without multiplicity adjustment.
+The interaction is the execution effect with retention minus without retention.}
+\label{fig:effects}
+\end{figure}
+
+The manipulation is exercised: browser-action overlap occurs in 50/84 retained
+concurrent episodes and 63/84 current-round concurrent episodes, versus 0/84 in
+each serial cell. Thus concurrency is real but not used on every episode.
+Concurrent execution reduces mean browser-batch time by 5.94 seconds
+[3.43, 9.06 seconds saved], while the total agent-runtime ratio is 0.894 [0.768, 1.045].
+The latter does not establish a speed benefit under the fixed prompt.
+Retention's runtime ratio is 0.587 [0.472, 0.718], including behavior changes and
+failures, rather than a pure memory or hardware effect.
+
+Timing remains qualified by the recovery distribution change. A post-hoc check
+keeps only task/repetition contrasts with the same browser distribution on both
+sides, then averages eligible repetitions within task. With retention, concurrent
+versus serial execution has a runtime ratio of 1.016 [0.822, 1.284] on 26 tasks
+(45 pairs). Without retention it is 0.765 [0.524, 1.097] on 26 tasks (49 pairs).
+Retained versus current-round observations under serial execution has ratio
+0.526 [0.398, 0.681] on 27 tasks (50 pairs). These checks do not remove provider
+queue or time-of-run effects, but do not establish direct concurrent-execution
+speed gains either. Full simple effects appear in Appendix~\ref{app:sensitivity}.
+
+\subsection{Model Comparison on Shared Tasks}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Model & \seq & \shortstack{Prompted\\multi-tab} & \shortstack{Prompted\\+ ledger}\\
+\midrule
+DeepSeek & 79.8\% & 96.4\% & 90.5\%\\
+GLM Flash & 89.3\% & 89.3\% & 91.7\%\\
+Qwen & 3.6\% & 67.9\% & 79.8\%\\
+\bottomrule
+\end{tabular}
+\caption{All models use the same 28 tasks and three repeats per condition (84 episodes each).
+DeepSeek uses the corresponding control-study subset; GLM Flash and Qwen have
+separate model-comparison runs. ``+ledger'' adds the full ledger to prompted
+multi-tab. API tiers/protocols differ; cross-model comparisons are descriptive.}
+\label{tab:models}
+\end{table}
+
+GLM Flash does not establish a prompted multi-tab gain over single-tab: $0.00\pp$ \ci{-5.95}{+5.95}, or an extra
+ledger gain: $+2.38\pp$ \ci{-2.38}{+7.14}. Qwen does establish positive within-model
+contrasts: prompted multi-tab minus single-tab is $+64.29\pp$ \ci{+48.81}{+79.76}, and adding the ledger to prompted multi-tab gives $+11.90\pp$ \ci{+2.35}{+22.62}. The corresponding 27-task effects
+are $+66.67\pp$ \ci{+50.62}{+81.48} and $+12.35\pp$ \ci{+2.44}{+23.46}.
+
+The weak Qwen single-tab baseline is material: 66/84 episodes reach the turn
+limit, averaging 49.7 model calls. Recorded malformed tool calls are zero across
+all three conditions, and ignored single-tab tool calls are also zero. In one saved
+$N=4$ price-lookup example, successive valid typing calls repeatedly submit the
+same product search text without final submission. This is an illustration, not
+an exhaustive failure diagnosis or proof that all adapter interactions are sound.
+The large Qwen gain is conditional on this model, scaffold, and weak baseline.
+Neither its gain nor GLM Flash's uncertain contrast establishes a formal model-by-policy
+interaction or a general ranking of models.
+
+\subsection{Official Benchmark Evaluation and Failure Analysis}
+\paragraph{Official shopping tasks.}
+On 126 official WebArena-Verified shopping retrieve/navigate tasks with one
+repetition, \seq\ succeeds on 72/126 (57.1\%) and \paragent\ on 76/126 (60.3\%).
+The official evaluator checks structured answers and network traces. The paired
+difference is $+3.2\pp$ \ci{-4.8}{+11.1}, which does not establish an advantage.
+These mostly single-item tasks provide an external evaluation point, not
+confirmation of our custom-suite gains. Mutating tasks and other websites are
+excluded; unmatched published overall scores are not comparable baselines.
+
+\paragraph{Evidence-based failure analysis.}
+The architecture comparison has 168 failures; a stratified sample of 100 contains 28
+single-tab, 29 multi-tab, all 15 prompted multi-tab, and 28 planner-worker failures. An initial
+DeepSeek AI labeling pass is supplemented by local Codex and Sail GLM-5.3 reviews,
+saved separately with source hashes and exact evidence quotes. The latter two
+agree on only 48\% of primary labels ($\kappa=0.330$). They see different evidence
+views: Codex uses selected excerpts and targeted source inspection; GLM-5.3 sees full
+saved compact transcripts without those code references or previous labels.
+This is not a controlled annotation-model comparison.
+
+A subsequent AI evidence adjudication revisits the same 100 cases using both
+reviews, source-linked excerpts, and targeted code checks. In 13 cases, every
+displayed per-item check passes, but the agent never submits the final answer.
+Nineteen cases involve the two previously identified task-specification
+ambiguities, preventing clean attribution to agent errors. These counts describe
+the sampled failures, not population failure rates. Original scores and labels
+remain unchanged; Appendix~\ref{app:adjudication} reports evidence coverage and
+the earlier label distributions.
+
+In F032, final submission causes a pending posting action to be ignored. In
+F079, an already-added item is retried, yielding quantity two. In F081, a worker
+removes another worker's correctly added item as unrelated. These observations
+motivate termination and write-state checks, but do not establish that a
+particular ledger rule would prevent the failures. The adjudication is neither
+independent blind annotation nor human validation; missing page observations
+and truncated messages leave some causes unresolved.

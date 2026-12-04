@@ -1,0 +1,53 @@
+\section{Data and Environments}
+\label{sec:data}
+\paragraph{Functional, self-hosted websites.}
+The environment comprises Magento shopping and Postmill forum applications from
+WebArena-Verified Docker images \citep{hattami2025webarena}. Agents interact with
+working HTML interfaces through Chrome and Playwright; these are fixed benchmark
+instances, not live production websites. Our custom suite has 117 shopping and
+50 forum/cross-site instances: 167 in total. Task size $N$ counts requested items (or steps in a dependent chain):
+$N\in\{1,2,4,8\}$, with 22, 50, 50, and 45 instances respectively.
+Different $N$ groups need not have the same item or template distribution.
+
+\paragraph{Fourteen task templates.}
+There are nine shopping templates and five forum/cross-site templates. Reads
+include prices, minimum prices, result counts, ratings, and forum scores or
+comment counts. Writes include adding items with options and posting comments.
+Read-then-write tasks require selecting an eligible product or transferring shop
+prices to forum comments. A search-chain control makes the next query depend on
+the previous result; it cannot be decomposed into independent lookups. Two
+templates cross the shop/forum boundary. Pages are marked similar or diverse
+where applicable. This is a designed diagnostic suite, not a representative
+sample of all web use. Appendix~\ref{app:tasks} lists the task families.
+
+\paragraph{References and scoring.}
+Product and forum references are scraped, versioned in \texttt{data/}, and checked
+against deployed pages. Read answers are compared with stored references;
+shopping writes use the final cart, and forum writes use the new comments relative
+to a pre-episode baseline. The agent must both satisfy the checker and submit an
+answer. Thus an unsubmitted but otherwise correct state is a failure. No LLM
+judge determines task success. Shop write episodes use fresh test customers and
+empty carts. Forum accounts are pooled, and previous comments remain visible;
+read and write forums are disjoint. This does not constitute a full database reset.
+
+\paragraph{Evaluation subsets, not training splits.}
+The architecture comparison uses all 167 instances. The DeepSeek batching and
+ledger controls use all
+95 existing $N=4/8$ instances. A shared 28-instance subset selects one
+instance per template and $N\in\{4,8\}$ before outcomes are inspected. GLM Flash,
+Qwen, and the retention/execution study use that subset. These are inference-time
+evaluation studies; we fit no model weights on these data. Reusing task IDs
+across studies is not evidence of transfer to unseen tasks or websites. The later
+Gemma extension uses its own generated task pool and explicit train/validation/test
+assignments (Appendix~\ref{app:gemma}).
+
+\paragraph{Data-validity findings.}
+A later read-only audit identifies two possible instruction/reference
+inconsistencies: an eight-step chain strips the digits from \texttt{14-Position},
+although its instruction specifies punctuation removal, and a cart task treats
+\texttt{perspirant} as an alphabetic token although ``contains'' also admits
+\texttt{Antiperspirant}. We preserve the tasks and all historical scores.
+Before the retention/execution and Qwen runs, we specify a secondary 27-instance analysis omitting
+the chain, the only affected task in the 28-instance subset. Excluding both tasks
+from the 95-instance batching and ledger controls is explicitly post-hoc. The audit covers these
+rule families, not every template's semantics.

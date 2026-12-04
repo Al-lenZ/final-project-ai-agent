@@ -1,0 +1,40 @@
+{
+  "sample_id": "F044",
+  "condition": "multitab_parallel",
+  "template": "price_to_forum",
+  "n": "1",
+  "episode": "price_to_forum-n1-cross-s1__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F044.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "An external video detour and a guessed Reddit-style ID leading to 404 consume the budget. The required comment is eventually posted correctly, but there is no remaining turn for submit_answer, so episode status is failure despite successful site mutation.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 16,
+      "line_end": 16,
+      "quote": "- item 1: post = \"/f/videos/136089/j-robert-oppenheimer-i-am-become-death-the-destroyer-of\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 57,
+      "line_end": 57,
+      "quote": "- tabs: tab-1 = 404 Not Found <http://127.0.0.1:9999/f/videos/11stmm4>; tab-2 = Tall Pink Taper Candles 4 Piece, orange Colored Tapered Cand ...[140 more chars] <http://localhost:7770/tall-pink-taper-candles-4-piece-orange-colored-tapered-candles-gradient-candles-10-6-inches-tall-tie-dye-candle-set-large-dripless-long-burning-candlesticks-two-color-taper-candles-candlesticks.html>"
+    },
+    {
+      "line_start": 93,
+      "line_end": 93,
+      "quote": "- call `click` {\"ref\":\"f13e93\",\"tab\":\"tab-1\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "a82d5c5a42a30fd83a6f7d5a367aa9eb13fef7e856ef0eaad5763626d0d99ea4",
+  "source_inspection": "Structured excerpts and full source lines 45\u201368.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

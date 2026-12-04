@@ -1,0 +1,41 @@
+{
+  "sample_id": "F074",
+  "condition": "multitab",
+  "template": "forum_comment",
+  "n": "8",
+  "episode": "forum_comment-n8-diverse-s0__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F074.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "Repeated external article clicks/backtracking delay the write workflow. On the penultimate turn the agent again opens an external Philadelphia article and ends searching instead of posting the eighth comment or submitting.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 43,
+      "line_end": 43,
+      "quote": "- tabs: tab-1 = How likely is a four-day work week? <https://www.usatoday.com/story/news/politics/2023/03/16/how-likely-four-day-work-week/11485876002/>"
+    },
+    {
+      "line_start": 368,
+      "line_end": 368,
+      "quote": "- tabs: tab-1 = Philly water: Safe to drink after Delaware River spill, cont ...[49 more chars] <https://www.inquirer.com/news/live/philadelphia-water-updates-contamination-delaware-river-spill-20230328.html>"
+    },
+    {
+      "line_start": 372,
+      "line_end": 372,
+      "quote": "- call `goto` {\"url\":\"http://127.0.0.1:9999/search?q=Philadelphia+water+safe+to+drink+through+Wednesday+night+officials+say\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "6ba5af1ec2eb85456318ae9cd80107280fa77a752e0c0940cfcfd7d91e9baf65",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

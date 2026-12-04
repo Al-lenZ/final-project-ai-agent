@@ -1,0 +1,18 @@
+{
+  "attempt": "recovery-v2",
+  "watchdog_job": "11162307",
+  "prior_attempt_estimate_usd": 0.4908088880115085,
+  "arm": "sft",
+  "model": "accounts/yutengz-f2m8mqx4vbwm/models/mt-gemma-sft-20261115-step257",
+  "deployment": "accounts/yutengz-f2m8mqx4vbwm/deployments/mt-paired-v2-sft",
+  "started_unix": 1794773380.5669389,
+  "deadline_unix": 1794775900.5669389,
+  "hourly_usd": 52,
+  "server_expiry_retained": false,
+  "cleanup": {
+    "confirmed": true,
+    "seconds": 111.62553477287292
+  },
+  "ended_unix": 1794774082.0041218,
+  "walltime_estimate_usd": 10.13187042315801
+}

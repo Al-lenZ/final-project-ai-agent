@@ -1,0 +1,41 @@
+{
+  "sample_id": "F069",
+  "condition": "multitab",
+  "template": "cheapest_search_to_cart",
+  "n": "4",
+  "episode": "cheapest_search_to_cart-n4-diverse-s1__multitab__deepseek-flash__r0",
+  "trajectory": "trajectories/F069.md",
+  "primary": "other",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The only failed cart target is the perspirant deodorant, replaced by cheaper Men Deodorant Antiperspirant. Literal contains admits this substring, while the generator admits only whole alphabetic tokens and expects REXONA Anti-Perspirant. Task-spec adjudication is needed before calling this a keyword failure.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "2. search term \"deodorant\", keyword \"perspirant\""
+    },
+    {
+      "line_start": 23,
+      "line_end": 23,
+      "quote": "- other checks: {\"answered_all\": true, \"extra_items\": {\"Men Deodorant 48-hour Odor Protection Clean Comfort Deodorant for Men Original Antiperspirant Deodorant Odor Protection Sport Mens Deodorant Stick\": 1}}"
+    },
+    {
+      "line_start": 183,
+      "line_end": 183,
+      "quote": "- call `goto` {\"url\":\"http://localhost:7770/catalogsearch/result/?q=matcha\"}"
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "27a187d28ac1fedd17e62667c9de44e26a6f205686295f38efcd7bf346f7ed85",
+  "source_inspection": "Structured excerpts and previously inspected _keyword_target implementation; selection reasoning not included in view.",
+  "review_type": "Current-assistant AI review; not human validation",
+  "possible_task_spec_issue": true,
+  "task_spec_audit": "task_spec_audit.json",
+  "task_spec_issue": "keyword_token_vs_substring"
+}

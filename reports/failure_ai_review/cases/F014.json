@@ -1,0 +1,41 @@
+{
+  "sample_id": "F014",
+  "condition": "multitab",
+  "template": "forum_comment",
+  "n": "1",
+  "episode": "forum_comment-n1-similar-s1__multitab__deepseek-flash__r1",
+  "trajectory": "trajectories/F014.md",
+  "primary": "misread_value",
+  "secondary": [
+    "navigation_failure",
+    "budget_exhausted"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "The agent mistakes an existing Nice find comment for its own, spends turns checking its user history, and then recognizes that its account has no comments. It returns toward the post on the final turn without writing. This is a provisional ownership/state-reading error rather than cross-item confusion in this single-item task.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 76,
+      "line_end": 76,
+      "quote": "- says: I'm on the submission page (ID 131183), and I notice it already has a comment \"Nice find.\" from my account (mtpool_016). Let me verify my account's comment history."
+    },
+    {
+      "line_start": 85,
+      "line_end": 85,
+      "quote": "- tabs: tab-1 = Comments <http://127.0.0.1:9999/user/mtpool_016/comments>"
+    },
+    {
+      "line_start": 88,
+      "line_end": 88,
+      "quote": "- thinking: No comments yet. So the \"Nice find.\" I saw was by someone else (maybe another user). So I need to post it. Let me go back to the submission and post a top-level comment."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "dd7d5428b0bf0f3dd36a377faa7d4862096015ce04873df9f6d56cac0b719ac7",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

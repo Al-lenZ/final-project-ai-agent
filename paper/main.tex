@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{balance}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\seq}{\textsc{Single-tab}}
+\newcommand{\mt}{\textsc{Multi-tab}}
+\newcommand{\paragent}{\textsc{Prompted multi-tab}}
+\newcommand{\orch}{\textsc{Planner-workers}}
+\newcommand{\ledger}{\textsc{Ledger}}
+\newcommand{\pp}{\,pp}
+\newcommand{\ci}[2]{[\ensuremath{#1}, \ensuremath{#2}]}
+\input{generated/numbers}
+
+\title{Concurrent Multi-Tab Browsing Agents:\\Observation Retention, Execution, and Coordination}
+\author{Allen Zhou \quad Yi Dai \quad Yuteng Zhang \\
+Carnegie Mellon University \\
+11-768: AI Agents, Fall 2026}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Web agents can distribute a multi-item task across browser tabs, but changing tabs,
+prompts, execution order, and memory together obscures which changes help.
+We build a browser-agent harness and a 167-instance, 14-template task suite on
+shopping and forum websites from WebArena-Verified. In the
+2,004-episode DeepSeek study, an agent prompted to coordinate parallel tabs
+achieves 97.0\% success, compared with 84.4\% for a one-tab sequential agent.
+Controls clarify this result. In a 336-episode factorial experiment,
+retaining per-tab observations improves success by
+\RetainEffect\ percentage points (95\% CI \RetainCI), whereas enabling
+cross-tab execution changes success by only \ExecEffect\ points (\ExecCI).
+Ledger benefits depend on the baseline and model: they are not established
+on the DeepSeek parallel baseline, but improve Qwen parallel success from
+67.9\% to 79.8\% on a matched 28-instance subset. GLM Flash does not establish the same
+parallel benefit. An official-benchmark evaluation, AI failure reviews,
+and task-specification sensitivity analyses delimit these findings. The result
+is evidence for particular information and coordination interfaces, rather than
+a universal benefit of browser concurrency or multi-agent orchestration.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+\input{sections/09_limitations_ethics}
+\input{sections/10_contributions}
+\label{lastmainpage}
+\clearpage
+\nobalance
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

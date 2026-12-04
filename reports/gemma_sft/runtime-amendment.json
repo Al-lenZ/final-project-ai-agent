@@ -1,0 +1,12 @@
+{
+  "time": 1794772854.594022,
+  "reason": "Live Fireworks API omitted requested expireTime; first attempt immediately deleted and independently verified.",
+  "prior_attempt": "sft-resource-attempt1.json",
+  "resource_cap_s": 2520,
+  "independent_cpu_watchdog_job": "11162307",
+  "controller_job": "11162308",
+  "budget_usd_including_prior_attempt": 40,
+  "test_ids_and_model_settings_unchanged": true,
+  "base_results_reused_without_calls": true,
+  "no_rl": true
+}

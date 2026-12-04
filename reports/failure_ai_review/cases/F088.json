@@ -1,0 +1,38 @@
+{
+  "sample_id": "F088",
+  "condition": "sequential",
+  "template": "forum_comment",
+  "n": "8",
+  "episode": "forum_comment-n8-diverse-s1__sequential__deepseek-flash__r0",
+  "trajectory": "trajectories/F088.md",
+  "primary": "budget_exhausted",
+  "secondary": [],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "All eight required comments pass the checker. The agent is still posting the last one on the final turn and lacks a final submit_answer. Available excerpts show a completed multi-item workflow with backtracking, but do not isolate an earlier repeated search loop sufficient to explain the failure more specifically.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 30,
+      "line_end": 30,
+      "quote": "- item 8: post = \"/f/UpliftingNews/122731/parents-stopped-teen-s-wedding-and-60-years-later-she\", comments = 1, matching = 1, correct = true"
+    },
+    {
+      "line_start": 300,
+      "line_end": 300,
+      "quote": "- call `type_text` {\"ref\":\"f85e88\",\"text\":\"Good question.\",\"submit\":true}"
+    },
+    {
+      "line_start": 304,
+      "line_end": 304,
+      "quote": "- thinking: The Enter press didn't submit (text still in box). But this observation is from before the Enter effect? Actually the tree shows textbox value \"Good question.\" and 6 comments \u2014 still 6 comments, so the post wasn't submitted. But I have only 1 turn left. I need to click Post and then submit answer. Hmm, only 1 turn left \u2014 that's tight."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "d9c209bb0956d6794a5a1a95ba19e032820aa9fc1464126bacd701791260c938",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

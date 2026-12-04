@@ -1,0 +1,41 @@
+{
+  "sample_id": "F091",
+  "condition": "multitab_parallel",
+  "template": "forum_comment",
+  "n": "2",
+  "episode": "forum_comment-n2-similar-s1__multitab_parallel__deepseek-flash__r1",
+  "trajectory": "trajectories/F091.md",
+  "primary": "navigation_failure",
+  "secondary": [
+    "item_dropped",
+    "budget_exhausted"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "The second item's tab repeatedly follows the external WHO article instead of the forum discussion and backtracks. It is still on that external article at turn 19; the agent acknowledges only line 1 was posted and runs out before the second write/final submission.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 18,
+      "line_end": 18,
+      "quote": "- item 2: post = \"/f/todayilearned/135857/til-that-the-us-canada-and-cuba-have-the-lowest-burden-of\", comments = 0, matching = 0, correct = false"
+    },
+    {
+      "line_start": 124,
+      "line_end": 124,
+      "quote": "- tabs: tab-1 = TIL there\u2019s a Bavarian themed town in the Blue Mountains of  ...[7 more chars] <http://127.0.0.1:9999/f/todayilearned/135865/til-there-s-a-bavarian-themed-town-in-the-blue-mountains-of/comment/80>; tab-2 = World Health Organization Global Estimates and Regional Comp ...[56 more chars] <https://pmc.ncbi.nlm.nih.gov/articles/PMC4668832/#!po=40.6250>"
+    },
+    {
+      "line_start": 129,
+      "line_end": 129,
+      "quote": "But I only commented on submission 1. The task requires both. But no turns left. Hmm, maybe I should still attempt calls. Let me try to go to the second submission and comment \u2014 maybe turns are limited but I can try."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "b3a36df161d79d7a9d7999e35811e9927b93551999d92066c9e2dac89d9d3ea2",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

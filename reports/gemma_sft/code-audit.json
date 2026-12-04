@@ -1,0 +1,20 @@
+{
+  "snapshot": "post-run source hashes; runtime-only recovery is recorded separately",
+  "scientific_source_sha256": {
+    "training/evaluation/paired.py": "c381ced4d2421bf9972bd363fa0f4fe6649a9df5fd1e44a88093540ed3db8dc9",
+    "training/trajectories.py": "30d68aeac2d024a601c200ab6eb9da22182e158914fc80670cfab35c31343c68",
+    "training/scaleup/collect.py": "eb9a933b3c02a4202a545c324e69c9e0a84920ecd1cafdbb904c3855ce1608e5",
+    "training/scaleup/recover_gemma.py": "1cacd0eccec9242571e256e85ce6a329137077471021dbfd36537518d4725599",
+    "src/multitab/run.py": "3f3531d019399c702b38cdf2177831b8e8a29ade7525b67c6d4efaf317477fef",
+    "src/multitab/agent.py": "67272b419cc1890eb3a8e3c9171da6c35dfc3337be109b1be005b4d7c452aa67",
+    "src/multitab/browser.py": "ef3e664d33cfd4c3718e0dde4af3c5afdc62d35613a31d3b8514719172db3dbc",
+    "src/multitab/tasks.py": "623d441105640cff8c5e4a6e19fb269ff54aae0df22beecd19314bdcd719774a",
+    "src/sameweights/llm.py": "c1dd18c2c57b8ccec0645720d58d5d8c03d329a66b80c3f11eb199db0be52f33",
+    "src/sameweights/providers.py": "c1d69e2d026b79e0309fe00994df9f1adefed66ed7dec201ff345bfa122d016a"
+  },
+  "runtime_source_sha256": {
+    "training/evaluation/controller.py": "c8c41d0aa25ba87acae01907135a85957754a7bacee7c3aeeeaea8dfa724688f",
+    "training/evaluation/watchdog.py": "cad3d23c8f7c5b80599b2e660b492f180a0bb270d658364611684d3202a3d2ca",
+    "training/evaluation/run.sbatch": "1593b190b12398beb7871ba442183bb6996e1ccf722afdb7a9abb704fd45715b"
+  }
+}

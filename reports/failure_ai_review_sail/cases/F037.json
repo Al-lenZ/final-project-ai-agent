@@ -1,0 +1,44 @@
+{
+  "sample_id": "F037",
+  "condition": "orchestrated",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__orchestrated__deepseek-flash__r2",
+  "trajectory": "trajectories/F037.md",
+  "primary": "dependency_error",
+  "secondary": [
+    "constraint_violation"
+  ],
+  "confidence": "medium",
+  "needs_human_review": false,
+  "explanation": "Steps 1-2 were correct (31.26, 11.96). At the step 2-to-3 transition the orchestrator derived the next search term as \"14-Position\", keeping the hyphen, although the task rule says to drop punctuation attached to the second word (the intended term is therefore a punctuation-stripped variant). The agent then searched \"14-Position\", which returns the same \"Adjustable 14-Position Floor Sofa\" ($11.96) as cheapest, whose second word is again \"14-Position\". The agent concluded the chain had reached a stable fixed point and submitted 11.96 for steps 3-8, while the checker expected a continuing chain (8.56, 1.39, 10.99, 2.97, 15, 7.49). The earliest observable failure is the wrongly-derived search term carried into step 3 - a chain dependency error - with the underlying breach of the explicit punctuation rule as a contributing characterization. This is not cross-item confusion: the repetition was a deliberate (mistaken) fixed-point conclusion, not mixing up items, and all sub-agent readings of the pages they were shown were accurate.",
+  "limitations": [
+    "The checker's ground-truth search terms are not shown, so the exact intended step-3 term (e.g., \"14Position\" from dropping the hyphen) is inferred from the divergence between the expected values and the agent's fixed point, not directly observed.",
+    "Sub-agent reports and dispatch results are truncated in the transcript, though the relevant product names and prices are visible.",
+    "No direct page observations are available to verify what a corrected search term would return on the site, so the fixed-point-vs-divergence mechanism rests on the checker's expected values."
+  ],
+  "evidence": [
+    {
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "The search term for the next step is the second word of that product's name (words are separated by spaces; drop any punctuation attached to the word)."
+    },
+    {
+      "line_start": 42,
+      "line_end": 42,
+      "quote": "Step 2: cheapest is $11.96, second word = \"14-Position\"."
+    },
+    {
+      "line_start": 61,
+      "line_end": 61,
+      "quote": "The chain stabilizes: searching \"14-Position\" returns the same sofa as cheapest, whose second word is again \"14-Position\", so steps 3\u20138 repeat the same value."
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "5689eaeaf895156591a68b80001e2284fdfbfb0e197c92ad92743dff7de3e0c5",
+  "attempt": 4,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [],
+  "review_type": "Sail AI review; not human validation"
+}

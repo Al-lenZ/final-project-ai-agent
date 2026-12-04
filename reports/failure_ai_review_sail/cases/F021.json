@@ -1,0 +1,47 @@
+{
+  "sample_id": "F021",
+  "condition": "orchestrated",
+  "template": "search_chain",
+  "n": "8",
+  "episode": "search_chain-n8-chain-s0__orchestrated__deepseek-flash__r1",
+  "trajectory": "trajectories/F021.md",
+  "primary": "dependency_error",
+  "secondary": [
+    "constraint_violation"
+  ],
+  "confidence": "medium",
+  "needs_human_review": true,
+  "explanation": "Steps 1-2 were correct. Step 3's search term was derived from step 2's product ('Adjustable 14-Position Floor Sofa...'): the task rule (and the orchestrator's own sub-instruction, which explicitly listed hyphens) required dropping attached punctuation, but sub-2 reported the second word as '14-Position' with the hyphen intact, and the orchestrator dispatched step 3 with that unstripped term. That search returned a broad 34,445-item result set whose first-page cheapest was the same $11.96 product, so the chain looped; the orchestrator verified the loop, declared a fixed point, and submitted 11.96 for steps 3-8. The repeated 11.96 is not cross-item confusion (it was genuinely read from the pages for the term used); the earliest failure is the wrong carried-forward search term at step 3 in this search_chain task, with the unapplied punctuation-dropping rule as a contributing constraint violation. Uncertainty: the checker expected 8.56 for step 3, and neither '14-Position' (observed cheapest 11.96, confirmed by three sub-agents) nor '14Position' (zero results, confirmed by two sub-agents) produces it, so the intended term (possibly 'Position') cannot be established from the transcript.",
+  "limitations": [
+    "The compact transcript omits raw page content; the first-page listing for the '14-Position' search (cheapest 11.96) rests on three consistent sub-agent reports rather than the pages themselves.",
+    "The checker's intended step-3 search term is not recoverable: expected 8.56 matches neither the observed '14-Position' first page nor the '14Position' no-results page, so whether the intended term was e.g. 'Position' (or a different page notion) is unverifiable.",
+    "Sub-agent messages and dispatch results are truncated ('...[more chars]'), hiding parts of reports and reasoning.",
+    "Click targets are not recorded, so wrong_tab_action cannot be fully assessed, though each sub-agent used its own tab consistently and no tab mix-up is evident."
+  ],
+  "evidence": [
+    {
+      "line_start": 105,
+      "line_end": 107,
+      "quote": "(c) 14-Position"
+    },
+    {
+      "line_start": 42,
+      "line_end": 42,
+      "quote": "search for \\\"14-Position\\\""
+    },
+    {
+      "line_start": 68,
+      "line_end": 68,
+      "quote": "so steps 3\u20138 all repeat"
+    }
+  ],
+  "model": "zai-org/GLM-5.3",
+  "served_model": "zai-org/GLM-5.3",
+  "source_sha256": "fdadcd1f7751849a6d56477adf05ecc8c01803b16077fbb4f8fae831c44dc7f5",
+  "attempt": 5,
+  "generation_max_tokens": 65536,
+  "validation_retry_errors": [
+    "primary must be a codebook label"
+  ],
+  "review_type": "Sail AI review; not human validation"
+}

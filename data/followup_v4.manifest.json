@@ -1,0 +1,96 @@
+{
+  "version": 4,
+  "frozen_utc": "2026-11-11T19:11:36.864597+00:00",
+  "base_git": "234a5da",
+  "prior_sail_recorded_usd": 27.73672259,
+  "legacy_sail_reserved_usd": 30.0,
+  "prior_aws_estimated_usd": 7.7148965238,
+  "total_ceiling_usd": {
+    "sail": 100,
+    "aws": 50
+  },
+  "new_phase_caps_usd": {
+    "ai_review": 8,
+    "probes": 1,
+    "smoke": 2,
+    "mechanism": 14,
+    "qwen": 15
+  },
+  "unallocated_sail_margin_usd": 30,
+  "aws_new_watchdog_hours": 64,
+  "aws_estimated_hourly_compute_disk_ip": 0.4215333333,
+  "tasks_file": "data/supplement_validation_v3.jsonl",
+  "tasks_sha256": "3b7e39688f1a6514b875adf6e1d63900e7b2626330acb00b87697c8309e3d365",
+  "selection": "Existing outcome-blind one per template x N: same28 instances used in v3 validation; no new outcome-based selection.",
+  "mechanism": {
+    "model": "deepseek-flash",
+    "conditions": [
+      "mechanism_retain_serial",
+      "mechanism_retain_parallel",
+      "mechanism_current_serial",
+      "mechanism_current_parallel"
+    ],
+    "reps": 3,
+    "episodes": 336,
+    "episode_concurrency": 1,
+    "ledger": false,
+    "same_prompt_across_cells": true,
+    "observation_delivery": "after entire batch, canonical tab creation order",
+    "retention_factor": "latest observation per tab across rounds vs current-round observations only; browser state, tab lists and action history remain",
+    "execution_factor": "same per-tab grouped actions serially vs concurrent across tabs"
+  },
+  "qwen": {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3.6-35B-A3B",
+    "completion_window": "flex",
+    "conditions": [
+      "sequential",
+      "multitab_parallel",
+      "multitab_parallel_ledger"
+    ],
+    "reps": 3,
+    "episodes": 252,
+    "episode_concurrency": 8,
+    "pricing_per_million": {
+      "input": 0.05,
+      "cached": 0.02,
+      "output": 0.4
+    },
+    "pricing_source": "Live Sail GET /v1/models,2026-11-11",
+    "api_protocol": "Sail Responses background=True; full native function-call history; poll persisted response ID with idempotent create; Flex is not supported on Chat Completions.",
+    "api_source": "https://docs.sailresearch.com/service-tiers"
+  },
+  "common": {
+    "turns_and_actions": "8*N+4",
+    "max_obs_chars": 30000,
+    "max_tokens_per_reply": 8192,
+    "shuffle_seed": 20261111,
+    "valid_model_failures_retained": true,
+    "timing_inference": "mechanism phase only; Qwen flex walltimes not compared to balanced DeepSeek/GLM"
+  },
+  "inference": "Pair by instance after averaging3reps, bootstrap2000,95%pointwise CIs. Factorial main effects and interaction are instance-paired; no guarantee of significance.",
+  "phase_order": [
+    "ai_review",
+    "cloud_setup",
+    "smoke",
+    "mechanism",
+    "qwen",
+    "backup",
+    "cleanup",
+    "report",
+    "commit_push"
+  ],
+  "secrets": "Sail/AWS keys remain local. Generated benchmark forum credentials exist on temporary EC2 only for website setup.",
+  "execution_architecture": "Websites on temporary EC2; browser and agent on local host over SSH port forwards. Sail key stays local. All four mechanism cells share this environment; do not compare absolute times with prior cloud-browser runs.",
+  "ai_review": "Current assistant local-only review; isolated from human sheet. No failure transcripts sent to Sail after automatic rejection. Planned external GLM review not executed.",
+  "prespecified_sensitivity": {
+    "excluded_task_ids": [
+      "search_chain-n8-chain-s0"
+    ],
+    "reason": "Before any v4 website run: task says remove punctuation, but chain_next_term strips leading digits too, mapping14-Position toPosition. Keep all28primary; additionally report27instance results without this ambiguous case. No task/checker edits."
+  },
+  "execution_protocol_completed_utc": "2026-11-11T19:46:42.726091+00:00",
+  "infra_retries": "At most three attempts per phase; retry only infra/crashed episodes, preserve attempt records, never retry valid failures or increase caps automatically.",
+  "forum_state_limitation": "Forum read/write targets are disjoint. Per-user new-comment deltas score writes; existing comments from earlier episodes remain visible. Randomized episode ordering balances within-phase exposure; cross-model comparison is conditional on this benchmark setup, not a controlled causal model swap.",
+  "software_checks": "86 offline tests passed before paid website runs; synthetic Qwen function-call round trip succeeded."
+}

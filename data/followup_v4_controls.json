@@ -1,0 +1,74 @@
+{
+  "mechanism_settings": {
+    "mechanism_retain_serial": [
+      true,
+      false
+    ],
+    "mechanism_retain_parallel": [
+      true,
+      true
+    ],
+    "mechanism_current_serial": [
+      false,
+      false
+    ],
+    "mechanism_current_parallel": [
+      false,
+      true
+    ]
+  },
+  "shared_system_prompt": "You are a web agent operating a web browser on a local test shopping website.\nEach observation shows a page's accessibility tree. Interactive elements carry refs such as\n[ref=e97]. A ref is only valid in the latest observation of the same tab.\nYou can work in several browser tabs at once:\n- open_tab opens a new tab; every browser action takes a `tab` argument (default: current tab).\n- You may call several tools in one turn. Calls on the same tab run in order;\n  cross-tab execution order is unspecified. At most 8 calls per turn.\n- After each turn you see fresh observations of the tabs you acted on, plus the tab list.\nBatch actions whenever parts of the task are independent of each other:\n- Open one tab per independent item early, in a single turn (several open_tab calls).\n- In each later turn, issue the next action for every tab that is waiting, in the same turn,\n  instead of finishing one item before starting the next.\n- Keep track of which tab holds which item.\nRules:\n- Use the site's own search and pages to find information. Do not guess values.\n- When you are done, call submit_answer once, in exactly the format the task asks for.\n",
+  "shared_system_sha256": "3af594cb83b23ffec1b2bc43c8a74182821f11fd873deb34461d19968cca9472",
+  "phase_definitions": {
+    "smoke_mechanism": {
+      "model": "deepseek-flash",
+      "tasks": "data/followup_v4_smoke.jsonl",
+      "conditions": [
+        "mechanism_retain_serial",
+        "mechanism_retain_parallel",
+        "mechanism_current_serial",
+        "mechanism_current_parallel"
+      ],
+      "reps": 1,
+      "concurrency": 1,
+      "cap_usd": 1.0
+    },
+    "smoke_qwen": {
+      "model": "qwen",
+      "tasks": "data/followup_v4_smoke.jsonl",
+      "conditions": [
+        "sequential",
+        "multitab_parallel",
+        "multitab_parallel_ledger"
+      ],
+      "reps": 1,
+      "concurrency": 1,
+      "cap_usd": 1.0
+    },
+    "mechanism": {
+      "model": "deepseek-flash",
+      "tasks": "data/followup_v4_tasks.jsonl",
+      "conditions": [
+        "mechanism_retain_serial",
+        "mechanism_retain_parallel",
+        "mechanism_current_serial",
+        "mechanism_current_parallel"
+      ],
+      "reps": 3,
+      "concurrency": 1,
+      "cap_usd": 14.0
+    },
+    "qwen": {
+      "model": "qwen",
+      "tasks": "data/followup_v4_tasks.jsonl",
+      "conditions": [
+        "sequential",
+        "multitab_parallel",
+        "multitab_parallel_ledger"
+      ],
+      "reps": 3,
+      "concurrency": 8,
+      "cap_usd": 15.0
+    }
+  }
+}

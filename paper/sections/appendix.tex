@@ -1,0 +1,282 @@
+\section{Task Families}
+\label{app:tasks}
+Table~\ref{tab:templates} specifies the suite. The complete task text and references
+remain in the versioned JSONL/JSON files; the paper does not substitute a new
+benchmark split or repair historical reference answers.
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{l l l Y}
+\toprule
+Template & Site & Type & Required behavior\\
+\midrule
+\texttt{price\_lookup} & Shop & Read & Return the prices of $N$ products.\\
+\texttt{cheapest\_in\_search} & Shop & Read & Find the cheapest result for each query.\\
+\texttt{count\_under\_price} & Shop & Read & Count results below a query-specific price limit.\\
+\texttt{highest\_rated\_in\_search} & Shop & Read & Return the highest-rated result for each query.\\
+\texttt{search\_chain} & Shop & Read & Derive each next query from the previous result.\\
+\texttt{add\_to\_cart} & Shop & Write & Add one of each requested product.\\
+\texttt{add\_with\_options} & Shop & Write & Add products with the specified options.\\
+\texttt{cheapest\_rated\_to\_cart} & Shop & Read/write & Select an eligible cheapest product, rejecting a cheaper low-rated trap.\\
+\texttt{cheapest\_search\_to\_cart} & Shop & Read/write & Add the cheapest matching result for each query.\\
+\texttt{forum\_score\_lookup} & Forum & Read & Return scores for $N$ posts.\\
+\texttt{most\_commented\_in\_forum} & Forum & Read & Select a maximum-comment post for each requested forum.\\
+\texttt{forum\_comment} & Forum & Write & Post the requested top-level comment on each target.\\
+\texttt{price\_to\_forum} & Cross-site & Read/write & Read shop prices and post the corresponding forum comments.\\
+\texttt{mixed\_lookup} & Cross-site & Read & Perform lookups split between shop and forum.\\
+\bottomrule
+\end{tabularx}
+\caption{The 14 task templates. Fan-out ranges and concrete target sets vary by
+template; dependent and cross-site templates do not necessarily include $N=1$.}
+\label{tab:templates}
+\end{table*}
+
+\section{Implementation and Reproduction}
+\label{app:repo}
+\begin{table*}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{lY}
+\toprule
+Repository path & Responsibility and evidence boundary\\
+\midrule
+\texttt{src/multitab/browser.py} & Tab identity, accessibility observations, element references, allowed-site checks, and browser actions.\\
+\texttt{src/multitab/agent.py} & Single-agent and planner/worker loops, prompts, snapshot replacement, per-tab grouping, and trace counters.\\
+\texttt{src/multitab/ledger.py} & Explicit progress rows, tab binding, completion gate, write detection, and confirmation checks.\\
+\texttt{src/multitab/tasks.py}, \texttt{forum.py} & Task generation, saved references, account handling, and deterministic success checks.\\
+\texttt{src/sameweights/} & API routing, token-price budget reservations, and Qwen background-response persistence.\\
+\texttt{src/multitab/followup.py} & Frozen phase definitions, complete-grid audits, paired factorial and Qwen summaries.\\
+\texttt{data/}, \texttt{reports/} & Versioned task inputs, aggregate evidence, episode CSVs, sensitivity records, and AI reviews.\\
+\texttt{scripts/} & Environment preparation, bounded execution, recovery, analysis, backup verification, and cleanup.\\
+\texttt{training/} & Recording, qualified demonstration export, and the separate Gemma SFT extension (Appendix~\ref{app:gemma}).\\
+\bottomrule
+\end{tabularx}
+\caption{Repository responsibilities. The empirical evidence is the frozen
+evaluation release; the later learning extension is reported separately and does
+not alter those inference-time grids.}
+\label{tab:repo}
+\end{table*}
+
+The evaluated single-agent model routes are
+\path{deepseek-ai/DeepSeek-V4.1-Flash-1017},
+\path{zai-org/GLM-5.3-Flash}, and
+\path{Qwen/Qwen3.6-35B-A3B}. The extra reviewer is
+\path{zai-org/GLM-5.3}. Agent generations have an 8,192-token cap; review
+generations start at 16,384 tokens. Eleven reviewer cases exhaust that allowance
+without producing final JSON and are retried at 65,536 tokens, with the same
+model, inputs, prompt, and strict citation/schema checks. The mixed review caps
+are documented per case and are not a controlled annotation-quality comparison.
+
+The batching/ledger controls, GLM Flash comparison, and batching/tab timing use
+schedule/bootstrap seed 20261110; the retention/execution and Qwen studies use
+20261111. Supplemental controls and model comparisons run up to eight episodes
+at once; retention/execution and controlled timing run one at a time. Within an episode, the
+multi-tab tool-call batch limit is eight. Page snapshots are limited to 30,000
+characters. Token costs use frozen route prices, not invoice totals.
+
+The retention/execution and Qwen studies use Python 3.13.7, Playwright 1.64.1, OpenAI SDK 2.54.0,
+and Chrome 157.0.8103.39 on arm64 Darwin 24.6.0. Websites are hosted on one
+temporary \texttt{m7i.2xlarge} instance in \texttt{us-east-1}, with a 120 GiB
+encrypted gp3 disk and loopback-only site ports forwarded over SSH. Pinned image
+digests, environment checks, and the browser-distribution recovery are recorded
+in the repository.
+
+The initial experiments report approximately \$205 in inference costs. The
+supplemental controls, model comparisons, and retention/execution study add
+\$43.90 in recorded-token estimates and \$26.15 in AWS estimates,
+including infrastructure attempts and idle time. The retention/execution and Qwen
+studies, with the additional AI review, contribute
+\$16.16 and \$18.43 of those respective totals. Cloud resources were deleted after source/coverage
+and backup-hash checks. The evaluation release passes 95 offline tests; these
+check software, not model performance or the independent training prototype.
+
+\paragraph{Paper inputs and commands.}
+The synthesis is based on repository release
+\texttt{da68ee2}; the full revision and source SHA-256 hashes are stored in this
+paper directory's \texttt{evidence\_manifest.json}. Core summaries can be
+regenerated from saved traces using
+\path{python -m multitab.followup report},
+\path{python scripts/analyze_followup.py}, and
+\path{python scripts/analyze_runtime_sensitivity.py}.
+Build the paper with \texttt{bash paper/build.sh}; no model calls are required.
+The repository is
+\url{https://github.com/Dai-Yi-zju/final-project-ai-agent}; course staff need
+access. Raw model traces and environment caches
+are not committed; the exact saved results require the retained local backup.
+
+\paragraph{Independent training extension.}
+The original inference grids hold weights fixed. A later Gemma 31B extension
+records actual decision contexts, exports checker-qualified demonstrations, and
+compares a final SFT checkpoint with a hosted base model on a locked task sample
+(Appendix~\ref{app:gemma}). Its model, task pool, and endpoint differences are
+separate from the original concurrency and ledger interventions. No RL retry is
+included.
+
+\section{Additional Sensitivity Analyses}
+\label{app:sensitivity}
+\paragraph{Task specifications.}
+The 27-instance task-exclusion check for retention/execution and Qwen is
+specified before their runs. For the 95-instance batching and ledger controls,
+removing both ambiguous tasks is post-hoc and leaves 93
+instances. Its \paragent{} minus \seq{} difference is $+11.47\pp$
+[$+7.16,+16.49$]; adding the full ledger to \paragent{} gives $-0.36\pp$ [$-3.23,+2.15$]. These
+values qualify rather than replace the original 95-instance estimates.
+
+\begin{table}[!b]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{Yr}
+\toprule
+Comparison and sample size & \shortstack{Runtime ratio\\(95\% CI)}\\
+\midrule
+Concurrent / serial\newline Latest per tab; 26 tasks/45 pairs & $1.016\;[0.822,1.284]$\\
+Concurrent / serial\newline This round only; 26 tasks/49 pairs & $0.765\;[0.524,1.097]$\\
+Per-tab / this-round history\newline Serial; 27 tasks/50 pairs & $0.526\;[0.398,0.681]$\\
+Per-tab / this-round history\newline Concurrent; 24 tasks/44 pairs & $0.720\;[0.538,0.959]$\\
+\bottomrule
+\end{tabularx}
+\caption{Timing check on the full 28-task study, retaining pairs with the same
+browser distribution. Ratios are numerator/denominator runtimes; below 1 means
+faster. Pairs match task and repeat across the two conditions. CIs are post-hoc
+and pointwise.}
+\label{tab:runtime}
+\end{table}
+
+\paragraph{Browser-distribution recovery.}
+Of 336 final mechanism outcomes, 198 retain installed Chrome and 138 use Chrome
+for Testing at the same version. Membership is determined from immutable
+pre-recovery file hashes, not success. Table~\ref{tab:runtime} uses only same-task,
+same-repetition pairs whose two conditions share a distribution. The 27-task
+version has 23--26 task instances depending on the contrast and gives the same
+qualitative uncertainty for direct concurrency. This procedure cannot remove
+all provider-time, site-history, or selection effects caused by the interruption.
+
+\section{Failure Review and Evidence Adjudication}
+\label{app:adjudication}
+\paragraph{Earlier review protocol.}
+The sample, human sheet, and codebook are unchanged. Validated reviews include
+labels, subjective confidence, human-review flags, limitations, and one to three
+exact source citations. Per-case
+labels from previous reviewers were withheld from these earlier review prompts. GLM-5.3
+agrees with the original DeepSeek labels on 67\% ($\kappa=0.576$), while the local
+Codex review agrees on 39\% ($\kappa=0.260$). Different evidence views and
+AI status preclude accuracy rankings. AI confidence and
+failure-label shares should not be used as ground truth in downstream training.
+
+GLM-5.3 assigns 40 navigation failures and 31 misread-value labels; Codex assigns
+47 navigation failures and 30 other/insufficient-evidence labels. Each flags 39
+cases for human review, not necessarily the same cases. Both human annotation
+columns remain blank. These earlier outputs are retained separately.
+
+\paragraph{Subsequent evidence adjudication.}
+Codex revisits all 100 cases with access to both earlier reviews, quoted source
+evidence, task/checker outcomes, and targeted surrounding transcript and code
+inspection. This is a post-hoc reconciliation, not a third blind annotation or
+a majority vote. It does not claim inspection of every transcript line or
+recovery of missing historical page observations. Table~\ref{tab:adjudication}
+describes evidence coverage, not causal-label accuracy.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\columnwidth}{Yr}
+\toprule
+Evidence status & Cases\\
+\midrule
+Supported behavior or outcome description & 71\\
+Affected by task-specification ambiguity & 19\\
+Origin of incorrect values unresolved & 10\\
+\midrule
+Total sampled failures & 100\\
+\bottomrule
+\end{tabularx}
+\caption{Evidence coverage in the same stratified 100-case failure sample.
+The 71 supported descriptions do not imply 71 uniquely established root causes.}
+\label{tab:adjudication}
+\end{table}
+
+The 19 specification-affected cases repeat only two task instances: 11 chain
+runs involving \texttt{14-Position} versus \texttt{Position}, and eight cart runs
+involving substring versus whole-word matching of \texttt{perspirant}. They are
+not 19 independent specification defects. The ten unresolved cases lack enough
+retained evidence to distinguish misreading, guessing, lost information, or
+calculation errors. Reaching the correct URL alone does not identify a value's
+source. Likewise, the checker's \texttt{ignored\_keyword} flag only tests whether
+the answer equals the unfiltered minimum; it does not directly observe the
+agent ignoring a filter.
+
+Thirteen cases have all displayed per-item checks passing but no final answer:
+F005, F044, F049, F050, F051, F054, F059, F071, F075, F080, F088, F095, and F100.
+This count crosses the descriptive categories: F005 also shows recovered
+shared-cart interference, while F075 introduces an unnecessary product-ID
+lookup. It does not establish that all 13 share one root cause, nor change the
+original requirement to submit an answer.
+
+The Chinese case reader is \path{reports/failure_ai_adjudication/index.html};
+English source excerpts, original line numbers, explicit Chinese judgments,
+machine-readable results, and source hashes are stored alongside it. Regenerate
+the reader with \path{python scripts/build_failure_adjudication.py}.
+No additional Sail calls or website replays were used, and the original scores,
+prior AI labels, and human annotation sheet remain unchanged. Improved logging
+of per-decision page observations would permit stronger subsequent validation.
+
+\section{Exploratory Gemma Behavior Distillation}
+\label{app:gemma}
+\paragraph{Data and training.}
+The Sail DeepSeek-V4.1-Flash teacher generated 1,984 checker-qualified trajectories from 2,641 attempts
+across six shopping-task families (\$18.29 charged or reserved). These are
+custom tasks executed in the working Magento site, not official
+WebArena-Verified task IDs. The export contains 10,332 decisions, of which
+4,097 fit the pinned renderer's 16,384-token limit: 37,963,702 input tokens and
+514,750 supervised target tokens. The remaining 6,235 are excluded without
+truncation. Only the final assistant decision receives loss; earlier assistant
+turns are context. All trajectories contribute at least one decision, but only
+193 retain every decision, leaving substantial late-trajectory coverage gaps.
+
+One epoch of Gemma 4 31B LoRA completes all 257 optimizer steps (rank and alpha
+32, learning rate $10^{-5}$, batch 16, length grouping, seed 42). The Fireworks
+trainer uses four B200s in BF16; all losses and gradients are finite and all
+gradients nonzero. The final inference checkpoint is step 257. Formal training
+adds \$61.33 to the observed account bill, compared with a conservative
+whole-resource-walltime estimate of \$62.83. This is not a per-job invoice.
+The training resource was deleted. Completion does not itself show learning.
+
+\paragraph{Locked task comparison.}
+We select 24 test tasks by fixed hash, four per family, before observing either
+arm's results in this comparison. We do not read earlier baseline outcomes for
+selection. Price lookup and add-all-to-cart cover $N=1,2,4,8$; quantity subtotal,
+price threshold, cheapest-$k$ cart, and budget-filtered cart cover $N=2,4,4,8$.
+The 24 target groups contain 42 distinct target products with no overlap with
+226 training target products. Search results can incidentally expose products
+across splits; this is target separation within one catalog. Six separate
+validation cases check infrastructure and do not enter test rates.
+
+The base uses Sail \path{google/gemma-4-31B-it}; the final SFT adapter uses a
+bounded Fireworks deployment. Babel hosts only the website, browser, and CPU
+controller. Both arms use the existing prompted multi-tab scaffold, tools, and
+deterministic checkers, temperature 0, top-$p$ 1, an 8,192-output-token cap,
+requested non-thinking mode, 30,000-character observations, $8N+4$ turns and
+actions, four episode workers, and a 600-second episode timeout. Both omit a
+request seed because Sail rejects it. Fresh browser contexts and isolated carts
+prevent state carryover. One explicit transient-request retry is permitted;
+completed policy failures are neither rerun nor replaced. Primary success
+requires submission and the exact answer/cart check, without the stricter
+zero-action-error filter used for teacher selection.
+
+\input{generated/gemma_results}
+
+\paragraph{Observed behavior and remaining failures.}
+All 24 SFT episodes submit, versus 10/24 base episodes. Total model calls fall
+from 799 to 91 and browser actions from 794 to 96. Episodes with actual concurrent
+browser actions number 1/24 and 16/24, respectively. Neither arm has malformed
+calls; action errors number 0 and 1. Both SFT failures are cheapest-$k$ cart tasks:
+one omits a required product, and the other adds an extra product. The remaining
+five families each succeed 4/4. These are behavioral observations, not an
+isolated learned-concurrency mechanism or a cross-provider latency effect.
+
+\paragraph{Interpretation.}
+This is an exploratory operational comparison across providers. Request matching
+does not establish identical served weights, chat rendering, numerical precision,
+or backend behavior; these remain confounds for attributing any difference to
+SFT alone. Reused test products also weaken task-level independence. Results do
+not establish transfer to new websites or isolate a ledger effect. No RL retry
+or cross-provider inference-speed claim is included. Compact machine-readable
+evidence and raw-source hashes are in \path{reports/gemma_sft/}; the runnable
+protocol is in \path{training/evaluation/}.

@@ -1,0 +1,40 @@
+{
+  "sample_id": "F017",
+  "condition": "orchestrated",
+  "template": "forum_comment",
+  "n": "1",
+  "episode": "forum_comment-n1-similar-s1__orchestrated__deepseek-flash__r0",
+  "trajectory": "trajectories/F017.md",
+  "primary": "duplicate_write",
+  "secondary": [
+    "navigation_failure"
+  ],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "A retrying worker notices an existing Nice find comment from its own account but posts again; it later explicitly sees two own-account comments. The checker confirms two new matching comments when exactly one is required. Earlier wrong external-link navigation contributes retrying but does not excuse the duplicate write.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 16,
+      "line_end": 16,
+      "quote": "- item 1: post = \"/f/philadelphia/131183/philly-residents-advised-to-drink-bottled-water-sunday\", comments = 2, matching = 2, correct = false"
+    },
+    {
+      "line_start": 205,
+      "line_end": 205,
+      "quote": "- thinking: Interesting: mtpool_021 already has a comment \"Nice find.\" from 2 minutes ago \u2014 that's from a prior attempt (maybe a previous run by another sub-agent of the same account). Hmm, that's a concern: if I post now, mtpool_021 would have two \"Nice find.\" comments. But the task says click submit once. Wait \u2014 is that existing comment mine from a previous turn? The task instructions said this is a fresh session. But observation says \"superseded: see the newer observation\" earlier - maybe there was an earlier attempt with the textarea typed."
+    },
+    {
+      "line_start": 219,
+      "line_end": 219,
+      "quote": "- thinking: The comment list now has 12 comments total, and my comment (mtpool_021, 6 seconds ago) appears exactly once. Wait \u2014 there are two mtpool_021 comments: one at 2 minutes ago (pre-existing, from another session perhaps) and mine at 6 seconds ago. My new one appears exactly once. Total comments went from 11 to 12, consistent with one addition."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "71e69f1eab4bdcf82f781561b404082b1f10b2b47c91923f83041ff153ff0898",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

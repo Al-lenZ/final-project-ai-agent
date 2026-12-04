@@ -1,0 +1,38 @@
+{
+  "sample_id": "F022",
+  "condition": "multitab",
+  "template": "count_under_price",
+  "n": "4",
+  "episode": "count_under_price-n4-diverse-s1__multitab__deepseek-flash__r2",
+  "trajectory": "trajectories/F022.md",
+  "primary": "constraint_violation",
+  "secondary": [],
+  "confidence": "high",
+  "needs_human_review": false,
+  "explanation": "For the nuts limit35, the agent explicitly marks29.99 as excluded although29.99 is strictly below35, yielding9 rather than10. The prices are present in its reasoning; this is direct threshold-rule application error, not evidence of wrong-tab navigation.",
+  "limitations": [
+    "Compact transcript omits original page observations and truncates some model messages.",
+    "Review uses structured excerpts; targeted full-source inspection is stated when performed."
+  ],
+  "evidence": [
+    {
+      "line_start": 11,
+      "line_end": 11,
+      "quote": "4. search term \"nuts\", price limit $35"
+    },
+    {
+      "line_start": 22,
+      "line_end": 22,
+      "quote": "- item 4: expected = 10, got = 9.0, correct = false"
+    },
+    {
+      "line_start": 73,
+      "line_end": 73,
+      "quote": "Now compute nuts: 7.87\u2713, 135\u2717, 41.67\u2717, 18.78\u2713, 22.93\u2713, 22.95\u2713, 17.99\u2713, 22.79\u2713, 26.00\u2713, 27.99\u2713, 29.99\u2717, 18.78\u2713 \u2192 9 items < $35."
+    }
+  ],
+  "model": "Current Codex assistant (exact model snapshot not exposed)",
+  "source_sha256": "c0e034853e045a31d2e7fda7deb0efde12b758a2783cc1a256d336ea0cb448f1",
+  "source_inspection": "Structured task/outcome, selected turns/errors/subagent reports and repeated-call summary.",
+  "review_type": "Current-assistant AI review; not human validation"
+}

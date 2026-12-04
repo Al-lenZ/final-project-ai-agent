@@ -1,0 +1,250 @@
+{
+  "legacy_csv_sha256": "43ab74459a319ff374b8d78e960f31ac8716f2700d2c67e49c3d43b7defef500",
+  "inference": "2000 task-instance bootstrap draws, seed20261111; repeats averaged per instance; pointwise intervals.",
+  "matched": {
+    "DeepSeek (v3)": {
+      "all28": {
+        "instances": 28,
+        "conditions": {
+          "sequential": {
+            "correct": 67,
+            "episodes": 84,
+            "success": 0.7976190476190477
+          },
+          "multitab_parallel": {
+            "correct": 81,
+            "episodes": 84,
+            "success": 0.9642857142857143
+          },
+          "multitab_parallel_ledger": {
+            "correct": 76,
+            "episodes": 84,
+            "success": 0.9047619047619048
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": 16.666666666666668,
+            "lo_pp": 5.952380952380953,
+            "hi_pp": 28.57142857142857,
+            "instances": 28
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": -5.952380952380953,
+            "lo_pp": -13.095238095238097,
+            "hi_pp": 0.0,
+            "instances": 28
+          }
+        }
+      },
+      "sensitivity27": {
+        "instances": 27,
+        "conditions": {
+          "sequential": {
+            "correct": 67,
+            "episodes": 81,
+            "success": 0.8271604938271605
+          },
+          "multitab_parallel": {
+            "correct": 81,
+            "episodes": 81,
+            "success": 1
+          },
+          "multitab_parallel_ledger": {
+            "correct": 76,
+            "episodes": 81,
+            "success": 0.9382716049382716
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": 17.283950617283953,
+            "lo_pp": 6.17283950617284,
+            "hi_pp": 29.629629629629626,
+            "instances": 27
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": -6.17283950617284,
+            "lo_pp": -13.580246913580249,
+            "hi_pp": 0.0,
+            "instances": 27
+          }
+        }
+      }
+    },
+    "GLM (v3)": {
+      "all28": {
+        "instances": 28,
+        "conditions": {
+          "sequential": {
+            "correct": 75,
+            "episodes": 84,
+            "success": 0.8928571428571429
+          },
+          "multitab_parallel": {
+            "correct": 75,
+            "episodes": 84,
+            "success": 0.8928571428571429
+          },
+          "multitab_parallel_ledger": {
+            "correct": 77,
+            "episodes": 84,
+            "success": 0.9166666666666666
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": -1.982541115402065e-16,
+            "lo_pp": -5.9523809523809526,
+            "hi_pp": 5.952380952380952,
+            "instances": 28
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": 2.3809523809523814,
+            "lo_pp": -2.3809523809523805,
+            "hi_pp": 7.142857142857142,
+            "instances": 28
+          }
+        }
+      },
+      "sensitivity27": {
+        "instances": 27,
+        "conditions": {
+          "sequential": {
+            "correct": 75,
+            "episodes": 81,
+            "success": 0.9259259259259259
+          },
+          "multitab_parallel": {
+            "correct": 75,
+            "episodes": 81,
+            "success": 0.9259259259259259
+          },
+          "multitab_parallel_ledger": {
+            "correct": 77,
+            "episodes": 81,
+            "success": 0.9506172839506173
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": -2.05596856412066e-16,
+            "lo_pp": -6.17283950617284,
+            "hi_pp": 6.172839506172839,
+            "instances": 27
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": 2.469135802469136,
+            "lo_pp": -2.469135802469135,
+            "hi_pp": 7.4074074074074066,
+            "instances": 27
+          }
+        }
+      }
+    },
+    "Qwen (v4)": {
+      "all28": {
+        "instances": 28,
+        "conditions": {
+          "sequential": {
+            "correct": 3,
+            "episodes": 84,
+            "success": 0.03571428571428571
+          },
+          "multitab_parallel": {
+            "correct": 57,
+            "episodes": 84,
+            "success": 0.6785714285714286
+          },
+          "multitab_parallel_ledger": {
+            "correct": 67,
+            "episodes": 84,
+            "success": 0.7976190476190477
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": 64.28571428571429,
+            "lo_pp": 48.80952380952381,
+            "hi_pp": 79.76190476190476,
+            "instances": 28
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": 11.904761904761905,
+            "lo_pp": 2.3511904761904776,
+            "hi_pp": 22.61904761904762,
+            "instances": 28
+          }
+        }
+      },
+      "sensitivity27": {
+        "instances": 27,
+        "conditions": {
+          "sequential": {
+            "correct": 3,
+            "episodes": 81,
+            "success": 0.037037037037037035
+          },
+          "multitab_parallel": {
+            "correct": 57,
+            "episodes": 81,
+            "success": 0.7037037037037037
+          },
+          "multitab_parallel_ledger": {
+            "correct": 67,
+            "episodes": 81,
+            "success": 0.8271604938271605
+          }
+        },
+        "contrasts": {
+          "multitab_parallel minus sequential": {
+            "difference_pp": 66.66666666666666,
+            "lo_pp": 50.617283950617285,
+            "hi_pp": 81.48148148148148,
+            "instances": 27
+          },
+          "multitab_parallel_ledger minus multitab_parallel": {
+            "difference_pp": 12.34567901234568,
+            "lo_pp": 2.438271604938273,
+            "hi_pp": 23.45679012345679,
+            "instances": 27
+          }
+        }
+      }
+    }
+  },
+  "posthoc_v3_main_excluding_two_ambiguous_tasks": {
+    "instances": 93,
+    "conditions": {
+      "sequential": {
+        "correct": 237,
+        "episodes": 279,
+        "success": 0.8494623655913979
+      },
+      "multitab_parallel": {
+        "correct": 269,
+        "episodes": 279,
+        "success": 0.96415770609319
+      },
+      "multitab_parallel_ledger": {
+        "correct": 268,
+        "episodes": 279,
+        "success": 0.9605734767025089
+      }
+    },
+    "contrasts": {
+      "multitab_parallel minus sequential": {
+        "difference_pp": 11.469534050179213,
+        "lo_pp": 7.159498207885305,
+        "hi_pp": 16.48745519713262,
+        "instances": 93
+      },
+      "multitab_parallel_ledger minus multitab_parallel": {
+        "difference_pp": -0.3584229390681004,
+        "lo_pp": -3.2347670250896057,
+        "hi_pp": 2.1505376344086025,
+        "instances": 93
+      }
+    }
+  }
+}
